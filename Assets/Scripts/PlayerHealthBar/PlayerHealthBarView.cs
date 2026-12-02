@@ -1,4 +1,3 @@
-
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -8,20 +7,73 @@ public class PlayerHealthBarView : MonoBehaviour
     [SerializeField] private Slider hpSlider;
     [SerializeField] private TMP_Text hpText;
 
-    /// <summary>
-    /// 현재 HP와 최대 HP를 받아 체력바를 갱신한다.
-    /// </summary>
+    private PlayerHealth health;
+
+    // 표시할 Model 연결
+    public void Bind(PlayerHealth newHealth)
+    {
+        Unbind();
+        health = newHealth;
+
+        if (isActiveAndEnabled)
+            Subscribe();
+    }
+
+    // Model 연결 해제
+    public void Unbind()
+    {
+        Unsubscribe();
+        health = null;
+    }
+
+    private void OnEnable()
+    {
+        Subscribe();
+    }
+
+    private void OnDisable()
+    {
+        Unsubscribe();
+    }
+
+    private void Subscribe()
+    {
+        if (health == null)
+            return;
+
+        // 중복 구독 방지
+        health.OnHealthChanged -= Render;
+        health.OnHealthChanged += Render;
+
+        // 연결·활성화 시 현재 체력 표시
+        Render(health.CurrentHp, health.MaxHp);
+    }
+
+    private void Unsubscribe()
+    {
+        if (health != null)
+            health.OnHealthChanged -= Render;
+    }
+
+    // Model의 변경 이벤트를 받아 화면 표시
     public void Render(float currentHp, float maxHp)
     {
-        float ratio = maxHp > 0f ? Mathf.Clamp01(currentHp / maxHp) : 0f; // 최대 HP가 0보다 큰 경우에만 비율 계산, 그렇지 않으면 0으로 설정
+        float ratio = maxHp > 0f
+            ? Mathf.Clamp01(currentHp / maxHp)
+            : 0f;
 
         hpSlider.value = ratio;
 
-        // 텍스트는 선택적으로 사용
         if (hpText != null)
         {
             hpText.text =
-                $"{Mathf.CeilToInt(currentHp)} / {Mathf.CeilToInt(maxHp)}";
+                $"{Mathf.CeilToInt(currentHp)} / " +
+                $"{Mathf.CeilToInt(maxHp)}";
         }
+    }
+
+    private void OnDestroy()
+    {
+        Unbind();
     }
 }

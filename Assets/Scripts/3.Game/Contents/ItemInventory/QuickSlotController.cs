@@ -19,9 +19,16 @@ public class QuickSlotController : MonoBehaviour
 
     private void Update()
     {
+        if (quickSlotManager == null)
+            return;
+
         for (int i = 0; i < slotKeys.Length; i++)
         {
-            if (Input.GetKeyDown(slotKeys[i]))
+            KeyCode keypadKey =
+                (KeyCode)((int)KeyCode.Keypad1 + i);
+
+            if (Input.GetKeyDown(slotKeys[i]) ||
+                Input.GetKeyDown(keypadKey))
             {
                 TryUseSlot(quickSlotManager.GetSlot(i));
                 return;
@@ -31,10 +38,12 @@ public class QuickSlotController : MonoBehaviour
 
     public void TryUseSlot(QuickSlot slot)
     {
-        if (slot == null || slot.ItemInfo == null)
+        if(Time.timeScale == 0f)
+            return;
+        if (slot == null || slot.itemInfo == null)
             return;
 
-        ItemInfo item = slot.ItemInfo;
+        ItemInfo item = slot.itemInfo;
         ItemType type = (ItemType)item.itemType;
 
         // 장비는 기존 EquipmentManager 사용

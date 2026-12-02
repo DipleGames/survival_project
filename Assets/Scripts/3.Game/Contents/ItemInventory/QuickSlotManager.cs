@@ -6,6 +6,8 @@ public class QuickSlotManager : MonoBehaviour
 {
     [SerializeField] QuickSlot[] quickSlots;
     [SerializeField] ItemManager itemManager;
+
+    public ItemInfo ItemInfo => ItemInfo;
     private void Start()
     {
         itemManager = ItemManager.Instance;
@@ -17,32 +19,30 @@ public class QuickSlotManager : MonoBehaviour
             enabled = false;
             return;
         }
-
-/*        if (itemManager != null)
-            itemManager.OnItemCountChanged += HandleItemCountChanged;*/
-        if (itemManager != null)
-            itemManager.OnItemCountChanged2 += HandleItemCountChanged2;
+        itemManager.OnItemCountChanged += HandleItemCountChanged;
 
         // 처음 등록되어 있는 아이템 수량 표시
         foreach (QuickSlot slot in quickSlots)
             slot.RefreshQuantity();
     }
-    private void Update()
-    {
-        for (int i = 0; i < 6; i++)
-        {
-            if (Input.GetKeyDown((KeyCode)((int)KeyCode.Alpha1 + i)))
-                UseQuickSlotItem(i);
-        }
-    }
-
     // 아이템 수량 변경 이벤트 처리
-    private void HandleItemCountChanged(int itemId, int count)
+    private void HandleItemCountChanged(int itemId, int remaining)
     {
         foreach (QuickSlot slot in quickSlots)
         {
-            if (slot.ItemInfo?.itemId == itemId)
+            if (slot == null || slot.itemInfo?.itemId != itemId)
+                continue;
+
+            if (remaining <= 0)
+            {
+                // 모두 소모하면 등록 해제
+                slot.SetItem(null);
+            }
+            else
+            {
+                // 남아 있으면 수량 표시 갱신
                 slot.RefreshQuantity();
+            }
         }
     }
 
@@ -50,40 +50,6 @@ public class QuickSlotManager : MonoBehaviour
     {
         if (itemManager != null)
             itemManager.OnItemCountChanged -= HandleItemCountChanged;
-        if (itemManager != null)
-            itemManager.OnItemCountChanged2 -= HandleItemCountChanged2;
-    }
-
-    private void HandleItemCountChanged2(int itemId, int remaining)
-    {
-        Debug.Log($"아이템 {itemId}의 남은 수량: {remaining}");
-        // 남은 수량이 0보다 크면 퀵슬롯에서 제거하지 않음
-        if (remaining > 0)
-            return;
-        // 남은 수량이 0이면 퀵슬롯에서 제거
-        foreach (QuickSlot slot in quickSlots)
-        {
-            if (slot != null && slot.ItemInfo?.itemId == itemId)
-            {
-                slot.SetItem(null);
-            }
-        }
-    }
-
-    public void UseQuickSlotItem(int index)
-    {
-        if (quickSlots == null || index < 0 || index >= quickSlots.Length)
-            return;
-
-        if (itemManager == null)
-            return;
-
-        if (quickSlots[index] == null || quickSlots[index].ItemInfo == null)
-        {
-            Debug.LogWarning($"퀵슬롯 {index}에 아이템이 없습니다.");
-            return;
-        }
-        itemManager.UseItem(quickSlots[index].ItemInfo.itemId, 1);
     }
 
     public List<QuickSlotSaveData> CallQuickSlotData()
@@ -92,7 +58,7 @@ public class QuickSlotManager : MonoBehaviour
 
         for (int i = 0; i < quickSlots.Length; i++)
         {
-            ItemInfo item = quickSlots[i].ItemInfo;
+            ItemInfo item = quickSlots[i].itemInfo;
 
             data.Add(new QuickSlotSaveData
             {
@@ -131,7 +97,15 @@ public class QuickSlotManager : MonoBehaviour
             if (savedSlot.itemId == -1)
                 continue;
 
-            ItemInfo item = ItemManager.Instance.GetItemInfo(savedSlot.itemId);
+            // 아이템 수량이 0이면 등록하지 않음
+            if (ItemManager.Instance.GetItemCount(savedSlot.itemId) <= 0)
+                continue;
+            // 아이템 정보 가져오기
+            ItemInfo item =
+                ItemManager.Instance.GetItemInfo(savedSlot.itemId);
+            // 아이템 정보가 없으면 등록하지 않음
+            if (item == null)
+                continue;
 
             quickSlots[index].SetItem(item);
         }
@@ -154,7 +128,7 @@ public class QuickSlotManager : MonoBehaviour
             ItemInfo equippedItem = manager.GetEquippedItem();
             if (equippedItem == null) return;
 
-            ItemInfo previousItem = targetSlot.ItemInfo;
+            ItemInfo previousItem = targetSlot.itemInfo;
 
             if (previousItem != null)
             {
@@ -176,12 +150,12 @@ public class QuickSlotManager : MonoBehaviour
 
         if (fromQuick != null)
         {
-            if (fromQuick == targetSlot || fromQuick.ItemInfo == null)
+            if (fromQuick == targetSlot || fromQuick.itemInfo == null)
                 return;
 
-            ItemInfo previousItem = targetSlot.ItemInfo;
+            ItemInfo previousItem = targetSlot.itemInfo;
 
-            targetSlot.SetItem(fromQuick.ItemInfo);
+            targetSlot.SetItem(fromQuick.itemInfo);
             fromQuick.SetItem(previousItem);
             return;
         }

@@ -8,8 +8,6 @@ public class ItemManager : Singleton<ItemManager>
     public Dictionary<int, ItemInfo> itemInfos = new();
     public Dictionary<int, int> haveItems = new();
     public event Action<int, int> OnItemCountChanged; // 아이템 수량 변경 시 호출되는 이벤트
-    // 아이템 수량 변경 이벤트
-    public event System.Action<int, int> OnItemCountChanged2;
     public List<Item> itemDatas = new();
 
     [SerializeField] private List<EquipmentItemInstance> equipmentInstances = new(); //장착 아이템 인스턴스 목록을 생성함
@@ -209,7 +207,7 @@ public class ItemManager : Singleton<ItemManager>
         OnItemCountChanged?.Invoke(itemId, haveItems[itemId]);
     }
 
-    public bool UseItem(int itemId, int count)
+/*    public bool UseItem(int itemId, int count)
     {
         if (count <= 0)
             return false;
@@ -224,7 +222,7 @@ public class ItemManager : Singleton<ItemManager>
             return false;
         }
         return TryRemoveItem(itemId, count);
-    }
+    }*/
 
     /// <summary>
     /// 보유 수량이 충분하면 차감하고 true를 반환한다.
@@ -243,7 +241,6 @@ public class ItemManager : Singleton<ItemManager>
 
         // 수량 감소 알림
         OnItemCountChanged?.Invoke(itemId, remaining);
-        OnItemCountChanged2?.Invoke(itemId, remaining);
         return true;
     }
 

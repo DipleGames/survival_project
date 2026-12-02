@@ -50,9 +50,9 @@ public class ItemUseController : MonoBehaviour
         itemInventory.RefreshInventory();
 
         // 마지막 아이템을 사용했다면 퀵슬롯 등록 해제
-        if (manager.GetItemCount(item.itemId) == 0)
-            QuickSlot.ClearItemFromAll(item.itemId);
-
+/*        if (manager.GetItemCount(item.itemId) == 0)
+            QuickSlot.ClearItemFromAll(item.itemId);*/
+        // 아이템 매니저에서 처리중이라 주석처리
         return true;
     }
 

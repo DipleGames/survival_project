@@ -40,7 +40,7 @@ public class EquipmentSlotUI : MonoBehaviour,
             ItemInfo previousItem = equipmentManager.GetEquippedItem();
 
             // 장착에 성공한 경우에만 기존 장비를 퀵슬롯으로 이동
-            if (equipmentManager.EquipItem(fromQuick.ItemInfo))
+            if (equipmentManager.EquipItem(fromQuick.itemInfo))
             {
                 fromQuick.SetItem(previousItem);
             }

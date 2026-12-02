@@ -215,11 +215,13 @@ public class EquipmentManager : MonoBehaviour
             // 일반 인벤토리 UI 갱신
             itemInventory.RefreshInventory();
 
-            // 마지막 아이템이 파괴되었다면 퀵슬롯에서도 제거
+
+            // 아이템 제거 자체는 퀵슬롯 매니저쪽에 있고, 장비아이템은 추후 다른방향으로 처리 예정
+/*            // 마지막 아이템이 파괴되었다면 퀵슬롯에서도 제거
             if (itemManager.GetItemCount(brokenItemId) == 0)
             {
                 QuickSlot.ClearItemFromAll(brokenItemId);
-            }
+            }*/
 
             return;
         }

@@ -19,6 +19,7 @@ public class PlayerSaveData
     // 플레이어의 위치값
     public Vector3 position;
     public float currentHp;
+    public float MaxHp;
 
     // 현재 장착한 아이템의 ID
     public int equippedItemId = -1;
