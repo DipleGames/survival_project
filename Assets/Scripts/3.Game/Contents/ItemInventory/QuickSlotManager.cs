@@ -9,6 +9,7 @@ public class QuickSlotManager : MonoBehaviour
     private void Start()
     {
         itemManager = ItemManager.Instance;
+
         // ItemManager 인스턴스가 null이거나 활성화되지 않은 경우 처리
         if (itemManager == null || !itemManager.isActiveAndEnabled)
         {
@@ -17,8 +18,14 @@ public class QuickSlotManager : MonoBehaviour
             return;
         }
 
+/*        if (itemManager != null)
+            itemManager.OnItemCountChanged += HandleItemCountChanged;*/
         if (itemManager != null)
-            itemManager.OnItemCountChanged += HandleItemCountChanged;
+            itemManager.OnItemCountChanged2 += HandleItemCountChanged2;
+
+        // 처음 등록되어 있는 아이템 수량 표시
+        foreach (QuickSlot slot in quickSlots)
+            slot.RefreshQuantity();
     }
     private void Update()
     {
@@ -29,14 +36,25 @@ public class QuickSlotManager : MonoBehaviour
         }
     }
 
-    // OnDestroy에서 이벤트 구독 해제
+    // 아이템 수량 변경 이벤트 처리
+    private void HandleItemCountChanged(int itemId, int count)
+    {
+        foreach (QuickSlot slot in quickSlots)
+        {
+            if (slot.ItemInfo?.itemId == itemId)
+                slot.RefreshQuantity();
+        }
+    }
+
     private void OnDestroy()
     {
         if (itemManager != null)
             itemManager.OnItemCountChanged -= HandleItemCountChanged;
+        if (itemManager != null)
+            itemManager.OnItemCountChanged2 -= HandleItemCountChanged2;
     }
-    // 아이템 사용 아이템 매니저에서 처리
-    private void HandleItemCountChanged(int itemId, int remaining)
+
+    private void HandleItemCountChanged2(int itemId, int remaining)
     {
         Debug.Log($"아이템 {itemId}의 남은 수량: {remaining}");
         // 남은 수량이 0보다 크면 퀵슬롯에서 제거하지 않음
@@ -85,7 +103,14 @@ public class QuickSlotManager : MonoBehaviour
 
         return data;
     }
+    // 퀵슬롯 인덱스에 해당하는 슬롯 반환, 퀵슬롯 컨트롤러에서 사용.
+    public QuickSlot GetSlot(int index)
+    {
+        if (index < 0 || index >= quickSlots.Length)
+            return null;
 
+        return quickSlots[index];
+    }
     public void LoadQuickSlotData(List<QuickSlotSaveData> data)
     {
         // 이전 등록 정보 제거
