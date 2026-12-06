@@ -38,7 +38,7 @@ MonoBehaviour:
     MonsterCountMin: 1
     MonsterCountMax: 2
     MonsterSpawnList:
-    - MonsterPrefab: {fileID: 7997783304129186937, guid: 9f6ba57578ae00a4fa1c4b495c28e694, type: 3}
+    - MonsterPrefab: {fileID: 5412664111422980128, guid: 18fa4e312b08f3a4d8b5e1f923cd79e7, type: 3}
       SpawnWeight: 1
   - RoomType: 2
     PlayerSpawnPosition: {x: 50, y: 0, z: -55}
@@ -73,9 +73,9 @@ MonoBehaviour:
     MonsterCountMin: 2
     MonsterCountMax: 3
     MonsterSpawnList:
-    - MonsterPrefab: {fileID: 4998988373881691735, guid: 7f1a3429e32419d4e85a7871b7ed364a, type: 3}
+    - MonsterPrefab: {fileID: 1517756460593167311, guid: dbd5b2bb6f149b34786f4a278f58e1c1, type: 3}
       SpawnWeight: 1
-    - MonsterPrefab: {fileID: 3249728092591637564, guid: c5a9dbf90a356d048b5f3f822bbee5ef, type: 3}
+    - MonsterPrefab: {fileID: 657105043964250648, guid: 5652293f0de99304cbb7840174000a81, type: 3}
       SpawnWeight: 1
   - RoomType: 5
     PlayerSpawnPosition: {x: 200, y: 0, z: -55}
@@ -88,9 +88,9 @@ MonoBehaviour:
     MonsterCountMin: 3
     MonsterCountMax: 4
     MonsterSpawnList:
-    - MonsterPrefab: {fileID: 7997783304129186937, guid: 9f6ba57578ae00a4fa1c4b495c28e694, type: 3}
+    - MonsterPrefab: {fileID: 5412664111422980128, guid: 18fa4e312b08f3a4d8b5e1f923cd79e7, type: 3}
       SpawnWeight: 1
-    - MonsterPrefab: {fileID: 3249728092591637564, guid: c5a9dbf90a356d048b5f3f822bbee5ef, type: 3}
+    - MonsterPrefab: {fileID: 657105043964250648, guid: 5652293f0de99304cbb7840174000a81, type: 3}
       SpawnWeight: 1
-    - MonsterPrefab: {fileID: 4998988373881691735, guid: 7f1a3429e32419d4e85a7871b7ed364a, type: 3}
+    - MonsterPrefab: {fileID: 1517756460593167311, guid: dbd5b2bb6f149b34786f4a278f58e1c1, type: 3}
       SpawnWeight: 1
