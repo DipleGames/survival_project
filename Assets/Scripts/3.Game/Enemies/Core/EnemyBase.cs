@@ -6,6 +6,7 @@ using DG.Tweening;
 public class EnemyBase : EnemyStats, IDamageable, IKnockbackable
 {
     protected Transform player;
+    private Player playerComponent;
     public SpriteRenderer childSpriteRenderer;
     [SerializeField] protected bool defaultFacingRight;
     protected Color originalColor;
@@ -80,11 +81,38 @@ public class EnemyBase : EnemyStats, IDamageable, IKnockbackable
 
     protected void InitializePlayerReference()
     {
-        if (player != null) return;
+        if (player == null)
+        {
+            GameObject playerObject = GameObject.FindGameObjectWithTag("Character");
+            if (playerObject != null) player = playerObject.transform;
+        }
 
-        GameObject playerObject = GameObject.FindGameObjectWithTag("Character");
+        if (player != null && playerComponent == null)
+            playerComponent = player.GetComponentInParent<Player>();
+    }
 
-        if (playerObject != null) player = playerObject.transform;
+    // 실제 충돌 대상이 현재 플레이어의 계층에 속하는지 확인한다.
+    public bool IsPlayerHit(Collider hit)
+    {
+        if (hit == null || playerComponent == null) return false;
+        return hit.transform == playerComponent.transform ||
+            hit.transform.IsChildOf(playerComponent.transform);
+    }
+
+    // 공격 판정이 성립한 시점에만 호출한다.
+    public bool TryDamagePlayer(float damage)
+    {
+        if (IsDead || !isActiveAndEnabled || !SupportsSelector ||
+            playerComponent == null || playerComponent.Health == null || damage <= 0f)
+            return false;
+
+        float beforeHp = playerComponent.Health.CurrentHp; //디버그용(로그에 나온 데미지가 진짜로 플레이어에게 적용되었는지)
+        playerComponent.Health.TakeDamage(damage); // 실제 플레이어의 Health 컴포넌트에 피해를 전달한다.
+        float afterHp = playerComponent.Health.CurrentHp; //디버그용
+        // 테스트용 로그
+        Debug.Log($"[{name}] Player HP: {beforeHp} -> {afterHp}, " + $"실제 차감량: {beforeHp - afterHp}");
+
+        return true;
     }
 
     // XZ 평면의 실제 위치 차이와 정규화된 이동 방향.

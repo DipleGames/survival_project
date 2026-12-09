@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: DA_ShieldEnemy
   m_EditorClassIdentifier: 
   maxHp: 50
-  moveSpeed: 3
+  moveSpeed: 1.5
   attackDamage: 1
   attackRange: 4

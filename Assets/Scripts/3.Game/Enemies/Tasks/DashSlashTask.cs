@@ -27,8 +27,7 @@ public sealed class DashSlashTask : EnemyTask
         hitBox = GetComponent<MeleeHitBox>();
         telegraphModule = GetComponent<SpriteTelegraphModule>();
         attackVisualModule = GetComponent<AttackVisualModule>();
-        if (telegraphModule != null)
-            telegraphModule.ConfigureIfMissing(owner.childSpriteRenderer, transform);
+        if (telegraphModule != null) telegraphModule.ConfigureIfMissing(owner.childSpriteRenderer, transform);
         attackVisualModule?.ClearSlash();
     }
 
@@ -66,10 +65,12 @@ public sealed class DashSlashTask : EnemyTask
             if (!completed) break;
 
             yield return new WaitForSeconds(0.2f);
+            // 베기 직전에 공격 가능 상태 재확인
+            if (owner.IsDead || !owner.HasTarget || owner.Motor.IsBusy) break;
             ExecuteSlash(direction);
+            // 아종의 다음 공격까지 기존 대기 시간 유지
             if (remaining > 1) yield return new WaitForSeconds(0.25f);
         }
-
         yield return new WaitForSeconds(cooldownTime);
     }
 
@@ -87,12 +88,17 @@ public sealed class DashSlashTask : EnemyTask
     {
         float sign = Mathf.Abs(direction.x) > 0.01f ? Mathf.Sign(direction.x) : owner.GetFacingSign();
         owner.UpdateFacingDirection(owner.childSpriteRenderer);
-        Vector3 center = hitBox != null
-            ? hitBox.GetCenter(transform, sign, Mathf.Abs(hitBox.ForwardOffset))
-            : transform.position;
+        Vector3 center = hitBox != null ? hitBox.GetCenter(transform, sign, Mathf.Abs(hitBox.ForwardOffset)) : transform.position;
         attackVisualModule?.ShowSlash(center, sign);
-        foreach (var hit in hitBox != null ? hitBox.Query(center) : new Collider[0])
-            Debug.Log($"[{name}] 베기 적중: {hit.name}");
+        if (hitBox == null) return;
+        // 실제 플레이어 적중 시 피해 전달
+        foreach (Collider hit in hitBox.Query(center))
+        {
+            if (!owner.IsPlayerHit(hit)) continue;
+            owner.TryDamagePlayer(owner.attckDamege);
+            Debug.Log($"[{name}] 베기 적중: {hit.name}, 피해 요청: {owner.attckDamege}");
+            break;
+        }
     }
 
     public override void Cancel()

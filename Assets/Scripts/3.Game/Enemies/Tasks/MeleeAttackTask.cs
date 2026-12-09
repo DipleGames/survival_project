@@ -100,15 +100,17 @@ public sealed class MeleeAttackTask : EnemyTask
 
     private void PerformDaggerHitCheck()
     {
-        if (hasDaggerHitPlayer) return;
-        if (hitBox == null) return;
+        if (hasDaggerHitPlayer || hitBox == null) return;
         Vector3 center = hitBox.GetCenter(owner.transform, owner.GetFacingSign());
         Collider[] hits = hitBox.Query(center);
         foreach (Collider hit in hits)
         {
-            if (hit.transform.root == owner.transform.root) continue;
+            if (!owner.IsPlayerHit(hit)) continue;
             hasDaggerHitPlayer = true;
-            Debug.Log("[" + owner.gameObject.name + "] 단검 적중: " + hit.name + ", 예상 피해: " + owner.attckDamege / 2);
+            // 공격력의 50%를 단검 피해로 적용, 기존 공격력은 그대로 유지하여 기존 공격 판정과 중첩 가능
+            float damage = owner.attckDamege * 0.5f;
+            owner.TryDamagePlayer(damage);
+            Debug.Log($"[{owner.name}] 단검 적중: {hit.name}, 피해 요청: {damage}");
             break;
         }
     }

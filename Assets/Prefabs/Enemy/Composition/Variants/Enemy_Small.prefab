@@ -252,6 +252,36 @@ MonoBehaviour:
   variantDashDuration: 1.5
   zigzagWidth: 1
   warningIndicator: {fileID: 1020639681755393174}
+  dashBodyCollider: {fileID: 8206453456346976233}
+  dashTargetLayers:
+    serializedVersion: 2
+    m_Bits: 64
+--- !u!114 &4672602903183768014
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1517756460593167311}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72cd1f99e97689a4098f5ac79b4cfe3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &6046023248653613978
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1517756460593167311}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c44db8c8429c45c0afe93c4c2e8dfb01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  indicator: {fileID: 1020639681755393174}
+  fillEase: 5
 --- !u!114 &6046489906903712392
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -265,7 +295,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   stopRange: {fileID: 7268662341111568562}
---- !u!114 &4672602903183768014
+--- !u!114 &7039570019980190227
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -274,9 +304,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1517756460593167311}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 72cd1f99e97689a4098f5ac79b4cfe3f, type: 3}
+  m_Script: {fileID: 11500000, guid: 4de76313959da5d4b9bf34bf1292efa7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  range: {fileID: 7268662341111568562}
 --- !u!114 &7268662341111568562
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -292,35 +323,13 @@ MonoBehaviour:
   rangeSource: 0
   customRange: 0
   padding: 0
---- !u!114 &7039570019980190227
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1517756460593167311}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4de76313959da5d4b9bf34bf1292efa7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  range: {fileID: 7268662341111568562}
---- !u!114 &6046023248653613978
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1517756460593167311}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c44db8c8429c45c0afe93c4c2e8dfb01, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  indicator: {fileID: 1020639681755393174}
-  fillEase: 5
 --- !u!212 &2491758252123397404 stripped
 SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 8276313093957859460, guid: 8f6cecc2f8a595e42acc81b167f40182, type: 3}
+  m_PrefabInstance: {fileID: 5787088159597864344}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &8206453456346976233 stripped
+BoxCollider:
+  m_CorrespondingSourceObject: {fileID: 2426582534178843249, guid: 8f6cecc2f8a595e42acc81b167f40182, type: 3}
   m_PrefabInstance: {fileID: 5787088159597864344}
   m_PrefabAsset: {fileID: 0}

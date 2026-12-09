@@ -178,6 +178,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ShieldEnemy
       objectReference: {fileID: 0}
+    - target: {fileID: 971951638690640125, guid: 371e90af8c54fc94399a1addb041de53, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2278706977177802936, guid: 371e90af8c54fc94399a1addb041de53, type: 3}
       propertyPath: m_LocalScale.x
       value: 4
@@ -188,7 +192,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4262219082737441418, guid: 371e90af8c54fc94399a1addb041de53, type: 3}
       propertyPath: shieldHp
-      value: 50
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 5883648762830846231, guid: 371e90af8c54fc94399a1addb041de53, type: 3}
       propertyPath: hp
@@ -198,6 +202,10 @@ PrefabInstance:
       propertyPath: enemyData
       value: 
       objectReference: {fileID: 11400000, guid: 3f6152aeef7d99e408f2214753a19eb5, type: 2}
+    - target: {fileID: 5883648762830846231, guid: 371e90af8c54fc94399a1addb041de53, type: 3}
+      propertyPath: attackRange
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 7606045787434288347, guid: 371e90af8c54fc94399a1addb041de53, type: 3}
       propertyPath: m_Size.x
       value: 1.4027412
@@ -488,6 +496,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac0b09e7857660247b1477e93731de29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!65 &791540139 stripped
+BoxCollider:
+  m_CorrespondingSourceObject: {fileID: 8206453456346976233, guid: dbd5b2bb6f149b34786f4a278f58e1c1, type: 3}
+  m_PrefabInstance: {fileID: 1981394498}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &854621870
 GameObject:
   m_ObjectHideFlags: 0
@@ -258957,6 +258970,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ArcherEnemy
       objectReference: {fileID: 0}
+    - target: {fileID: 5412664111422980128, guid: 18fa4e312b08f3a4d8b5e1f923cd79e7, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5412664111422980316, guid: 18fa4e312b08f3a4d8b5e1f923cd79e7, type: 3}
       propertyPath: m_RootOrder
       value: 6
@@ -259021,6 +259038,10 @@ PrefabInstance:
     - target: {fileID: 657105043964250648, guid: 5652293f0de99304cbb7840174000a81, type: 3}
       propertyPath: m_Name
       value: BigBazicEnemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 657105043964250648, guid: 5652293f0de99304cbb7840174000a81, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 657105043964250852, guid: 5652293f0de99304cbb7840174000a81, type: 3}
       propertyPath: m_RootOrder
@@ -259342,6 +259363,18 @@ PrefabInstance:
     - target: {fileID: 1517756460593167311, guid: dbd5b2bb6f149b34786f4a278f58e1c1, type: 3}
       propertyPath: m_Name
       value: SmallBazicEnemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 1517756460593167311, guid: dbd5b2bb6f149b34786f4a278f58e1c1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1657649626497955028, guid: dbd5b2bb6f149b34786f4a278f58e1c1, type: 3}
+      propertyPath: dashBodyCollider
+      value: 
+      objectReference: {fileID: 791540139}
+    - target: {fileID: 1657649626497955028, guid: dbd5b2bb6f149b34786f4a278f58e1c1, type: 3}
+      propertyPath: dashTargetLayers.m_Bits
+      value: 64
       objectReference: {fileID: 0}
     - target: {fileID: 5317586538631328293, guid: dbd5b2bb6f149b34786f4a278f58e1c1, type: 3}
       propertyPath: hp

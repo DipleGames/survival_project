@@ -20,6 +20,12 @@ public sealed class DashTask : EnemyTask
     [Header("돌진 경고")]
     public Transform warningIndicator;
 
+    [Header("돌진 피해 판정")]
+    [SerializeField] private Collider dashBodyCollider;
+    [SerializeField] private LayerMask dashTargetLayers = ~0;
+
+    private Vector3 previousHitCenter;
+    private bool hasDashHitPlayer;
     private EnemyBase owner;
     private WarningIndicatorModule warningModule;
     private bool ownsDash;
@@ -27,6 +33,7 @@ public sealed class DashTask : EnemyTask
     private void Awake()
     {
         owner = GetComponent<EnemyBase>();
+        if (dashBodyCollider == null) dashBodyCollider = GetComponent<Collider>();
         warningModule = GetComponent<WarningIndicatorModule>();
         if (warningModule != null) warningModule.ConfigureIfMissing(warningIndicator);
         ClearWarningIndicator();
@@ -52,10 +59,14 @@ public sealed class DashTask : EnemyTask
         yield return new WaitForSeconds(dashHoldTime);
 
         ClearWarningIndicator();
-        ownsDash = isVariant ? StartVariantDash(target) : owner.Motor.TryDash(target, dashDuration);
+        hasDashHitPlayer = false;
+        if (dashBodyCollider != null) previousHitCenter = dashBodyCollider.bounds.center;
+        ownsDash = isVariant ? StartVariantDash(target) :
+            owner.Motor.TryDash(target, dashDuration, onMoved: CheckDashHit);
         if (ownsDash)
         {
             Debug.Log($"[{name}] 돌진 시작");
+            CheckDashHit();
             while (owner.Motor.IsDashing) yield return null;
             ownsDash = false;
         }
@@ -83,7 +94,49 @@ public sealed class DashTask : EnemyTask
             start + forward * (maxDashRange * second) - side * width,
             target
         };
-        return owner.Motor.TryDashPath(path, variantDashDuration);
+        return owner.Motor.TryDashPath(path, variantDashDuration, CheckDashHit);
+    }
+
+    // 이동 Tween 갱신 시 이전 위치에서 현재 위치까지의 충돌을 검사한다.
+    private void CheckDashHit()
+    {
+        if (!ownsDash || hasDashHitPlayer || owner.IsDead ||
+            !owner.Motor.IsDashing || dashBodyCollider == null ||
+            !dashBodyCollider.enabled || !dashBodyCollider.gameObject.activeInHierarchy)
+            return;
+
+        Bounds bounds = dashBodyCollider.bounds;
+        Vector3 center = bounds.center;
+        Vector3 step = center - previousHitCenter;
+        Vector3 start = previousHitCenter;
+        previousHitCenter = center;
+
+        // 시작/종료 위치에서 이미 겹치는 대상과 이동 경로의 대상을 모두 검사한다.
+        foreach (Collider hit in Physics.OverlapBox(start, bounds.extents,
+            Quaternion.identity, dashTargetLayers, QueryTriggerInteraction.Collide))
+            if (ApplyDashHit(hit)) return;
+
+        if (step.sqrMagnitude > 0.000001f)
+        {
+            foreach (RaycastHit hit in Physics.BoxCastAll(start, bounds.extents,
+                step.normalized, Quaternion.identity, step.magnitude,
+                dashTargetLayers, QueryTriggerInteraction.Collide))
+                if (ApplyDashHit(hit.collider)) return;
+
+            foreach (Collider hit in Physics.OverlapBox(center, bounds.extents,
+                Quaternion.identity, dashTargetLayers, QueryTriggerInteraction.Collide))
+                if (ApplyDashHit(hit)) return;
+        }
+    }
+
+    private bool ApplyDashHit(Collider hit)
+    {
+        if (!owner.IsPlayerHit(hit)) return false;
+
+        hasDashHitPlayer = true;
+        owner.TryDamagePlayer(owner.attckDamege);
+        Debug.Log($"[{owner.name}] 돌진 적중: {hit.name}, 피해 요청: {owner.attckDamege}");
+        return true;
     }
 
     private void ShowWarningIndicator(Vector3 direction)

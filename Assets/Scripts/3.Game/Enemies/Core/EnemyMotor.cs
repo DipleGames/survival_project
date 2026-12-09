@@ -135,9 +135,9 @@ public class EnemyMotor : MonoBehaviour
         return true;
     }
 
-    public bool TryDash(Vector3 targetPosition, float duration, Action<bool> onFinished = null)
+    public bool TryDash(Vector3 targetPosition, float duration, Action<bool> onFinished = null, Action onMoved = null)
     {
-        return TryMoveTo(targetPosition, duration, Ease.OutQuad, MovementState.Dashing, onFinished);
+        return TryMoveTo(targetPosition, duration, Ease.OutQuad, MovementState.Dashing, onFinished, onMoved);
     }
 
     public bool TryPullBack(Vector3 targetPosition, float duration, Action<bool> onFinished = null)
@@ -151,7 +151,7 @@ public class EnemyMotor : MonoBehaviour
     }
 
     // 직선 이동은 Rigidbody와 Transform 경로를 구분.
-    private bool TryMoveTo(Vector3 targetPosition, float duration, Ease ease, MovementState state, Action<bool> onFinished = null)
+    private bool TryMoveTo(Vector3 targetPosition, float duration, Ease ease, MovementState state, Action<bool> onFinished = null, Action onMoved = null)
     {
         if (!isActiveAndEnabled || IsBusy || duration <= 0f) return false;
 
@@ -159,22 +159,22 @@ public class EnemyMotor : MonoBehaviour
 
         Tween tween;
 
-        if (rb != null) 
-        { 
-            tween = rb.DOMove(targetPosition, duration).SetEase(ease).SetUpdate(UpdateType.Fixed); 
+        if (rb != null)
+        {
+            tween = rb.DOMove(targetPosition, duration).SetEase(ease).SetUpdate(UpdateType.Fixed);
         }
 
-        else  
-        { 
-            tween = transform.DOMove(targetPosition, duration).SetEase(ease); 
+        else
+        {
+            tween = transform.DOMove(targetPosition, duration).SetEase(ease);
         }
 
-        BeginMovement(tween, state, onFinished);
+        BeginMovement(tween, state, onFinished, onMoved);
         return true;
     }
 
     // 지그재그 돌진도 동일한 이동 주체를 사용.
-    public bool TryDashPath(Vector3[] path, float duration)
+    public bool TryDashPath(Vector3[] path, float duration, Action onMoved = null)
     {
         if (!isActiveAndEnabled || IsBusy || duration <= 0f || path == null || path.Length == 0) return false;
 
@@ -183,15 +183,15 @@ public class EnemyMotor : MonoBehaviour
         Tween tween;
 
         if (rb != null)
-        { 
+        {
             tween = rb.DOPath(path, duration, PathType.Linear, PathMode.Full3D).SetEase(Ease.OutQuad).SetUpdate(UpdateType.Fixed);
         }
         else
         {
             tween = transform.DOPath(path, duration, PathType.Linear, PathMode.Full3D).SetEase(Ease.OutQuad);
         }
-          
-        BeginMovement(tween, MovementState.Dashing);
+
+        BeginMovement(tween, MovementState.Dashing, onMoved: onMoved);
         return true;
     }
 
@@ -212,14 +212,15 @@ public class EnemyMotor : MonoBehaviour
 
         StopMovement();
 
-        return TryMoveTo(targetPosition, duration, Ease.OutQuad,MovementState.Knockback, onFinished);
+        return TryMoveTo(targetPosition, duration, Ease.OutQuad, MovementState.Knockback, onFinished);
     }
 
     // 정상 완료와 강제 중단을 구분하여 종료 콜백에 전달.
-    private void BeginMovement(Tween tween, MovementState state, Action<bool> onFinished = null)
+    private void BeginMovement(Tween tween, MovementState state, Action<bool> onFinished = null, Action onMoved = null)
     {
         currentState = state;
         bool completed = false;
+        if (onMoved != null) tween.OnUpdate(() => onMoved());
 
         movementTween = tween.SetAutoKill(true).SetRecyclable(false).OnComplete(() => completed = true)
             .OnKill(() =>

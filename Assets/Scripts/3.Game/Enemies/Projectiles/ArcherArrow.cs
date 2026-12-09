@@ -57,7 +57,7 @@ public class ArcherArrow : MonoBehaviour
 
     private void Update()
     {
-        if (!initialized || consumed) 
+        if (!initialized || consumed)
             return;
 
         transform.position += direction * speed * Time.deltaTime;
@@ -168,8 +168,18 @@ public class ArcherArrow : MonoBehaviour
         if (IsInLayerMask(other.gameObject.layer, playerLayer) ||
             other.CompareTag(playerTag))
         {
+            Player hitPlayer = other.GetComponentInParent<Player>();
+            if (hitPlayer == null) return;
+
             consumed = true;
-            Debug.Log($"[옛 신앙 궁수] 화살 적중: {other.name}, 피해: {damage}");
+            Debug.Log($"[옛 신앙 궁수] 화살 적중: {other.name}, 피해 요청: {damage}");
+            if (hitPlayer.Health != null)
+            {
+                float beforeHp = hitPlayer.Health.CurrentHp;
+                hitPlayer.Health.TakeDamage(damage);
+                float afterHp = hitPlayer.Health.CurrentHp;
+                Debug.Log($"[ArcherArrow] Player HP: {beforeHp} -> {afterHp}, " + $"실제 차감량: {beforeHp - afterHp}");
+            }
             Destroy(gameObject);
             return;
         }
