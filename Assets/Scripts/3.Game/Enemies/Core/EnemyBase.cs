@@ -13,6 +13,7 @@ public class EnemyBase : EnemyStats, IDamageable, IKnockbackable
     protected HitFlashEffect hitFlashEffect;
     protected EnemyMotor motor;
     protected EnemyBrain brain;
+    private EnemyAnimationModule animationModule;
     private MonoBehaviour dodgeProviderComponent;
     private IDodgeable dodgeProvider;
     private MonoBehaviour damageProviderComponent;
@@ -44,6 +45,7 @@ public class EnemyBase : EnemyStats, IDamageable, IKnockbackable
 
         motor = GetComponent<EnemyMotor>();
         brain = GetComponent<EnemyBrain>();
+        animationModule = GetComponent<EnemyAnimationModule>();
         CacheOptionalContracts();
         Rigidbody body = GetComponent<Rigidbody>();
         if (motor != null && body != null) motor.SetRigidbody(body);
@@ -143,7 +145,9 @@ public class EnemyBase : EnemyStats, IDamageable, IKnockbackable
         if (player == null || spriteRenderer == null) return;
 
         bool playerIsRight = player.position.x > transform.position.x;
-        spriteRenderer.flipX = playerIsRight != defaultFacingRight;
+        bool flipX = playerIsRight != defaultFacingRight;
+        if (animationModule != null) animationModule.SetFacingFlip(flipX);
+        else spriteRenderer.flipX = flipX;
     }
 
     // 원본 스프라이트 방향과 flipX를 기준으로 좌우 방향을 반환.

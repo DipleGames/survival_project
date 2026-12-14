@@ -61,8 +61,7 @@ public sealed class DashTask : EnemyTask
         ClearWarningIndicator();
         hasDashHitPlayer = false;
         if (dashBodyCollider != null) previousHitCenter = dashBodyCollider.bounds.center;
-        ownsDash = isVariant ? StartVariantDash(target) :
-            owner.Motor.TryDash(target, dashDuration, onMoved: CheckDashHit);
+        ownsDash = isVariant ? StartVariantDash(target) : owner.Motor.TryDash(target, dashDuration, onMoved: CheckDashHit);
         if (ownsDash)
         {
             Debug.Log($"[{name}] 돌진 시작");

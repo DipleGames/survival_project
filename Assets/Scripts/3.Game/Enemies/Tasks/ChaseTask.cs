@@ -7,10 +7,12 @@ public sealed class ChaseTask : EnemyTask
 {
     [SerializeField] private TargetInRangeDecorator stopRange;
     private EnemyBase owner;
+    private EnemyAnimationModule animationModule;
 
     private void Awake()
     {
         owner = GetComponent<EnemyBase>();
+        animationModule = GetComponent<EnemyAnimationModule>();
     }
 
     public override bool CanRun()
@@ -26,18 +28,25 @@ public sealed class ChaseTask : EnemyTask
         {
             while (CanRun() && stopRange != null && !stopRange.IsTargetInRange(owner))
             {
-                owner.Motor.Move(owner.GetDirectionToPlayer(), owner.moveSpeed);
-                owner.UpdateFacingDirection(owner.childSpriteRenderer);
+                Vector3 direction = owner.GetDirectionToPlayer();
+                owner.Motor.Move(direction, owner.moveSpeed);
+                if (animationModule != null) animationModule.PlayMovement(direction);
+                else owner.UpdateFacingDirection(owner.childSpriteRenderer);
                 yield return null;
             }
         }
         finally
         {
             owner.Motor.ClearMoveRequest();
+            if (animationModule != null) animationModule.PlayIdle();
         }
     }
 
-    public override void Cancel() => owner.Motor.ClearMoveRequest();
+    public override void Cancel()
+    {
+        if (owner != null && owner.Motor != null) owner.Motor.ClearMoveRequest();
+        if (animationModule != null) animationModule.PlayIdle();
+    }
 
     public void SetStopRange(TargetInRangeDecorator value) => stopRange = value;
 }
