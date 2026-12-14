@@ -27,7 +27,7 @@ public class SaveData
         // 채집대상의 상태
         public List<ResourceNodeSaveData> resourceNodes = new();*/
     // 현재 던전의 구성과 진행상황
-    // public DungeonSaveData dungeon;
+     public DungeonSaveData dungeon = new();
 
 }
 

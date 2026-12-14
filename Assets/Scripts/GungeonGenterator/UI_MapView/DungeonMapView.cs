@@ -54,7 +54,15 @@ public class DungeonMapView : MonoBehaviour
         }
     }
 
-    public void DisplayMapView(bool visible){ gameObject.SetActive(visible); }
+    public void DisplayMapView(bool visible)
+    {
+        //미니맵을 열면 플레이어는 움직이지 못함
+        GameManager.Instance.Player.GetComponent<PlayerMove>().MovementLocked = true;
+
+        // 미니맵을 열 때만 이동 가능한 방 갱신
+        if (visible) UpdateInteractableRooms(DungeonManager.Instance.CurrentRoomId);
+        gameObject.SetActive(visible);
+    }
 
     void Start() { StartCoroutine(DrawMapView()); }
 

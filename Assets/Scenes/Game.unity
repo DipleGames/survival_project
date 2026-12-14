@@ -259455,6 +259455,111 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!1001 &110832832
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1395587252036519858, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1395587252036519858, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1395587252036519858, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3219448029038217988, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_Color.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3219448029038217988, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_Color.g
+      value: 0.009498768
+      objectReference: {fileID: 0}
+    - target: {fileID: 3219448029038217988, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3329310721535795156, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: dungeonType
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3658120759438891103, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3658120759438891103, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5000346738190397004, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_Color.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5000346738190397004, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_Color.g
+      value: 0.009498768
+      objectReference: {fileID: 0}
+    - target: {fileID: 5000346738190397004, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_RootOrder
+      value: 24
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -15.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -60.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989833, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_Name
+      value: DungeonEnterPortal_Fire
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
 --- !u!1 &115670566
 GameObject:
   m_ObjectHideFlags: 0
@@ -272324,75 +272429,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 428782095}
   m_CullTransparentMesh: 1
---- !u!1001 &447197046
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 6179610771952989829, guid: dd7b8358d74c41b498b62a6f0dc8bd63, type: 3}
-      propertyPath: portalType
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6179610771952989830, guid: dd7b8358d74c41b498b62a6f0dc8bd63, type: 3}
-      propertyPath: m_RootOrder
-      value: 20
-      objectReference: {fileID: 0}
-    - target: {fileID: 6179610771952989830, guid: dd7b8358d74c41b498b62a6f0dc8bd63, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.25
-      objectReference: {fileID: 0}
-    - target: {fileID: 6179610771952989830, guid: dd7b8358d74c41b498b62a6f0dc8bd63, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.25
-      objectReference: {fileID: 0}
-    - target: {fileID: 6179610771952989830, guid: dd7b8358d74c41b498b62a6f0dc8bd63, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -8.32
-      objectReference: {fileID: 0}
-    - target: {fileID: 6179610771952989830, guid: dd7b8358d74c41b498b62a6f0dc8bd63, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6179610771952989830, guid: dd7b8358d74c41b498b62a6f0dc8bd63, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -58.35
-      objectReference: {fileID: 0}
-    - target: {fileID: 6179610771952989830, guid: dd7b8358d74c41b498b62a6f0dc8bd63, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 6179610771952989830, guid: dd7b8358d74c41b498b62a6f0dc8bd63, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 6179610771952989830, guid: dd7b8358d74c41b498b62a6f0dc8bd63, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6179610771952989830, guid: dd7b8358d74c41b498b62a6f0dc8bd63, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6179610771952989830, guid: dd7b8358d74c41b498b62a6f0dc8bd63, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 90
-      objectReference: {fileID: 0}
-    - target: {fileID: 6179610771952989830, guid: dd7b8358d74c41b498b62a6f0dc8bd63, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6179610771952989830, guid: dd7b8358d74c41b498b62a6f0dc8bd63, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6179610771952989833, guid: dd7b8358d74c41b498b62a6f0dc8bd63, type: 3}
-      propertyPath: m_Name
-      value: DungeonPortal
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: dd7b8358d74c41b498b62a6f0dc8bd63, type: 3}
 --- !u!1 &448425445
 GameObject:
   m_ObjectHideFlags: 0
@@ -274463,6 +274499,91 @@ MonoBehaviour:
   m_MinRegionArea: 2
   m_NavMeshData: {fileID: 23800000, guid: 0262c99eb33b95d42b9109ef731bfb37, type: 2}
   m_BuildHeightMesh: 0
+--- !u!1001 &622530765
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3219448029038217988, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_Color.b
+      value: 0.51373744
+      objectReference: {fileID: 0}
+    - target: {fileID: 3219448029038217988, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_Color.g
+      value: 0.6698113
+      objectReference: {fileID: 0}
+    - target: {fileID: 3219448029038217988, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_Color.r
+      value: 0.5023585
+      objectReference: {fileID: 0}
+    - target: {fileID: 3329310721535795156, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: dungeonType
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5000346738190397004, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_Color.b
+      value: 0.51373744
+      objectReference: {fileID: 0}
+    - target: {fileID: 5000346738190397004, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_Color.g
+      value: 0.6698113
+      objectReference: {fileID: 0}
+    - target: {fileID: 5000346738190397004, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_Color.r
+      value: 0.5023585
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_RootOrder
+      value: 21
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -6.33
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -52.82
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989833, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_Name
+      value: DungeonEnterPortal_Earth
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
 --- !u!1 &653982156
 GameObject:
   m_ObjectHideFlags: 0
@@ -294095,6 +294216,91 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1237299916}
   m_CullTransparentMesh: 1
+--- !u!1001 &1239216266
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3219448029038217988, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3219448029038217988, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_Color.g
+      value: 0.9905877
+      objectReference: {fileID: 0}
+    - target: {fileID: 3219448029038217988, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_Color.r
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3329310721535795156, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: dungeonType
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5000346738190397004, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5000346738190397004, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_Color.g
+      value: 0.9905877
+      objectReference: {fileID: 0}
+    - target: {fileID: 5000346738190397004, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_Color.r
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_RootOrder
+      value: 22
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -9.64
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -54.96
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989833, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_Name
+      value: DungeonEnterPortal_Wind
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
 --- !u!1 &1256443736
 GameObject:
   m_ObjectHideFlags: 0
@@ -294808,6 +295014,111 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1369840891}
   m_CullTransparentMesh: 1
+--- !u!1001 &1369870265
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1395587252036519858, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1395587252036519858, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1395587252036519858, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3219448029038217988, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3219448029038217988, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_Color.g
+      value: 0.32703948
+      objectReference: {fileID: 0}
+    - target: {fileID: 3219448029038217988, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_Color.r
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3329310721535795156, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: dungeonType
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3658120759438891103, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3658120759438891103, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5000346738190397004, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5000346738190397004, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_Color.g
+      value: 0.32703948
+      objectReference: {fileID: 0}
+    - target: {fileID: 5000346738190397004, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_Color.r
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_RootOrder
+      value: 23
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -12.83
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -57.49
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989833, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_Name
+      value: DungeonEnterPortal_Water
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
 --- !u!1 &1372318546
 GameObject:
   m_ObjectHideFlags: 0
@@ -295924,6 +296235,111 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1478694236}
   m_CullTransparentMesh: 1
+--- !u!1001 &1488429978
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1395587252036519858, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1395587252036519858, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1395587252036519858, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3219448029038217988, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_Color.b
+      value: 0.3584906
+      objectReference: {fileID: 0}
+    - target: {fileID: 3219448029038217988, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_Color.g
+      value: 0.3584906
+      objectReference: {fileID: 0}
+    - target: {fileID: 3219448029038217988, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_Color.r
+      value: 0.3584906
+      objectReference: {fileID: 0}
+    - target: {fileID: 3329310721535795156, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: dungeonType
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3658120759438891103, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3658120759438891103, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5000346738190397004, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_Color.b
+      value: 0.3584906
+      objectReference: {fileID: 0}
+    - target: {fileID: 5000346738190397004, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_Color.g
+      value: 0.3584906
+      objectReference: {fileID: 0}
+    - target: {fileID: 5000346738190397004, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_Color.r
+      value: 0.3584906
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_RootOrder
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -18.45
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -63.51
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989830, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179610771952989833, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
+      propertyPath: m_Name
+      value: DungeonEnterPortal_Dark
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 65727880f0b7fde46b476e251d70f78b, type: 3}
 --- !u!1 &1493959277
 GameObject:
   m_ObjectHideFlags: 0
@@ -388782,7 +389198,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 21
+  m_RootOrder: 20
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2128402616
 GameObject:

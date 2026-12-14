@@ -15,6 +15,6 @@ EditorBuildSettings:
     path: Assets/Scenes/Game.unity
     guid: 970f07712cc5c254c9b931899f666119
   - enabled: 1
-    path: Assets/Scenes/DungeonSample.unity
-    guid: 11fd067df91c48443b8d94909178bbd9
+    path: Assets/Scenes/DungeonScene.unity
+    guid: c88c0cd07a4e4c94faa02001e5fcd1ed
   m_configObjects: {}
