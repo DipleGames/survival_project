@@ -40,10 +40,10 @@ public class QuickSlotController : MonoBehaviour
     {
         if(Time.timeScale == 0f)
             return;
-        if (slot == null || slot.itemInfo == null)
+        if (slot == null || slot.ItemInfo == null)
             return;
 
-        ItemInfo item = slot.itemInfo;
+        ItemInfo item = slot.ItemInfo;
         ItemType type = (ItemType)item.itemType;
 
         // 장비는 기존 EquipmentManager 사용
