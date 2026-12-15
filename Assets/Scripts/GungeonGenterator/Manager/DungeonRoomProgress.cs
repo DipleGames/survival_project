@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -38,8 +39,8 @@ public class DungeonRoomProgress
         yield break;
     }
 
-    //선택한 다음 방으로 이동
-    public IEnumerator MoveToNextRoom(int nextRoomId)
+    //방 이동 코루틴
+    public IEnumerator MoveRoomCoroutine(int nextRoomId)
     {
         if (Manager == null){Debug.LogError("DungeonManager instance is null."); yield break; }
 
@@ -52,6 +53,9 @@ public class DungeonRoomProgress
         //이동할 방의 레이아웃 확인
         if (!Manager.DungeonData.RoomLayouts.TryGetValue(roomType, out var layout) || layout == null)
         { Debug.LogError($"{roomType} 방 레이아웃이 없습니다.");yield break; }
+
+        //화면 전환 효과 : 가리기
+        yield return DungeonEffectManager.Instance.ScreenWipe(true, 1.0f);
 
         //이전 방 ID 저장 후 현재 방 갱신
         int prevRoomId = Manager.CurrentRoomId;
@@ -76,6 +80,9 @@ public class DungeonRoomProgress
         yield return new WaitForEndOfFrame();
         Manager.GetMapView().DisplayMapView(false);
 
+        //화면 전환 효과 : 보여주기
+        yield return DungeonEffectManager.Instance.ScreenWipe(false, 1.0f);
+
         // 등록된 방 이벤트를 순서대로 실행
         foreach (var roomEvent in roomSetting.EnterRoomEvents)
         {
@@ -84,6 +91,7 @@ public class DungeonRoomProgress
         }
 
         ActiveAllEntity(true);
+
         yield break;
     }
 

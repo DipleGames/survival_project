@@ -11,13 +11,43 @@ public class DungeonEffectManager : MonoBehaviour
 
     [Header("GameSceneUI")]
     [SerializeField] private GameObject GameSceneUI;
+    [SerializeField] private float uiMoveDistance = 100f;
+    [SerializeField] private float uiDuration = 0.5f;
+
+    private Sequence gameUISequence;
 
     public void DisplayGameSceneUI(bool display)
     {
-        if (GameSceneUI == null) GameSceneUI = GameObject.Find("GameSceneUI");
         if (GameSceneUI == null) return;
 
-        GameSceneUI.SetActive(display);
+        //기존 연출 완료 및 제거
+        gameUISequence?.Kill(true);
+
+        if (display)
+        {
+            CanvasGroup canvasGroup = GameSceneUI.GetComponent<CanvasGroup>();
+
+            //투명 상태로 시작
+            canvasGroup.alpha = 0f;
+            GameSceneUI.SetActive(true);
+            gameUISequence = DOTween.Sequence();
+
+            //활성화된 자식 UI들을 아래에서 위로 이동
+            foreach (Transform child in GameSceneUI.transform)
+            {
+                if (!child.gameObject.activeSelf) continue;
+                if (!child.TryGetComponent<RectTransform>(out var rect)) continue;
+                Vector2 endPoint = rect.anchoredPosition;
+                //시작 위치 설정
+                rect.anchoredPosition = endPoint + Vector2.down * uiMoveDistance;
+                //원래 위치로 이동
+                gameUISequence.Join(rect.DOAnchorPosY(endPoint.y, uiDuration).SetEase(Ease.OutCubic));
+            }
+            //전체 UI 페이드 인
+            gameUISequence.Join(canvasGroup.DOFade(1f, uiDuration).SetEase(Ease.OutQuad));
+            gameUISequence.SetLink(GameSceneUI);
+        }
+        else{ GameSceneUI.SetActive(false); }
     }
 
     [Header("LetterBox")]
@@ -25,7 +55,7 @@ public class DungeonEffectManager : MonoBehaviour
     [SerializeField] private RectTransform TopLetterbox;
     [SerializeField] private RectTransform BottomLetterbox;
 
-    public IEnumerator DisplayLetterBox(bool display, float duration = 0.5f)
+    public IEnumerator DisplayLetterBox(bool display, float duration)
     {
         if (LetterboxCanvas == null || TopLetterbox == null || BottomLetterbox == null) yield break;
         
@@ -45,6 +75,8 @@ public class DungeonEffectManager : MonoBehaviour
 
         //화면에서 이동
         Sequence sequence = DOTween.Sequence();
+        sequence.SetLink(LetterboxCanvas);
+
         sequence.Join(TopLetterbox.DOAnchorPosY(display ? 256f : 500f, duration));
         sequence.Join(BottomLetterbox.DOAnchorPosY(display ? -256f : -500f, duration));
 
@@ -65,7 +97,7 @@ public class DungeonEffectManager : MonoBehaviour
     [SerializeField] private GameObject ScreenWipeCanvas;
     [SerializeField] private RectTransform WipeBox;
 
-    public IEnumerator ScreenWipe(bool cover, float duration = 0.5f)
+    public IEnumerator ScreenWipe(bool cover, float duration = 1.5f)
     {
         if(ScreenWipeCanvas == null || WipeBox == null) yield break;
         if(cover)
@@ -77,11 +109,13 @@ public class DungeonEffectManager : MonoBehaviour
         }
         else
         {
-            WipeBox.anchoredPosition = new Vector3(0f, 0f, 0f);
+            WipeBox.anchoredPosition = Vector3.zero;
         }
 
         //화면에서 이동
         Sequence sequence = DOTween.Sequence();
+        sequence.SetLink(ScreenWipeCanvas);
+
         sequence.Join(WipeBox.DOAnchorPosY(cover ? 0f : -900f, duration));
 
         //두 레터박스의 이동이 끝날 때까지 대기
@@ -95,6 +129,14 @@ public class DungeonEffectManager : MonoBehaviour
         }
 
         yield break;
+    }
+
+    public void HideScreen(bool hide)
+    {
+        coverScreen = hide;
+        ScreenWipeCanvas.SetActive(hide);
+        WipeBox.anchoredPosition = Vector3.zero;
+        DisplayGameSceneUI(!hide);
     }
 
     public IEnumerator CameraToTarget(GameObject target, float duration = 0.5f)
@@ -114,8 +156,11 @@ public class DungeonEffectManager : MonoBehaviour
         yield break;
     }
 
+
     //카메라 흔들기
     private bool isShaking = false;
+    private CinemachineBasicMultiChannelPerlin shakeNoise;
+    private float originalAmplitude;
 
     public IEnumerator CameraShake(float strength = 2f, float duration = 0.5f)
     {
@@ -145,19 +190,33 @@ public class DungeonEffectManager : MonoBehaviour
 
         isShaking = true;
 
-        // 기존 흔들림 세기 저장
-        float originalAmplitude = noise.m_AmplitudeGain;
-        noise.m_AmplitudeGain = strength;
+        //기존 흔들림 세기 저장
+        shakeNoise = noise;
+        originalAmplitude = shakeNoise.m_AmplitudeGain;
 
-        // 흔들림 시작
+        shakeNoise.m_AmplitudeGain = strength;
+
+        //흔들림 시작
         yield return new WaitForSeconds(duration);
 
-        // 기존 세기로 복구
-        noise.m_AmplitudeGain = originalAmplitude;
+        //흔들림 복구
+        ResetCameraShake();
 
-        isShaking = false;
         yield break;
     }
+
+    private void ResetCameraShake()
+    {
+        if (shakeNoise != null){ shakeNoise.m_AmplitudeGain = originalAmplitude; }
+
+        shakeNoise = null;
+        isShaking = false;
+    }
+
+
+
+
+
 
     private void Awake()
     {
@@ -170,6 +229,19 @@ public class DungeonEffectManager : MonoBehaviour
         if(ScreenWipeCanvas != null) ScreenWipeCanvas.SetActive(false);
     }
     private void OnDestroy() { if (Instance == this) Clear(); }
-    private void Clear(){ Instance = null; }
+    private void Clear()
+    {
+        //UI 연출 종료
+        gameUISequence?.Kill();
+        gameUISequence = null;
+
+        //카메라 흔들림 복구
+        ResetCameraShake();
+
+        //연출 상태 초기화
+        coverScreen = false;
+
+        Instance = null;
+    }
 
 }

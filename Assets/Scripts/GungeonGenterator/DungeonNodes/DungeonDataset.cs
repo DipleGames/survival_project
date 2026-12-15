@@ -21,7 +21,7 @@ public class DungeonDataset
     //마을에서 선택한 던전 타입
     public static DungeonType SelectedDungeonType { get; set; } = DungeonType.None;
     //[!임시!] 던전 타입 클리어 진행도 : DungeonType 참조
-    public static int DungeonProgress { get; set; } = 1;
+    public static int DungeonProgress { get; set; } = 0;
 
     //던전 전체 지도(graph) : 방 Id를 key로, 방 정보를 value로 저장
     public SortedDictionary<int, Room> DungeonMap = new SortedDictionary<int, Room>();

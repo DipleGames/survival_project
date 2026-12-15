@@ -20,5 +20,5 @@ using System.Collections.Generic;
 public class DungeonSaveData
 {
     // 클리어한 던전 타입 목록
-    public List<DungeonType> completedDungeons = new();
+    public int DungeonStage = 0;
 }

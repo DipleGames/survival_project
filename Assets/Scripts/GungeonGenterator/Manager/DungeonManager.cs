@@ -57,7 +57,18 @@ public class DungeonManager : MonoBehaviour
     //던전 함수들
     public DungeonRoomProgress progress { get; private set; } = new DungeonRoomProgress();
     public void RoomComplete(){ progress.RoomComplete(); }                                  //현재 방 클리어 처리
-    public void MoveTo(int roomId){ StartCoroutine(progress.MoveToNextRoom(roomId)); }      //다음 방으로 이동 처리
+    private Coroutine moveRoomCoroutine;                                                    //방 이동 코루틴
+    public void MoveTo(int roomId)                                                          //방 이동
+    {
+        if (moveRoomCoroutine != null) return;
+        moveRoomCoroutine = StartCoroutine(MoveRoom(roomId));
+    }
+    private IEnumerator MoveRoom(int roomId)
+    {
+        yield return progress.MoveRoomCoroutine(roomId);
+        //정상 종료 및 yield break 이후 참조 해제
+        moveRoomCoroutine = null;
+    }
     public void IsRemainMonster()                                                           //몬스터가 남아있는지 체크
     {
         if (progress.completeRoomCheckCoroutine != null) return;
@@ -104,7 +115,10 @@ public class DungeonManager : MonoBehaviour
 
     private IEnumerator Start()
     {
-        //플레이어 전투 모드 활성화
+        //로딩이 끝날때까지 화면을 가림
+        DungeonEffectManager.Instance.HideScreen(true);
+
+        //플레이어 조작 비활성화
         progress.ActiveAllEntity(false);
 
         RoomType start = RoomType.Start;
@@ -113,14 +127,14 @@ public class DungeonManager : MonoBehaviour
         if (setting == null || !DungeonData.RoomLayouts.TryGetValue(start, out var layout) || layout == null)
         {Debug.LogError("시작방 설정 또는 레이아웃이 없습니다.");yield break; }
 
-        //플레이어 조작 비활성화
-        progress.ActiveAllEntity(false);
-
         //포탈 초기화
         Portal.GetComponent<DungeonPortal>().UpdatePortalInDungeonData(start);
 
         //방 레이어 초기화
         progress.SetCurrentRoomLayer(start);
+
+        //로딩이 종료되면 화면을 다시 보여줌
+        yield return DungeonEffectManager.Instance.ScreenWipe(false);
 
         //시작방 이벤트 순서대로 실행
         foreach (var roomEvent in setting.EnterRoomEvents)

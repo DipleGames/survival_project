@@ -24,10 +24,8 @@ public class EnterDungeonPortal : MonoBehaviour
         OpendDoorSprite = transform.Find("OpenDoor").GetComponent<SpriteRenderer>();
         CloseDoorSprite = transform.Find("CloseDoor").GetComponent<SpriteRenderer>();
 
-        //!!!!!!!!!!!!!던전 열린 여부를 DungeonDataset에서 확인, 추후 변경될 수 있음
-        if(((int)dungeonType) > DungeonDataset.DungeonProgress) IsDoorOpen = false;
-        else IsDoorOpen = true;
-
+        //던전 진행도에 따른 포탈 개방
+        IsDoorOpen = dungeonType != DungeonType.None && (int)dungeonType <= (DungeonDataset.DungeonProgress + 1);
         SetDoorState(IsDoorOpen);
     }
 
