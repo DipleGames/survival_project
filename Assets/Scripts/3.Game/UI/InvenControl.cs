@@ -54,7 +54,10 @@ public class InvenControl : MonoBehaviour
         {
             PanelControl(1);
         }
-
+        if(Input.GetKeyDown(KeyCode.E))
+        {
+            PanelControl(2);
+        }
         // UI가 켜져있을경우 A,D 키를 눌러 다른 탭으로 이동
         if (UIisON)
         {
