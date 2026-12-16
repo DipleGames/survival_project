@@ -1,11 +1,13 @@
 using System.Collections.Generic;
 using UnityEngine;
+using System;
 
 public class ItemManager : Singleton<ItemManager>
 {
     [Header("Item Data")]
     public Dictionary<int, ItemInfo> itemInfos = new();
     public Dictionary<int, int> haveItems = new();
+    public event Action<int, int> OnItemCountChanged; // 아이템 수량 변경 시 호출되는 이벤트
     public List<Item> itemDatas = new();
 
     [SerializeField] private List<EquipmentItemInstance> equipmentInstances = new(); //장착 아이템 인스턴스 목록을 생성함
@@ -200,7 +202,27 @@ public class ItemManager : Singleton<ItemManager>
         }
 
         haveItems[itemId] = GetItemCount(itemId) + count;
+
+        // 수량 증가 알림
+        OnItemCountChanged?.Invoke(itemId, haveItems[itemId]);
     }
+
+/*    public bool UseItem(int itemId, int count)
+    {
+        if (count <= 0)
+            return false;
+        if (!itemInfos.ContainsKey(itemId))
+        {
+            Debug.LogWarning($"[ItemManager] 등록되지 않은 아이템 ID: {itemId}", this);
+            return false;
+        }
+        if (GetItemCount(itemId) < count)
+        {
+            Debug.LogWarning($"[ItemManager] 아이템 ID: {itemId}의 보유 수량이 부족합니다.", this);
+            return false;
+        }
+        return TryRemoveItem(itemId, count);
+    }*/
 
     /// <summary>
     /// 보유 수량이 충분하면 차감하고 true를 반환한다.
@@ -217,6 +239,8 @@ public class ItemManager : Singleton<ItemManager>
         else
             haveItems[itemId] = remaining;
 
+        // 수량 감소 알림
+        OnItemCountChanged?.Invoke(itemId, remaining);
         return true;
     }
 

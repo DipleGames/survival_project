@@ -1,91 +1,102 @@
-using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class QuickSlot : MonoBehaviour,
-    IDropHandler, IBeginDragHandler, IDragHandler, IEndDragHandler
+    IDropHandler,
+    IBeginDragHandler,
+    IDragHandler,
+    IEndDragHandler,
+    IPointerClickHandler
 {
-    [SerializeField] Image itemImage;
-    [SerializeField] ItemInventoryDrag dragSlot;
-    [SerializeField] QuickSlotManager quickSlotManager;
-    [SerializeField] Image slotBackground;
+    [SerializeField] private Image itemImage;
+    [SerializeField] private ItemInventoryDrag dragSlot;
+    [SerializeField] private QuickSlotManager quickSlotManager;
+    [SerializeField] private Image slotBackground;
+    [SerializeField] private QuickSlotController quickSlotController;
+    [SerializeField] private TMP_Text quantityText;
 
-    private static readonly HashSet<QuickSlot> allSlots = new();
-    ItemInfo itemInfo;
+    // 실제 등록 정보는 관리자에게 조회
+    public ItemInfo ItemInfo =>
+        quickSlotManager != null
+            ? quickSlotManager.GetItem(this)
+            : null;
 
-    // 다른 슬롯에서 현재 아이템을 조회하기 위한 프로퍼티
-    public ItemInfo ItemInfo => itemInfo;
-
-    private void Awake()
-    {
-        allSlots.Add(this);
-        // 게임 시작 시 빈 슬롯 상태로 초기화
-        SetItemDirect(null);
-    }
-
-    private void OnDestroy()
-    {
-        allSlots.Remove(this);
-    }
-
-    // 퀵슬롯에 아이템 설정
+    // 등록 변경은 관리자에게 요청
     public void SetItem(ItemInfo item)
     {
-        // 이미 다른 퀵슬롯에 등록된 동일 아이템 제거
-        if (item != null)
-        {
-            foreach (QuickSlot slot in allSlots)
-            {
-                if (slot != this && slot.itemInfo?.itemId == item.itemId)
-                {
-                    slot.SetItemDirect(null);
-                }
-            }
-        }
-
-        SetItemDirect(item);
+        if (quickSlotManager != null)
+            quickSlotManager.SetSlotItem(this, item);
     }
-    // 아이템 정보와 이미지만 직접 변경
-    private void SetItemDirect(ItemInfo item)
-    {
-        itemInfo = item;
 
-        // 아이템 아이콘 변경
-        itemImage.sprite = item == null ? null : Resources.Load<Sprite>($"Item/{item.itemId}");
+    // 화면 표시만 담당
+    public void Render(ItemInfo item, int count)
+    {
+        itemImage.sprite = item == null
+            ? null
+            : Resources.Load<Sprite>($"Item/{item.itemId}");
 
         itemImage.enabled = item != null;
 
-        // 기존 슬롯 배경 유지, 색상만 변경
-        slotBackground.color = item == null ? Color.white : new Color(0.85f, 0.7f, 0.5f, 1f);
+        slotBackground.color = item == null
+            ? Color.white
+            : new Color(0.85f, 0.7f, 0.5f, 1f);
+
+        if (quantityText != null)
+        {
+            bool showQuantity = item != null && count >= 2;
+
+            quantityText.gameObject.SetActive(showQuantity);
+
+            if (showQuantity)
+                quantityText.text = count.ToString();
+        }
+    }
+
+    // 기존 호출부에서 갱신을 요청할 때 사용
+    public void RefreshQuantity()
+    {
+        if (quickSlotManager != null)
+            quickSlotManager.RefreshSlot(this);
     }
 
     public void OnDrop(PointerEventData eventData)
     {
-        // 코드 QuickSlotManager에서 처리
-        quickSlotManager.HandleDrop(this, eventData);
+        if (quickSlotManager != null)
+            quickSlotManager.HandleDrop(this, eventData);
     }
 
     public void OnBeginDrag(PointerEventData eventData)
     {
-        if (itemInfo == null) return;
+        ItemInfo item = ItemInfo;
 
-        dragSlot.itemInfo = itemInfo;
-        dragSlot.GetComponentInChildren<Image>().sprite = itemImage.sprite;
+        if (item == null || dragSlot == null)
+            return;
+
+        dragSlot.itemInfo = item;
+        dragSlot.GetComponentInChildren<Image>().sprite =
+            itemImage.sprite;
+
         dragSlot.gameObject.SetActive(true);
-
-        // 원본 아이템은 드롭 성공 전까지 유지
     }
 
     public void OnDrag(PointerEventData eventData)
     {
-        if (itemInfo == null) return;
+        if (ItemInfo == null || dragSlot == null)
+            return;
 
-        RectTransform dragRect = dragSlot.GetComponent<RectTransform>();
+        RectTransform dragRect =
+            dragSlot.GetComponent<RectTransform>();
 
-        RectTransform parentRect = dragRect.parent as RectTransform;
+        RectTransform parentRect =
+            dragRect.parent as RectTransform;
 
-        if (RectTransformUtility.ScreenPointToWorldPointInRectangle(parentRect, eventData.position, eventData.pressEventCamera, out Vector3 worldPos))
+        if (RectTransformUtility.ScreenPointToWorldPointInRectangle(
+            parentRect,
+            eventData.position,
+            eventData.pressEventCamera,
+            out Vector3 worldPos))
         {
             dragRect.position = worldPos;
         }
@@ -93,16 +104,16 @@ public class QuickSlot : MonoBehaviour,
 
     public void OnEndDrag(PointerEventData eventData)
     {
-        dragSlot.gameObject.SetActive(false);
+        if (dragSlot != null)
+            dragSlot.DeleteDragData();
     }
-    public static void ClearItemFromAll(int itemId)
+
+    public void OnPointerClick(PointerEventData eventData)
     {
-        foreach (QuickSlot slot in allSlots)
+        if (eventData.button == PointerEventData.InputButton.Right &&
+            quickSlotController != null)
         {
-            if (slot.itemInfo?.itemId == itemId)
-            {
-                slot.SetItemDirect(null);
-            }
+            quickSlotController.TryUseSlot(this);
         }
     }
 }

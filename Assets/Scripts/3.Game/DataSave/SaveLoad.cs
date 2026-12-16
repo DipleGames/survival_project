@@ -93,7 +93,20 @@ public class SaveLoad : MonoBehaviour
             //장착중인 장비
             if (EquipmentManager != null)
             {
-                data.player.equippedItemId = EquipmentManager.EquippedItemId;
+                data.player.equippedItemId =
+                    EquipmentManager.GetEquippedItemId(EquipmentSlotType.Weapon);
+
+                data.player.miningItemId =
+                    EquipmentManager.GetEquippedItemId(EquipmentSlotType.Mining);
+
+                data.player.loggingItemId =
+                    EquipmentManager.GetEquippedItemId(EquipmentSlotType.Logging);
+
+                data.player.fishingItemId =
+                    EquipmentManager.GetEquippedItemId(EquipmentSlotType.Fishing);
+
+                data.player.seedItemId =
+                    EquipmentManager.GetEquippedItemId(EquipmentSlotType.Seed);
             }
             // 보유 아이템의 key와 value 저장
             data.player.inventory.items = new List<ItemStackSaveData>();
@@ -105,27 +118,8 @@ public class SaveLoad : MonoBehaviour
                     count = item.Value
                 });
             }
-            // 인벤토리 슬롯상태 저장
-            /*var inventoryData = ItemInventory.CallInventoryData();
-            data.player.inventory.inventorySlots.Clear();
-            foreach (var category in inventoryData)
-            {
-                int?[] slots = category.Value;
-
-                for (int i = 0; i < slots.Length; i++)
-                {
-                    data.player.inventory.inventorySlots.Add(
-                        new InventorySlotSaveData
-                        {
-                            category = category.Key,
-                            slotIndex = i,
-                            itemId = slots[i] ?? -1
-                        });
-                }
-            }*/
             data.player.inventory.inventorySlots = ItemInventory.CallInventoryData();
             data.player.inventory.quickSlots = QuickSlotManager.CallQuickSlotData();
-
 
             // 그외 재료 - 아직 Load 미지정
             data.player.inventory.materials = new List<MaterialSaveData>();
@@ -244,7 +238,10 @@ public class SaveLoad : MonoBehaviour
         if (!ItemInventory.RestoreSlots(inventory.inventorySlots))
             return;
         // 장비 복원 
-        EquipmentManager.LoadEquipment(data.player.equippedItemId);
+        if (EquipmentManager != null)
+        {
+            EquipmentManager.LoadEquipment(data.player);
+        }
         // 퀵슬롯 복원
         QuickSlotManager.LoadQuickSlotData(inventory.quickSlots);
 

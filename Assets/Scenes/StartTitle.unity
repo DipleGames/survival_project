@@ -2329,6 +2329,7 @@ MonoBehaviour:
   - itemId: 1000000
     itemName: "\uB098\uBB34 \uC6B8\uD0C0\uB9AC"
     itemType: 0
+    equipmentSlotType: 0
     acquisitions: 0
     needMaterialTypes: 0
     needMaterialCounts: 2
@@ -2342,6 +2343,7 @@ MonoBehaviour:
   - itemId: 1000001
     itemName: "\uB300\uB098\uBB34 \uC6B8\uD0C0\uB9AC"
     itemType: 0
+    equipmentSlotType: 0
     acquisitions: 0
     needMaterialTypes: 1
     needMaterialCounts: 2
@@ -2355,6 +2357,7 @@ MonoBehaviour:
   - itemId: 1000002
     itemName: "\uC9C4\uD759 \uBCBD\uB3CC"
     itemType: 0
+    equipmentSlotType: 0
     acquisitions: 1
     needMaterialTypes: 14,18
     needMaterialCounts: 1,1
@@ -2368,6 +2371,7 @@ MonoBehaviour:
   - itemId: 1000003
     itemName: "\uB098\uBB34 \uCC3D"
     itemType: 0
+    equipmentSlotType: 0
     acquisitions: 0
     needMaterialTypes: 0,12
     needMaterialCounts: 1,1
@@ -2381,6 +2385,7 @@ MonoBehaviour:
   - itemId: 1000004
     itemName: "\uB300\uB098\uBB34 \uCC3D"
     itemType: 0
+    equipmentSlotType: 0
     acquisitions: 0
     needMaterialTypes: 1,12
     needMaterialCounts: 1,1
@@ -2395,6 +2400,7 @@ MonoBehaviour:
   - itemId: 1010000
     itemName: "\uB9DB \uC5C6\uB294 \uC0DD\uC120 \uAD6C\uC774 "
     itemType: 1
+    equipmentSlotType: 0
     acquisitions: 1
     needMaterialTypes: 4,7,19
     needMaterialCounts: 2,1,1
@@ -2408,6 +2414,7 @@ MonoBehaviour:
   - itemId: 1010001
     itemName: "\uB9DB\uC788\uB294 \uC0DD\uC120 \uAD6C\uC774 "
     itemType: 1
+    equipmentSlotType: 0
     acquisitions: 1
     needMaterialTypes: 5,8,15,19
     needMaterialCounts: 2,1,1,1
@@ -2422,6 +2429,7 @@ MonoBehaviour:
   - itemId: 1010002
     itemName: "\uD669\uD640\uD55C \uC0DD\uC120 \uAD6C\uC774 "
     itemType: 1
+    equipmentSlotType: 0
     acquisitions: 1
     needMaterialTypes: 6,9,15,19
     needMaterialCounts: 1,1,1,1
@@ -2435,6 +2443,7 @@ MonoBehaviour:
   - itemId: 1010003
     itemName: "\uD654\uC5FC\uBCD1 "
     itemType: 5
+    equipmentSlotType: 0
     acquisitions: 0
     needMaterialTypes: 10,11
     needMaterialCounts: 1,1
@@ -2448,6 +2457,7 @@ MonoBehaviour:
   - itemId: 1020000
     itemName: "\uB300\uB098\uBB34 \uD1B5\uBC1C"
     itemType: 2
+    equipmentSlotType: 0
     acquisitions: 0
     needMaterialTypes: 1,12
     needMaterialCounts: 5,3
@@ -2461,6 +2471,7 @@ MonoBehaviour:
   - itemId: 1020001
     itemName: "\uBB3C \uB728\uAE30 \uC88B\uC740 \uBCD1"
     itemType: 2
+    equipmentSlotType: 0
     acquisitions: 0
     needMaterialTypes: 12,13
     needMaterialCounts: 1,1
@@ -2473,6 +2484,7 @@ MonoBehaviour:
   - itemId: 1030000
     itemName: "\uAF2C\uCE58"
     itemType: 3
+    equipmentSlotType: 0
     acquisitions: 0
     needMaterialTypes: 3
     needMaterialCounts: 1
@@ -2486,6 +2498,7 @@ MonoBehaviour:
   - itemId: 1030001
     itemName: "\uC9C4\uD759"
     itemType: 3
+    equipmentSlotType: 0
     acquisitions: 1
     needMaterialTypes: 17,20
     needMaterialCounts: 1,1
@@ -2498,6 +2511,7 @@ MonoBehaviour:
   - itemId: 2020000
     itemName: "\uC2A4\uC704\uC2A4 \uC544\uBBF8 \uB098\uC774\uD504"
     itemType: 2
+    equipmentSlotType: 0
     acquisitions: 5
     needMaterialTypes: 
     needMaterialCounts: 
@@ -2513,6 +2527,7 @@ MonoBehaviour:
   - itemId: 2020001
     itemName: "\uC0BD "
     itemType: 2
+    equipmentSlotType: 0
     acquisitions: 5
     needMaterialTypes: 
     needMaterialCounts: 
@@ -2526,6 +2541,7 @@ MonoBehaviour:
   - itemId: 2020002
     itemName: "\uBB3C\uC774 \uB2F4\uAE34 \uBCD1"
     itemType: 2
+    equipmentSlotType: 0
     acquisitions: 6
     needMaterialTypes: 20
     needMaterialCounts: 1
@@ -2539,6 +2555,7 @@ MonoBehaviour:
   - itemId: 2030000
     itemName: "\uB098\uBB34 "
     itemType: 3
+    equipmentSlotType: 0
     acquisitions: 2
     needMaterialTypes: 
     needMaterialCounts: 
@@ -2553,6 +2570,7 @@ MonoBehaviour:
   - itemId: 2030001
     itemName: "\uB300\uB098\uBB34"
     itemType: 3
+    equipmentSlotType: 0
     acquisitions: 2
     needMaterialTypes: 
     needMaterialCounts: 
@@ -2568,6 +2586,7 @@ MonoBehaviour:
   - itemId: 2030002
     itemName: "\uD751\uB2E8 \uB098\uBB34"
     itemType: 3
+    equipmentSlotType: 0
     acquisitions: 2
     needMaterialTypes: 
     needMaterialCounts: 
@@ -2582,6 +2601,7 @@ MonoBehaviour:
   - itemId: 2030003
     itemName: "\uB098\uBB47 \uAC00\uC9C0 "
     itemType: 3
+    equipmentSlotType: 0
     acquisitions: 2
     needMaterialTypes: 
     needMaterialCounts: 
@@ -2594,6 +2614,7 @@ MonoBehaviour:
   - itemId: 2030004
     itemName: "\uC5F4\uB9E4"
     itemType: 3
+    equipmentSlotType: 0
     acquisitions: 3
     needMaterialTypes: 
     needMaterialCounts: 
@@ -2608,6 +2629,7 @@ MonoBehaviour:
   - itemId: 2030005
     itemName: "\uD5A5\uC774 \uC88B\uC740 \uC5F4\uB9E4"
     itemType: 3
+    equipmentSlotType: 0
     acquisitions: 3
     needMaterialTypes: 
     needMaterialCounts: 
@@ -2621,6 +2643,7 @@ MonoBehaviour:
   - itemId: 2030006
     itemName: "\uD5A5\uC774 \uC77C\uD488\uC778 \uC5F4\uB9E4"
     itemType: 3
+    equipmentSlotType: 0
     acquisitions: 3
     needMaterialTypes: 
     needMaterialCounts: 
@@ -2634,6 +2657,7 @@ MonoBehaviour:
   - itemId: 2030007
     itemName: "\uBB3C\uACE0\uAE30"
     itemType: 3
+    equipmentSlotType: 0
     acquisitions: 4,5
     needMaterialTypes: 
     needMaterialCounts: 
@@ -2647,6 +2671,7 @@ MonoBehaviour:
   - itemId: 2030008
     itemName: "\uBA39\uC74C\uC9C1\uD55C \uBB3C\uACE0\uAE30 "
     itemType: 3
+    equipmentSlotType: 0
     acquisitions: 4,5
     needMaterialTypes: 
     needMaterialCounts: 
@@ -2660,6 +2685,7 @@ MonoBehaviour:
   - itemId: 2030009
     itemName: "\uBE44\uB2E8 \uBB3C\uACE0\uAE30"
     itemType: 3
+    equipmentSlotType: 0
     acquisitions: 4,5
     needMaterialTypes: 
     needMaterialCounts: 
@@ -2673,6 +2699,7 @@ MonoBehaviour:
   - itemId: 2030010
     itemName: "\uD5DD\uAC8A"
     itemType: 3
+    equipmentSlotType: 0
     acquisitions: 4,5
     needMaterialTypes: 
     needMaterialCounts: 
@@ -2685,6 +2712,7 @@ MonoBehaviour:
   - itemId: 2030011
     itemName: "\uBCF4\uB4DC\uCE74"
     itemType: 3
+    equipmentSlotType: 0
     acquisitions: 5
     needMaterialTypes: 
     needMaterialCounts: 
@@ -2698,6 +2726,7 @@ MonoBehaviour:
   - itemId: 2030012
     itemName: "\uBC27\uC904"
     itemType: 3
+    equipmentSlotType: 0
     acquisitions: 4
     needMaterialTypes: 
     needMaterialCounts: 
@@ -2713,6 +2742,7 @@ MonoBehaviour:
   - itemId: 2030013
     itemName: "\uBE48 \uBCD1"
     itemType: 3
+    equipmentSlotType: 0
     acquisitions: 5
     needMaterialTypes: 
     needMaterialCounts: 
@@ -2725,6 +2755,7 @@ MonoBehaviour:
   - itemId: 2030014
     itemName: "\uBC00\uAC00\uB8E8"
     itemType: 3
+    equipmentSlotType: 0
     acquisitions: 5
     needMaterialTypes: 
     needMaterialCounts: 
@@ -2738,6 +2769,7 @@ MonoBehaviour:
   - itemId: 2030015
     itemName: "\uD759"
     itemType: 3
+    equipmentSlotType: 0
     acquisitions: 6
     needMaterialTypes: 
     needMaterialCounts: 
@@ -2751,6 +2783,7 @@ MonoBehaviour:
   - itemId: 1030002
     itemName: "\uC18C\uAE08"
     itemType: 3
+    equipmentSlotType: 0
     acquisitions: 6
     needMaterialTypes: 20
     needMaterialCounts: 1
@@ -2764,6 +2797,7 @@ MonoBehaviour:
   - itemId: 1030003
     itemName: "\uCC9C\uC77C\uC5FC"
     itemType: 3
+    equipmentSlotType: 0
     acquisitions: 6
     needMaterialTypes: 20
     needMaterialCounts: 1
@@ -2777,6 +2811,7 @@ MonoBehaviour:
   - itemId: 1001
     itemName: Sword
     itemType: 5
+    equipmentSlotType: 0
     acquisitions: 0
     needMaterialTypes: 
     needMaterialCounts: 

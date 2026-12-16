@@ -1,27 +1,24 @@
-
 using System.Collections;
 using UnityEngine;
 
-//이벤트 구독, 스탯 조회, 버튼 입력 처리 담당
+// 스탯 조회와 이벤트 구독 담당
 public class PlayerStatsController : MonoBehaviour
 {
-    [SerializeField] private PlayerStatsView view;
-
+    private PlayerStatsView view;
     private PlayerStatus status;
     private Coroutine connectCoroutine;
-    private bool isOpen;
+
+    private void Awake()
+    {
+        view = GetComponent<PlayerStatsView>();
+    }
 
     private void OnEnable()
     {
-        view.ToggleButton.onClick.AddListener(TogglePanel);
-
-        isOpen = false;
-        view.SetPanelVisible(false);
-
         connectCoroutine = StartCoroutine(ConnectPlayer());
     }
 
-    private IEnumerator ConnectPlayer() //플레이 루프 진입 시 Player(Clone) 생성되므로 코루틴으로 연결 시도, PlayerStatus가 생성될 때까지 대기.
+    private IEnumerator ConnectPlayer()
     {
         Player player = FindObjectOfType<Player>();
 
@@ -32,15 +29,8 @@ public class PlayerStatsController : MonoBehaviour
         }
 
         status = player.Status;
-
         status.OnStatsChanged += RefreshUI;
         RefreshUI();
-    }
-
-    private void TogglePanel()
-    {
-        isOpen = !isOpen;
-        view.SetPanelVisible(isOpen);
     }
 
     private void RefreshUI()
@@ -50,14 +40,16 @@ public class PlayerStatsController : MonoBehaviour
 
     private void OnDisable()
     {
-        view.ToggleButton.onClick.RemoveListener(TogglePanel);
-
         if (connectCoroutine != null)
+        {
             StopCoroutine(connectCoroutine);
+            connectCoroutine = null;
+        }
 
         if (status != null)
+        {
             status.OnStatsChanged -= RefreshUI;
-
-        status = null;
+            status = null;
+        }
     }
 }
