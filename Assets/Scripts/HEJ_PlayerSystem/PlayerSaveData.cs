@@ -22,9 +22,14 @@ public class PlayerSaveData
     public float MaxHp;
 
     // 현재 장착한 아이템의 ID
+    // 무기
     public int equippedItemId = -1;
-    // 다른부위도 장착하게 된다면 아래 코드 사용
-    //  public int[] equippedItemIds = { -1, -1, -1, -1 };
+
+    // 생활 장비
+    public int miningItemId = -1;
+    public int loggingItemId = -1;
+    public int fishingItemId = -1;
+    public int seedItemId = -1;
     // 기존 코드. 에러가 일어나면 확인하고 없다면 삭제
     //public List<string> equippedItemIDs = new();
 
