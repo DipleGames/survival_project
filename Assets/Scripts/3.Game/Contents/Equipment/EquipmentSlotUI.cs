@@ -49,31 +49,23 @@ public class EquipmentSlotUI : MonoBehaviour,
         GameObject dragged = eventData.pointerDrag;
 
         // 장비 리스트 → 장착 슬롯
-        EquipmentListItemUI fromList =
-            dragged.GetComponent<EquipmentListItemUI>();
+        EquipmentListItemUI fromList = dragged.GetComponent<EquipmentListItemUI>();
 
         if (fromList != null)
         {
-            equipmentManager.EquipItem(
-                fromList.ItemInfo,
-                slotType
-            );
+            equipmentManager.EquipItem(fromList.ItemInfo,slotType);
 
             return;
         }
 
         // 퀵슬롯 → 장착 슬롯
-        QuickSlot fromQuick =
-            dragged.GetComponent<QuickSlot>();
+        QuickSlot fromQuick = dragged.GetComponent<QuickSlot>();
 
         if (fromQuick != null)
         {
-            ItemInfo previousItem =
-                equipmentManager.GetEquippedItem(slotType);
+            ItemInfo previousItem = equipmentManager.GetEquippedItem(slotType);
 
-            if (equipmentManager.EquipItem(
-                fromQuick.ItemInfo,
-                slotType))
+            if (equipmentManager.EquipItem(fromQuick.ItemInfo, slotType))
             {
                 fromQuick.SetItem(previousItem);
             }
@@ -82,32 +74,25 @@ public class EquipmentSlotUI : MonoBehaviour,
         }
 
         // 일반 인벤토리 → 장착 슬롯
-        ItemInvenSlot fromInventory =
-            dragged.GetComponent<ItemInvenSlot>();
+        ItemInvenSlot fromInventory = dragged.GetComponent<ItemInvenSlot>();
 
         if (fromInventory != null)
         {
-            equipmentManager.EquipItem(
-                fromInventory.ItemInfo,
-                slotType
-            );
+            equipmentManager.EquipItem(fromInventory.ItemInfo, slotType);
         }
     }
 
     // 드래그 시작
     public void OnBeginDrag(PointerEventData eventData)
     {
-        ItemInfo item =
-            equipmentManager.GetEquippedItem(slotType);
+        ItemInfo item = equipmentManager.GetEquippedItem(slotType);
 
         if (item == null)
             return;
 
         dragSlot.itemInfo = item;
-
-        dragSlot.GetComponentInChildren<Image>(true).sprite =
-            Resources.Load<Sprite>($"Item/{item.itemId}");
-
+        // 비활성화된 자식 오브젝트의 Image 컴포넌트도 가져오기 위해 true 전달
+        dragSlot.GetComponentInChildren<Image>(true).sprite = Resources.Load<Sprite>($"Item/{item.itemId}");
         dragSlot.gameObject.SetActive(true);
 
         OnDrag(eventData);
@@ -119,17 +104,12 @@ public class EquipmentSlotUI : MonoBehaviour,
         if (!equipmentManager.IsEquipped(slotType))
             return;
 
-        RectTransform dragRect =
-            dragSlot.GetComponent<RectTransform>();
+        RectTransform dragRect = dragSlot.GetComponent<RectTransform>();
 
-        RectTransform parentRect =
-            dragRect.parent as RectTransform;
+        RectTransform parentRect = dragRect.parent as RectTransform;
 
         if (RectTransformUtility.ScreenPointToWorldPointInRectangle(
-            parentRect,
-            eventData.position,
-            eventData.pressEventCamera,
-            out Vector3 worldPos))
+            parentRect,eventData.position,eventData.pressEventCamera,out Vector3 worldPos))
         {
             dragRect.position = worldPos;
         }
@@ -145,8 +125,7 @@ public class EquipmentSlotUI : MonoBehaviour,
     // 우클릭 장착 해제
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (eventData.button ==
-            PointerEventData.InputButton.Right)
+        if (eventData.button == PointerEventData.InputButton.Right)
         {
             equipmentManager.UnequipItem(slotType);
         }
@@ -155,20 +134,16 @@ public class EquipmentSlotUI : MonoBehaviour,
     // 슬롯 UI 갱신
     public void RefreshUI()
     {
-        ItemInfo item =
-            equipmentManager.GetEquippedItem(slotType);
+        ItemInfo item = equipmentManager.GetEquippedItem(slotType);
 
         // 아이템 이미지
-        itemIcon.sprite = item == null
-            ? null
-            : Resources.Load<Sprite>($"Item/{item.itemId}");
+        itemIcon.sprite = item == null ? null : Resources.Load<Sprite>($"Item/{item.itemId}");
 
         itemIcon.enabled = itemIcon.sprite != null;
 
         // 무기 슬롯에만 내구도 표시
         bool showDurability =
-            slotType == EquipmentSlotType.Weapon &&
-            equipmentManager.EquippedWeaponData != null;
+            slotType == EquipmentSlotType.Weapon && equipmentManager.EquippedWeaponData != null;
 
         if (durabilityBar != null)
         {
@@ -177,8 +152,7 @@ public class EquipmentSlotUI : MonoBehaviour,
 
         if (showDurability && durabilityFill != null)
         {
-            durabilityFill.fillAmount =
-                equipmentManager.GetDurabilityNormalized();
+            durabilityFill.fillAmount = equipmentManager.GetDurabilityNormalized();
         }
     }
 }

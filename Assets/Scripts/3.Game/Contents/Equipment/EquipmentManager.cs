@@ -54,7 +54,7 @@ public class EquipmentManager : MonoBehaviour
             OnItemRemoved(itemId);
         }
     }
-    // 아이템이 어느 슬롯에 장착되는지 반환
+    // 장착 가능한 슬롯 타입 반환
     public EquipmentSlotType GetSlotType(ItemInfo item)
     {
         if (item == null)
@@ -133,16 +133,13 @@ public class EquipmentManager : MonoBehaviour
     }
 
     // 아이템 장착 및 교체
-    
     public bool EquipItem(ItemInfo item)
     {
         EquipmentSlotType slotType = GetSlotType(item);
 
         return EquipItem(item, slotType);
     }
-    public bool EquipItem(
-    ItemInfo item,
-    EquipmentSlotType slotType)
+    public bool EquipItem(ItemInfo item, EquipmentSlotType slotType)
     {
         if (itemManager == null)
             itemManager = ItemManager.Instance;

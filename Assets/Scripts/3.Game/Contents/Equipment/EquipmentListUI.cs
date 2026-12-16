@@ -5,11 +5,8 @@ public class EquipmentListUI : MonoBehaviour
 {
     [Header("참조")]
     [SerializeField] private EquipmentManager equipmentManager;
-
     [SerializeField] private Transform content;
-
     [SerializeField] private EquipmentListItemUI itemPrefab;
-
     [SerializeField] private ItemInventoryDrag dragSlot;
 
     [Header("빈 목록 안내")]
@@ -25,7 +22,6 @@ public class EquipmentListUI : MonoBehaviour
     private void Start()
     {
         started = true;
-
         Connect();
     }
 
@@ -48,7 +44,6 @@ public class EquipmentListUI : MonoBehaviour
             return;
 
         itemManager.OnItemCountChanged += HandleItemCountChanged;
-
         equipmentManager.OnEquipmentChanged += RefreshEquippedMarks;
 
         RefreshList();
@@ -110,8 +105,7 @@ public class EquipmentListUI : MonoBehaviour
         // 무기 → 채광 → 벌목 → 낚시 → 씨앗 순서 정렬
         availableItems.Sort((a, b) =>
         {
-            int result = equipmentManager.GetSlotType(a)
-                .CompareTo(equipmentManager.GetSlotType(b));
+            int result = equipmentManager.GetSlotType(a).CompareTo(equipmentManager.GetSlotType(b));
 
             if (result != 0)
                 return result;
@@ -126,8 +120,7 @@ public class EquipmentListUI : MonoBehaviour
             // UI가 부족한 경우에만 생성
             if (index >= slots.Count)
             {
-                EquipmentListItemUI newSlot =
-                    Instantiate(itemPrefab, content);
+                EquipmentListItemUI newSlot = Instantiate(itemPrefab, content);
 
                 slots.Add(newSlot);
             }
@@ -135,13 +128,7 @@ public class EquipmentListUI : MonoBehaviour
             EquipmentListItemUI slot = slots[index];
 
             slot.gameObject.SetActive(true);
-
-            slot.Setup(
-                item,
-                itemManager.GetItemCount(item.itemId),
-                equipmentManager,
-                dragSlot
-            );
+            slot.Setup(item, itemManager.GetItemCount(item.itemId), equipmentManager, dragSlot);
 
             index++;
         }
