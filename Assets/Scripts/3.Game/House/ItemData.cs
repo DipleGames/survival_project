@@ -7,6 +7,8 @@ public class ItemInfo
     public int itemId;
     public string itemName;
     public int itemType;
+    // 장비아이템 슬롯관련
+    public EquipmentSlotType equipmentSlotType;
     public string acquisitions;
     public string needMaterialTypes;
     public string needMaterialCounts;
