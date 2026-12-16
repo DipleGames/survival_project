@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d2a02356abb0444f8cfab90d8264570, type: 3}
+  m_Name: DungeonDefaultPrefabs
+  m_EditorClassIdentifier: 
+  Portal: {fileID: 6179610771952989833, guid: dd7b8358d74c41b498b62a6f0dc8bd63, type: 3}
+  MiniMap: {fileID: 9152191040369521111, guid: 2847fca5a95dfb745bed62d6f6d9cafc, type: 3}
+  MonsterSpawner: {fileID: 5472767951062413878, guid: 0d523b6b96741b7409b7dc092bc008ac, type: 3}
+  SceneEffectManager: {fileID: 8747000660254699646, guid: bca62bf4cba09f24eb1b69546fc759f5, type: 3}
+  Cam: {fileID: 7819801359111764992, guid: 777f4032b32eeca4f91dd7f2a979ae40, type: 3}
+  Vrm: {fileID: 6269770458556273824, guid: dd809626aebeb1540a0a375a7e19f42c, type: 3}
+  CamBoundry: {fileID: 5479599582236835037, guid: 816aa003775dd9848ac15cc3bbf22e64, type: 3}

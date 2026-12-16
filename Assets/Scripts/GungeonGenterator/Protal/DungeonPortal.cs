@@ -9,7 +9,6 @@ public class DungeonPortal : MonoBehaviour
     public enum PortalType
     {
         RoomComplete,
-        EnterDungeon,
         ExitDungeon
     }
     
@@ -22,7 +21,6 @@ public class DungeonPortal : MonoBehaviour
     [SerializeField] private PortalType portalType;
 
     [Header("Scene Settings")]
-    [SerializeField] private string dungeonSceneName = "DungeonSample";
     [SerializeField] private string townSceneName = "Game";
 
     public void OnEnable()
@@ -32,18 +30,17 @@ public class DungeonPortal : MonoBehaviour
         OpendDoorSprite = transform.Find("OpenDoor").GetComponent<SpriteRenderer>();
         CloseDoorSprite = transform.Find("CloseDoor").GetComponent<SpriteRenderer>();
 
-        IsDoorOpen = portalType == PortalType.EnterDungeon;
+        IsDoorOpen = false;
         SetDoorState(IsDoorOpen);
     }
 
     private void OnTriggerEnter(Collider other)
     {
         if (!other.tag.Equals("Player") && !other.tag.Equals("Character")) return;
+        if (!IsDoorOpen) return;
 
         switch (portalType)
         {
-            //마을에서 던전으로 이동 시의 포탈
-            case PortalType.EnterDungeon: EnterDungeon(); break;
             //던전 보스룸을 제외한 모든 방 클리어 시 포탈 활성화
             case PortalType.RoomComplete: CompleteRoom(); break;
             //던전에서 마을로 이동 시의 포탈(보스룸 클리어 후)
@@ -51,17 +48,9 @@ public class DungeonPortal : MonoBehaviour
         }
     }
 
-    private void CompleteRoom(){ DungeonManager.Instance.DisplayMapView(); }
-
-    private void EnterDungeon()
-    {
-        Debug.LogWarning("던전 입장 실행!");
-        GameManager.Instance.ToNextScene(dungeonSceneName);
-
-        // TODO: 마을 복귀 시 플레이어 스폰 위치는 추후 협의
-    }
-
-    private void ExitDungeon()
+    private void CompleteRoom() //방 클리어 후 포탈 활성화
+    { DungeonManager.Instance.GetMapView().DisplayMapView(true); }
+    private void ExitDungeon()  //보스방 클리어 후 마을로 이동
     {
         Debug.LogWarning("던전 탈출 실행!");
 
@@ -72,19 +61,19 @@ public class DungeonPortal : MonoBehaviour
         GameManager.Instance.ToNextScene(townSceneName);
     }
 
+    public void UpdatePortalInDungeonData(RoomType roomType)
+    {
+        //보스방인지 확인
+        portalType = roomType == RoomType.Boss ? PortalType.ExitDungeon : PortalType.RoomComplete;
+        //포탈은 무조건 닫힌 상태로 시작
+        IsDoorOpen = false; SetDoorState(IsDoorOpen);
+    }
+
     public void SetDoorState(bool isOpen)
     {
         IsDoorOpen = isOpen;
         OpendDoorSprite.enabled = isOpen;
         CloseDoorSprite.enabled = !isOpen;
         doorCollider.enabled = isOpen;
-    }
-
-    public void UpdatePortalInDungeonData(RoomType roomType)
-    {
-        //포탈 타입 설정
-        portalType = roomType == RoomType.Boss ? PortalType.ExitDungeon : PortalType.RoomComplete;
-        //포탈 위치 설정
-        transform.position = DungeonManager.Instance.GetDungeonSetting(roomType).PortalSpawnPosition;
     }
 }

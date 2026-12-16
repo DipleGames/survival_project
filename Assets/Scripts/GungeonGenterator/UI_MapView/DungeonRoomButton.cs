@@ -30,9 +30,10 @@ public class DungeonRoomButton : MonoBehaviour
         var manager = DungeonManager.Instance;
 
         if (manager == null 
-            || manager.IsPlayingRoom()                  //게임 중에는 이동 불가
-            || manager.CurrentRoomId == roomId          //현재 방에서는 이동 불가
-            || manager.getDungeonRoom(roomId).IsComplete)  //클리어한 방에서는 이동 불가
+            || manager.IsPlayingRoom()                      //게임 중에는 이동 불가
+            || manager.CurrentRoomId == roomId              //현재 방에서는 이동 불가
+            || manager.getDungeonRoom(roomId).IsComplete    //클리어한 방에서는 이동 불가
+            || DungeonEffectManager.coverScreen)            //화면을 가리는 연출 중에는 이동 불가
             return;
 
         manager.MoveTo(roomId);

@@ -22,6 +22,7 @@ TagManager:
   - jewel
   - rock
   - Ground
+  - Boss
   layers:
   - Default
   - TransparentFX

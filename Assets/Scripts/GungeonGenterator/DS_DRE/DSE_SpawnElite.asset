@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf06ce6aba27764418a09bd3701add91, type: 3}
+  m_Name: DSE_SpawnElite
+  m_EditorClassIdentifier: 
+  MonsterCountMin: 2
+  MonsterCountMax: 2
+  MonsterSpawnList:
+  - MonsterPrefab: {fileID: 3249728092591637564, guid: c5a9dbf90a356d048b5f3f822bbee5ef, type: 3}
+    BossMonster: 0
+    FixedSpawnCount: 0
+    SpawnWeight: 1
+  - MonsterPrefab: {fileID: 4998988373881691735, guid: 7f1a3429e32419d4e85a7871b7ed364a, type: 3}
+    BossMonster: 0
+    FixedSpawnCount: 0
+    SpawnWeight: 1
