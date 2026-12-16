@@ -62,13 +62,13 @@ public class DungeonMonsterSpawn : MonoBehaviour
         //else { DungeonManager.Instance.progress.ActiveEnemies(false, spawned); }
 
         //생성된 몬스터의 사망 이벤트 구독
-        if (spawned.TryGetComponent<Enemies>(out var enemy))
+        if (spawned.TryGetComponent<EnemyBase>(out var enemy))
         {
             enemy.OnEnemyDied += DungeonManager.Instance.IsRemainMonster;
         }
         else
         {
-            //[버그 방지] : Enemies를 상속하지 않은 몬스터는 파괴 감지 컴포넌트 추가
+            //[버그 방지] : EnemyBase를 상속하지 않은 몬스터는 파괴 감지 컴포넌트 추가
             DungeonDestroyNotifier notifier = spawned.AddComponent<DungeonDestroyNotifier>();
             notifier.Register(DungeonManager.Instance.IsRemainMonster);
         }

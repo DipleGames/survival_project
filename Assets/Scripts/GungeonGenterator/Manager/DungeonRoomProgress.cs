@@ -27,7 +27,7 @@ public class DungeonRoomProgress
         yield return null;
 
         //씬에 남아 있는 몬스터 검색
-        Enemies[] enemies = UnityEngine.Object.FindObjectsOfType<Enemies>();
+        EnemyBase[] enemies = UnityEngine.Object.FindObjectsOfType<EnemyBase>();
 
         //임시 : 파괴 감지 컴포넌트가 붙은 몬스터
         DungeonDestroyNotifier[] others = UnityEngine.Object.FindObjectsOfType<DungeonDestroyNotifier>();
@@ -158,12 +158,12 @@ public class DungeonRoomProgress
     {
         if(Enemy != null)
         {
-            if(Enemy.TryGetComponent<Enemies>(out var component)) component.enabled = active;
+            if(Enemy.TryGetComponent<EnemyBase>(out var component)) component.enabled = active;
             return;
         }
 
         //씬에 남아 있는 몬스터 검색
-        Enemies[] enemies = UnityEngine.Object.FindObjectsOfType<Enemies>();
+        EnemyBase[] enemies = UnityEngine.Object.FindObjectsOfType<EnemyBase>();
         foreach (var enemy in enemies) { enemy.enabled = active; }
     }
      */
