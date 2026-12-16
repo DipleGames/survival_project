@@ -78,6 +78,10 @@ public class QuickSlotManager : MonoBehaviour
 
         if (item != null)
         {
+            // 임시 처리 : 무기 아이템 퀵슬롯 등록 제한
+            if ((ItemType)item.itemType == ItemType.Weapon)
+                return;
+
             if (itemManager.GetItemInfo(item.itemId) == null || itemManager.GetItemCount(item.itemId) <= 0)
                 return;
         }
@@ -160,11 +164,14 @@ public class QuickSlotManager : MonoBehaviour
                 if (savedSlot == null || !IsValidIndex(savedSlot.slotIndex) || savedSlot.itemId == -1)
                     continue;
 
-                if (itemManager.GetItemCount(savedSlot.itemId) <= 0 ||
-                    itemManager.GetItemInfo(savedSlot.itemId) == null)
-                {
+                ItemInfo item = itemManager.GetItemInfo(savedSlot.itemId);
+
+                if (item == null || itemManager.GetItemCount(savedSlot.itemId) <= 0)
                     continue;
-                }
+
+                // 임시 처리 : 무기 아이템 퀵슬롯 복원 제한
+                if ((ItemType)item.itemType == ItemType.Weapon)
+                    continue;
 
                 model.SetItemId(savedSlot.slotIndex, savedSlot.itemId);
             }
@@ -181,34 +188,51 @@ public class QuickSlotManager : MonoBehaviour
             return;
 
         // 장착 슬롯 → 퀵슬롯
-        EquipmentSlotUI fromEquipment = eventData.pointerDrag.GetComponent<EquipmentSlotUI>();
+        EquipmentSlotUI fromEquipment =
+            eventData.pointerDrag.GetComponent<EquipmentSlotUI>();
 
         if (fromEquipment != null)
         {
-            EquipmentManager equipmentManager = fromEquipment.EquipmentManager;
+            EquipmentManager equipmentManager =
+                fromEquipment.EquipmentManager;
 
             if (equipmentManager == null)
                 return;
 
-            ItemInfo equippedItem = equipmentManager.GetEquippedItem();
+            // 드래그를 시작한 장착 슬롯 종류
+            EquipmentSlotType slotType =
+                fromEquipment.SlotType;
+
+            ItemInfo equippedItem =
+                equipmentManager.GetEquippedItem(slotType);
 
             if (equippedItem == null)
                 return;
 
+            // 임시 처리 : 장착 중인 무기는 퀵슬롯으로 이동 불가
+            if ((ItemType)equippedItem.itemType == ItemType.Weapon)
+                return;
+
             ItemInfo previousItem = GetItem(targetIndex);
 
-            // 기존 기획의 장착 교환 규칙 유지
+            // 퀵슬롯에 기존 아이템이 있는 경우
             if (previousItem != null)
             {
-                if (!equipmentManager.EquipItem(previousItem))
+                // 같은 장착 슬롯에 들어갈 수 있는 경우만 교환
+                if (!equipmentManager.EquipItem(
+                    previousItem,
+                    slotType))
+                {
                     return;
+                }
             }
             else
             {
-                equipmentManager.UnequipItem();
+                equipmentManager.UnequipItem(slotType);
             }
 
             SetSlotItem(targetSlot, equippedItem);
+
             return;
         }
 

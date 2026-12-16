@@ -46,14 +46,20 @@ public class QuickSlotController : MonoBehaviour
         ItemInfo item = slot.ItemInfo;
         ItemType type = (ItemType)item.itemType;
 
-        // 장비는 기존 EquipmentManager 사용
-        if (type == ItemType.Weapon || type == ItemType.Tool)
+        // 장착 가능한 아이템 확인
+        if (equipmentManager.CanEquipItem(item))
         {
-            ItemInfo previousItem = equipmentManager.GetEquippedItem();
+            // 아이템에 해당하는 슬롯 종류 확인
+            EquipmentSlotType slotType =
+                equipmentManager.GetSlotType(item);
 
-            if (equipmentManager.EquipItem(item))
+            // 해당 슬롯에 기존 장착 중인 아이템
+            ItemInfo previousItem =
+                equipmentManager.GetEquippedItem(slotType);
+
+            // 장착 성공 시 교환
+            if (equipmentManager.EquipItem(item, slotType))
             {
-                // 장착 성공 시 기존 장비와 교환
                 slot.SetItem(previousItem);
             }
 
