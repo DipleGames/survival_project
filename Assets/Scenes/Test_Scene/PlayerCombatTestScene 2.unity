@@ -408,6 +408,63 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1d324de085f916e41892545f2c4feb99, type: 3}
+--- !u!1001 &517106119
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 7424381371857477388, guid: 32b0012f1cf00e840b7924a6c0f521bc, type: 3}
+      propertyPath: m_RootOrder
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 7424381371857477388, guid: 32b0012f1cf00e840b7924a6c0f521bc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -3.11
+      objectReference: {fileID: 0}
+    - target: {fileID: 7424381371857477388, guid: 32b0012f1cf00e840b7924a6c0f521bc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7424381371857477388, guid: 32b0012f1cf00e840b7924a6c0f521bc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7424381371857477388, guid: 32b0012f1cf00e840b7924a6c0f521bc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7424381371857477388, guid: 32b0012f1cf00e840b7924a6c0f521bc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7424381371857477388, guid: 32b0012f1cf00e840b7924a6c0f521bc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7424381371857477388, guid: 32b0012f1cf00e840b7924a6c0f521bc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7424381371857477388, guid: 32b0012f1cf00e840b7924a6c0f521bc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 7424381371857477388, guid: 32b0012f1cf00e840b7924a6c0f521bc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7424381371857477388, guid: 32b0012f1cf00e840b7924a6c0f521bc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7424381371857477616, guid: 32b0012f1cf00e840b7924a6c0f521bc, type: 3}
+      propertyPath: m_Name
+      value: Enemy_RockMole
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 32b0012f1cf00e840b7924a6c0f521bc, type: 3}
 --- !u!1 &705653376
 GameObject:
   m_ObjectHideFlags: 3

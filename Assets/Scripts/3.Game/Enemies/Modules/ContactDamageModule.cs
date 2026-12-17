@@ -15,13 +15,21 @@ public sealed class ContactDamageModule : MonoBehaviour
 
     private EnemyBase owner;
     private RollingDashModule rollingDashModule;
+    private BurrowModule burrowModule;
     private float nextDamageTime;
 
     private void Awake()
     {
         owner = GetComponent<EnemyBase>();
         rollingDashModule = GetComponent<RollingDashModule>();
+        burrowModule = GetComponent<BurrowModule>();
         if (contactCollider == null) contactCollider = GetComponent<Collider>();
+    }
+
+    // 범위 공격 발동 직후에도 기존 접촉 간격 시각을 사용한다.
+    public void SuppressFor(float seconds)
+    {
+        nextDamageTime = Mathf.Max(nextDamageTime, Time.time + Mathf.Max(0f, seconds));
     }
 
     private void OnTriggerEnter(Collider other) => TryApplyContactDamage(other);
@@ -38,6 +46,9 @@ public sealed class ContactDamageModule : MonoBehaviour
 
         int layerBit = 1 << other.gameObject.layer;
         if ((targetLayers.value & layerBit) == 0 || !owner.IsPlayerHit(other)) return;
+
+        if (burrowModule != null && burrowModule.isActiveAndEnabled &&
+            !burrowModule.AllowsContactDamage) return;
 
         // Roll 중에는 DashHitBox만 피해를 주고, 유지 접촉의 직후 추가 피해도 막는다.
         if (rollingDashModule != null && rollingDashModule.isActiveAndEnabled &&
