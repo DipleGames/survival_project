@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ff1ecba04c53c84bacca5954a56781c, type: 3}
+  m_Name: DRE_Sample_BossIntro
+  m_EditorClassIdentifier: 
+  hideUI: 1
+  Effects:
+  - {fileID: 11400000, guid: 3ce6fbb890211ad4b849e504605f65e1, type: 2}
+  - {fileID: 11400000, guid: ee34a4f5711df6a4eabea44ec63a527d, type: 2}
+  - {fileID: 11400000, guid: b462755058c9ac54db87571bc32b62e8, type: 2}
+  - {fileID: 11400000, guid: 38d998a69b27b964582c4644098fddeb, type: 2}
+  - {fileID: 11400000, guid: 8fae424c7b03454488ec91e2390baa7d, type: 2}
+  - {fileID: 11400000, guid: 972f578fd169a8447be5f96eb0741f7b, type: 2}

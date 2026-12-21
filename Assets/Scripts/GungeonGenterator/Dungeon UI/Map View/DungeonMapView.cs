@@ -2,9 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using DG.Tweening;
 
-using Room = DungeonRoomNode;
 
 public class DungeonMapView : MonoBehaviour
 {
@@ -19,19 +17,15 @@ public class DungeonMapView : MonoBehaviour
     [SerializeField] private GameObject LinePrefab;
     [SerializeField] private float lineWidth = 6f; // 선 두께
 
-    [Header("Dungeon Map Effect")]
+    [Header("Dungeon Map UI")]
     [SerializeField] private CanvasGroup mapCanvasGroup;
-    [SerializeField] private float uiMoveDistance = 150f;
-    [SerializeField] private float uiDuration = 0.6f;
 
-    private RectTransform mapRect;
-    private Sequence mapUISequence;
-    private Vector2 endPoint;
+    //미니맵 생성 완료 여부
+    public bool IsReady { get; private set; }
 
-    // UI - 방 번호랑 실제 버튼 매핑
+    //UI - 방 번호랑 실제 버튼 매핑
     public Dictionary<int, DungeonRoomButton> RoomButtons { get; } = new();
-
-    // UI - 방 연결선 매핑
+    //UI - 방 연결선 매핑
     public Dictionary<(int, int), Image> RoomLines { get; } = new();
 
     public void UpdateInteractableRooms(int roomID)
@@ -43,7 +37,7 @@ public class DungeonMapView : MonoBehaviour
         //매니저의 데이터셋에서 버튼 딕셔너리 가져오기
         var roomButtons = RoomButtons;
 
-        //버튼 비활성화 : 이전 층은 뭐...
+        //버튼 비활성화 : 이전 층은 건들 필요가 없으므로
         for (int i = currentFloor; i <= DungeonManager.Instance.getDepth(); ++i)
         {
             foreach(var rooms in DungeonManager.Instance.getFloor(i))
@@ -61,52 +55,6 @@ public class DungeonMapView : MonoBehaviour
             {
                 targetBtn.GetComponent<UnityEngine.UI.Button>().interactable = true;
             }
-        }
-    }
-
-    public void DisplayMapView(bool visible)
-    {
-        //기존 연출 종료
-        mapUISequence?.Kill(); mapUISequence = null;
-
-        if (visible)
-        {
-            //플레이어 조작 비활성화
-            DungeonManager.Instance.progress.ActiveAllEntity(false);
-
-            //이동 가능한 방 갱신
-            UpdateInteractableRooms(DungeonManager.Instance.CurrentRoomId);
-
-            //시작 위치 및 투명도 초기화
-            mapRect.anchoredPosition = endPoint + Vector2.up * uiMoveDistance;
-            mapCanvasGroup.alpha = 0f;
-
-            //연출 중 입력 방지
-            mapCanvasGroup.interactable = false;
-            mapCanvasGroup.blocksRaycasts = false;
-
-            gameObject.SetActive(true);
-
-            //미니맵 등장 연출
-            mapUISequence = DOTween.Sequence();
-            //위에서 아래로 이동
-            mapUISequence.Join(mapRect.DOAnchorPosY(endPoint.y, uiDuration).SetEase(Ease.OutCubic));
-            //투명도 복구
-            mapUISequence.Join(mapCanvasGroup.DOFade(1f, uiDuration).SetEase(Ease.OutQuad));
-
-            //연출 완료 후 입력 허용
-            mapUISequence.OnComplete(() => { mapCanvasGroup.interactable = true; mapCanvasGroup.blocksRaycasts = true; });
-            mapUISequence.SetLink(gameObject);
-        }
-        else
-        {
-            //미니맵 초기화
-            mapRect.anchoredPosition = endPoint;
-            mapCanvasGroup.alpha = 0f;
-            mapCanvasGroup.interactable = false;
-            mapCanvasGroup.blocksRaycasts = false;
-
-            gameObject.SetActive(false);
         }
     }
 
@@ -144,8 +92,9 @@ public class DungeonMapView : MonoBehaviour
         // 버튼 상태 갱신
         UpdateInteractableRooms(0);
 
-        // UI 숨기기
-        DisplayMapView(false);
+        //미니맵 초기화 완료
+        gameObject.SetActive(false);
+        IsReady = true;
     }
 
     public void SetVisitedLine(int fromId, int toId)
@@ -154,17 +103,12 @@ public class DungeonMapView : MonoBehaviour
 
         if (roomLines.TryGetValue((fromId, toId), out Image line))
         {
-            line.color = Color.green;
+            line.color = Color.white;
         }
     }
 
     private void Awake()
     {
-        mapRect = mapCanvasGroup.GetComponent<RectTransform>();
-
-        //기존 미니맵 위치 저장
-        endPoint = mapRect.anchoredPosition;
-
         //미니맵 생성 중 화면 노출 방지
         mapCanvasGroup.alpha = 0f;
         mapCanvasGroup.interactable = false;
@@ -173,10 +117,6 @@ public class DungeonMapView : MonoBehaviour
 
     private void OnDestroy() 
     {
-        //미니맵 연출 정리
-        mapUISequence?.Kill();
-        mapUISequence = null;
-
         RoomButtons.Clear();
         RoomLines.Clear();
     }

@@ -6,11 +6,11 @@ public class RoomTypeSettings
 {
     public RoomType RoomType;
 
-    [Header("MiniMap Button Sprite")]
-    public Sprite MiniMapSprite;
+    //[Header("MiniMap Button Sprite")]
+    //public Sprite MiniMapSprite;
 
-    [Header("RoomSetting")]
-    public GameObject RoomPrefab;
+    [Header("RoomLayout")]
+    public DungeonRoomLayout RoomPrefab;
 
     [Header("Generator Room Chance")]
     public bool UseRoomChance = false;
@@ -18,6 +18,7 @@ public class RoomTypeSettings
     [Range(0f, 1f)] public float IncreaseChance = 0f;
 
     [Header("Dungeon Room Event")]
+    public List<DungeonRoomEvents> SetupRoomEvents = new();
     public List<DungeonRoomEvents> EnterRoomEvents = new();
 }
 

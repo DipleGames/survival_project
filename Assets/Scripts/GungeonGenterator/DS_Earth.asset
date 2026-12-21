@@ -18,58 +18,51 @@ MonoBehaviour:
   AntCount: 5
   Rooms:
   - RoomType: 0
-    MiniMapSprite: {fileID: 0}
-    RoomPrefab: {fileID: 7626212573378477592, guid: 5f02acdaa8ee3d744b79a11dcbd524fc, type: 3}
-    PlayerSpawnPosition: {x: 0, y: 0, z: -105}
-    PortalSpawnPosition: {x: 7, y: 0, z: -95}
-    MonsterSpawnerPosition: {x: 0, y: 0, z: -101.4}
-    MonsterSpawnerSize: {x: 15, y: 4, z: 12}
-    CameraBoundaryPosition: {x: 0, y: 0, z: -100}
-    CameraBoundarySize: {x: 23, y: 2, z: 18.5}
+    RoomPrefab: {fileID: 5418536772688109867, guid: 5f02acdaa8ee3d744b79a11dcbd524fc, type: 3}
     UseRoomChance: 0
     StartChance: 0
     IncreaseChance: 0
+    SetupRoomEvents: []
     EnterRoomEvents:
     - {fileID: 11400000, guid: eedae5f5939d3274f823925fdba6f248, type: 2}
   - RoomType: 1
-    MiniMapSprite: {fileID: 0}
-    RoomPrefab: {fileID: 7626212573378477592, guid: 5f02acdaa8ee3d744b79a11dcbd524fc, type: 3}
-    PlayerSpawnPosition: {x: 0, y: 0, z: -105}
-    PortalSpawnPosition: {x: 7, y: 0, z: -95}
-    MonsterSpawnerPosition: {x: 0, y: 0, z: -101.4}
-    MonsterSpawnerSize: {x: 15, y: 4, z: 12}
-    CameraBoundaryPosition: {x: 0, y: 0, z: -100}
-    CameraBoundarySize: {x: 23, y: 2, z: 18.5}
+    RoomPrefab: {fileID: 5418536772688109867, guid: 5f02acdaa8ee3d744b79a11dcbd524fc, type: 3}
     UseRoomChance: 0
     StartChance: 0
     IncreaseChance: 0
+    SetupRoomEvents: []
     EnterRoomEvents:
     - {fileID: 11400000, guid: eedae5f5939d3274f823925fdba6f248, type: 2}
   - RoomType: 5
-    MiniMapSprite: {fileID: 0}
-    RoomPrefab: {fileID: 7626212573378477592, guid: 5f02acdaa8ee3d744b79a11dcbd524fc, type: 3}
-    PlayerSpawnPosition: {x: 0, y: 0, z: -105}
-    PortalSpawnPosition: {x: 7, y: 0, z: -95}
-    MonsterSpawnerPosition: {x: 0, y: 0, z: -101.4}
-    MonsterSpawnerSize: {x: 15, y: 4, z: 12}
-    CameraBoundaryPosition: {x: 0, y: 0, z: -100}
-    CameraBoundarySize: {x: 23, y: 2, z: 18.5}
+    RoomPrefab: {fileID: 5418536772688109867, guid: 5f02acdaa8ee3d744b79a11dcbd524fc, type: 3}
     UseRoomChance: 0
     StartChance: 0
     IncreaseChance: 0
+    SetupRoomEvents:
+    - {fileID: 11400000, guid: 6c38a472169d61f4bb193c80081c131e, type: 2}
     EnterRoomEvents:
-    - {fileID: 11400000, guid: eedae5f5939d3274f823925fdba6f248, type: 2}
+    - {fileID: 11400000, guid: 2d559effee092424fafa895584f37f81, type: 2}
   - RoomType: 3
-    MiniMapSprite: {fileID: 0}
-    RoomPrefab: {fileID: 7626212573378477592, guid: 5f02acdaa8ee3d744b79a11dcbd524fc, type: 3}
-    PlayerSpawnPosition: {x: 0, y: 0, z: -105}
-    PortalSpawnPosition: {x: 7, y: 0, z: -95}
-    MonsterSpawnerPosition: {x: 0, y: 0, z: -101.4}
-    MonsterSpawnerSize: {x: 15, y: 4, z: 12}
-    CameraBoundaryPosition: {x: 0, y: 0, z: -100}
-    CameraBoundarySize: {x: 23, y: 2, z: 18.5}
+    RoomPrefab: {fileID: 5418536772688109867, guid: 5f02acdaa8ee3d744b79a11dcbd524fc, type: 3}
     UseRoomChance: 1
     StartChance: 0.05
     IncreaseChance: 0.01
+    SetupRoomEvents: []
+    EnterRoomEvents:
+    - {fileID: 11400000, guid: eedae5f5939d3274f823925fdba6f248, type: 2}
+  - RoomType: 2
+    RoomPrefab: {fileID: 5418536772688109867, guid: 5f02acdaa8ee3d744b79a11dcbd524fc, type: 3}
+    UseRoomChance: 1
+    StartChance: 0.05
+    IncreaseChance: 0.01
+    SetupRoomEvents: []
+    EnterRoomEvents:
+    - {fileID: 11400000, guid: eedae5f5939d3274f823925fdba6f248, type: 2}
+  - RoomType: 4
+    RoomPrefab: {fileID: 5418536772688109867, guid: 5f02acdaa8ee3d744b79a11dcbd524fc, type: 3}
+    UseRoomChance: 1
+    StartChance: 0.05
+    IncreaseChance: 0.01
+    SetupRoomEvents: []
     EnterRoomEvents:
     - {fileID: 11400000, guid: eedae5f5939d3274f823925fdba6f248, type: 2}

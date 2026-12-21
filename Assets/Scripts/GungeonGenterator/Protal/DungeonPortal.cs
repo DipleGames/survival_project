@@ -1,8 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
-
 
 public class DungeonPortal : MonoBehaviour
 {
@@ -48,9 +44,10 @@ public class DungeonPortal : MonoBehaviour
         }
     }
 
-    private void CompleteRoom() //방 클리어 후 포탈 활성화
-    { DungeonManager.Instance.GetMapView().DisplayMapView(true); }
-    private void ExitDungeon()  //보스방 클리어 후 마을로 이동
+    //방 클리어 후 포탈 활성화
+    private void CompleteRoom() { DungeonUIManager.Instance.DisplayMapView(true); }
+    //보스방 클리어 후 마을로 이동
+    private void ExitDungeon()
     {
         Debug.LogWarning("던전 탈출 실행!");
 

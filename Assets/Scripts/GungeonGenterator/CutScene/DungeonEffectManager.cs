@@ -1,54 +1,35 @@
 using Cinemachine;
 using DG.Tweening;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class DungeonEffectManager : MonoBehaviour
 {
     public static DungeonEffectManager Instance { get; private set; }
-    public static bool coverScreen { get; private set; } = false;
+    
+    //화면 연출 상태
+    private bool isLetterBox = false;
+    private bool isScreenWipe = false;
+    private bool isCutScene;
 
-    [Header("GameSceneUI")]
-    [SerializeField] private GameObject GameSceneUI;
-    [SerializeField] private float uiMoveDistance = 100f;
-    [SerializeField] private float uiDuration = 0.5f;
-
-    private Sequence gameUISequence;
-
-    public void DisplayGameSceneUI(bool display)
+    //화면을 가리는 연출 존재 여부
+    public static bool coverScreen
     {
-        if (GameSceneUI == null) return;
-
-        //기존 연출 완료 및 제거
-        gameUISequence?.Kill(true);
-
-        if (display)
-        {
-            CanvasGroup canvasGroup = GameSceneUI.GetComponent<CanvasGroup>();
-
-            //투명 상태로 시작
-            canvasGroup.alpha = 0f;
-            GameSceneUI.SetActive(true);
-            gameUISequence = DOTween.Sequence();
-
-            //활성화된 자식 UI들을 아래에서 위로 이동
-            foreach (Transform child in GameSceneUI.transform)
-            {
-                if (!child.gameObject.activeSelf) continue;
-                if (!child.TryGetComponent<RectTransform>(out var rect)) continue;
-                Vector2 endPoint = rect.anchoredPosition;
-                //시작 위치 설정
-                rect.anchoredPosition = endPoint + Vector2.down * uiMoveDistance;
-                //원래 위치로 이동
-                gameUISequence.Join(rect.DOAnchorPosY(endPoint.y, uiDuration).SetEase(Ease.OutCubic));
-            }
-            //전체 UI 페이드 인
-            gameUISequence.Join(canvasGroup.DOFade(1f, uiDuration).SetEase(Ease.OutQuad));
-            gameUISequence.SetLink(GameSceneUI);
-        }
-        else{ GameSceneUI.SetActive(false); }
+        get { return Instance != null && (Instance.isLetterBox || Instance.isScreenWipe); }
     }
+
+    //화면 연출 상태 및 UI 갱신
+    private void SetCoverState(ref bool state, bool active)
+    {
+        if (state == active) return;
+
+        state = active;
+
+        DungeonUIManager.Instance.HideAllUI(isLetterBox || isScreenWipe || isCutScene);
+    }
+
+    //컷씬 UI 숨김 및 복원
+    public void HideCutSceneUI(bool hide){ SetCoverState(ref isCutScene, hide); }
 
     [Header("LetterBox")]
     [SerializeField] private GameObject LetterboxCanvas;
@@ -57,12 +38,14 @@ public class DungeonEffectManager : MonoBehaviour
 
     public IEnumerator DisplayLetterBox(bool display, float duration)
     {
-        if (LetterboxCanvas == null || TopLetterbox == null || BottomLetterbox == null) yield break;
-        
+        if (LetterboxCanvas == null || TopLetterbox == null || BottomLetterbox == null)
+            yield break;
+
         if (display)
         {
-            coverScreen = true;
-            DisplayGameSceneUI(false);
+            //레터박스 활성화
+            SetCoverState(ref isLetterBox, true);
+
             LetterboxCanvas.SetActive(true);
             TopLetterbox.anchoredPosition = new Vector3(0f, 500f, 0f);
             BottomLetterbox.anchoredPosition = new Vector3(0f, -500f, 0f);
@@ -73,24 +56,22 @@ public class DungeonEffectManager : MonoBehaviour
             BottomLetterbox.anchoredPosition = new Vector3(0f, -256f, 0f);
         }
 
-        //화면에서 이동
+        //레터박스 이동
         Sequence sequence = DOTween.Sequence();
         sequence.SetLink(LetterboxCanvas);
 
         sequence.Join(TopLetterbox.DOAnchorPosY(display ? 256f : 500f, duration));
         sequence.Join(BottomLetterbox.DOAnchorPosY(display ? -256f : -500f, duration));
 
-        //두 레터박스의 이동이 끝날 때까지 대기
+        //레터박스 이동 완료 대기
         yield return sequence.WaitForCompletion();
 
-        if (!display) 
-        { 
-            LetterboxCanvas.SetActive(display);
-            DisplayGameSceneUI(true);
-            coverScreen = false;
+        if (!display)
+        {
+            //레터박스 비활성화
+            LetterboxCanvas.SetActive(false);
+            SetCoverState(ref isLetterBox, false);
         }
-
-        yield break;
     }
 
     [Header("ScreenWipe")]
@@ -99,11 +80,13 @@ public class DungeonEffectManager : MonoBehaviour
 
     public IEnumerator ScreenWipe(bool cover, float duration = 1.5f)
     {
-        if(ScreenWipeCanvas == null || WipeBox == null) yield break;
-        if(cover)
+        if (ScreenWipeCanvas == null || WipeBox == null) yield break;
+
+        if (cover)
         {
-            coverScreen = true;
-            DisplayGameSceneUI(false);
+            //화면 전환 활성화
+            SetCoverState(ref isScreenWipe, true);
+
             ScreenWipeCanvas.SetActive(true);
             WipeBox.anchoredPosition = new Vector3(0f, 900f, 0f);
         }
@@ -112,31 +95,31 @@ public class DungeonEffectManager : MonoBehaviour
             WipeBox.anchoredPosition = Vector3.zero;
         }
 
-        //화면에서 이동
+        //화면 전환 이동
         Sequence sequence = DOTween.Sequence();
         sequence.SetLink(ScreenWipeCanvas);
 
         sequence.Join(WipeBox.DOAnchorPosY(cover ? 0f : -900f, duration));
 
-        //두 레터박스의 이동이 끝날 때까지 대기
+        //화면 전환 완료 대기
         yield return sequence.WaitForCompletion();
 
-        if (!cover) 
-        { 
+        if (!cover)
+        {
+            //화면 전환 비활성화
             ScreenWipeCanvas.SetActive(false);
-            DisplayGameSceneUI(true);
-            coverScreen = false;
+            SetCoverState(ref isScreenWipe, false);
         }
-
-        yield break;
     }
 
     public void HideScreen(bool hide)
     {
-        coverScreen = hide;
+        if (ScreenWipeCanvas == null || WipeBox == null) return;
+
+        SetCoverState(ref isScreenWipe, hide);
+
         ScreenWipeCanvas.SetActive(hide);
         WipeBox.anchoredPosition = Vector3.zero;
-        DisplayGameSceneUI(!hide);
     }
 
     public IEnumerator CameraToTarget(GameObject target, float duration = 0.5f)
@@ -213,11 +196,6 @@ public class DungeonEffectManager : MonoBehaviour
         isShaking = false;
     }
 
-
-
-
-
-
     private void Awake()
     {
         if (Instance == null){ Instance = this; }
@@ -225,21 +203,26 @@ public class DungeonEffectManager : MonoBehaviour
     }
     public void OnEnable()
     {
-        if(LetterboxCanvas != null) LetterboxCanvas.SetActive(false);
-        if(ScreenWipeCanvas != null) ScreenWipeCanvas.SetActive(false);
+        if (Instance != this) return;
+
+        if (LetterboxCanvas != null) LetterboxCanvas.SetActive(false);
+        if (ScreenWipeCanvas != null) ScreenWipeCanvas.SetActive(false);
+
+        //화면 연출 상태 초기화
+        SetCoverState(ref isLetterBox, false);
+        SetCoverState(ref isScreenWipe, false);
+        SetCoverState(ref isCutScene, false);
     }
     private void OnDestroy() { if (Instance == this) Clear(); }
     private void Clear()
     {
-        //UI 연출 종료
-        gameUISequence?.Kill();
-        gameUISequence = null;
-
         //카메라 흔들림 복구
         ResetCameraShake();
 
-        //연출 상태 초기화
-        coverScreen = false;
+        //화면 연출 상태 초기화
+        isLetterBox = false;
+        isScreenWipe = false;
+        isCutScene = false;
 
         Instance = null;
     }

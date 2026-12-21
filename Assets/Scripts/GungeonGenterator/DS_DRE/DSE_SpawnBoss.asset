@@ -15,6 +15,6 @@ MonoBehaviour:
   MonsterCountMin: 1
   MonsterCountMax: 1
   MonsterSpawnList:
-  - MonsterPrefab: {fileID: 1813706120863427365, guid: 1d324de085f916e41892545f2c4feb99, type: 3}
+  - MonsterPrefab: {fileID: 5412664111422980128, guid: 18fa4e312b08f3a4d8b5e1f923cd79e7, type: 3}
     FixedSpawnCount: 1
     SpawnWeight: 1

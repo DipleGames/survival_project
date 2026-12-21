@@ -7,7 +7,7 @@ public class MonsterSpawnData
 {
     public GameObject MonsterPrefab;
     [Min(0)] public int FixedSpawnCount = 0;
-    [Min(1)] public int SpawnWeight = 1;
+    [Min(0)] public int SpawnWeight = 0;
 }
 
 [CreateAssetMenu(
@@ -16,8 +16,8 @@ public class MonsterSpawnData
 )]
 public class DRE_SpawnMonster : DungeonRoomEvents
 {
-    [Min(1)] public int MonsterCountMin = 1;
-    [Min(1)] public int MonsterCountMax = 1;
+    [Min(0)] public int MonsterCountMin = 0;
+    [Min(0)] public int MonsterCountMax = 0;
     public List<MonsterSpawnData> MonsterSpawnList = new();
 
     //기본값은 일반 몬스터
@@ -26,15 +26,20 @@ public class DRE_SpawnMonster : DungeonRoomEvents
     public override IEnumerator Execute()
     {
         DungeonManager manager = DungeonManager.Instance;
-        if(manager == null) yield break;
+        if (manager == null) yield break;
 
-        DungeonMonsterSpawn spawner = manager.GetMonsterSpawner().GetComponent<DungeonMonsterSpawn>();
-        if(spawner == null) yield break;
+        //몬스터 스포너 확인
+        DungeonMonsterSpawn spawner = manager.GetMonsterSpawner();
+        if (spawner == null){ Debug.LogError("DungeonMonsterSpawn을 찾을 수 없습니다."); yield break; }
 
-        //현재 방 타입의 스포너 위치 적용
-        RoomType roomType = manager.getDungeonRoom(manager.CurrentRoomId).RoomType;
-        spawner.UpdateMonsterSpawner(roomType, this, IsBoss);
+        //몬스터 생성
+        spawner.SpawnMonsters(this, IsBoss);
 
-        yield break;
+        //생존 몬스터가 없을 경우 예외 처리
+        if (!manager.HasAliveMonster)
+        {
+            Debug.LogError($"[{name}] 몬스터가 생성되지 않았습니다. 스폰 설정을 확인해주세요.");
+            manager.RoomComplete();
+        }
     }
 }

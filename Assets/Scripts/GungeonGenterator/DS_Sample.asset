@@ -18,24 +18,21 @@ MonoBehaviour:
   AntCount: 5
   Rooms:
   - RoomType: 0
-    MiniMapSprite: {fileID: 0}
-    RoomPrefab: {fileID: 7559360657534457664, guid: b162c1e32188ca84e9c0dea28ae0f274, type: 3}
+    RoomPrefab: {fileID: 1279437549252123708, guid: b162c1e32188ca84e9c0dea28ae0f274, type: 3}
     UseRoomChance: 0
     StartChance: 0
     IncreaseChance: 0
     EnterRoomEvents:
     - {fileID: 11400000, guid: eedae5f5939d3274f823925fdba6f248, type: 2}
   - RoomType: 1
-    MiniMapSprite: {fileID: 0}
-    RoomPrefab: {fileID: 7559360657534457664, guid: b162c1e32188ca84e9c0dea28ae0f274, type: 3}
+    RoomPrefab: {fileID: 1279437549252123708, guid: b162c1e32188ca84e9c0dea28ae0f274, type: 3}
     UseRoomChance: 0
     StartChance: 0
     IncreaseChance: 0
     EnterRoomEvents:
     - {fileID: 11400000, guid: eedae5f5939d3274f823925fdba6f248, type: 2}
   - RoomType: 2
-    MiniMapSprite: {fileID: 0}
-    RoomPrefab: {fileID: 7559360657534457664, guid: 084b43ed25a432b4dbbf113e03acb01c, type: 3}
+    RoomPrefab: {fileID: 1279437549252123708, guid: 084b43ed25a432b4dbbf113e03acb01c, type: 3}
     UseRoomChance: 1
     StartChance: 0
     IncreaseChance: 0.05
@@ -43,8 +40,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: eedae5f5939d3274f823925fdba6f248, type: 2}
     - {fileID: 11400000, guid: dc7bed0985c21c34c9ae6a90275f3992, type: 2}
   - RoomType: 3
-    MiniMapSprite: {fileID: 0}
-    RoomPrefab: {fileID: 7559360657534457664, guid: 1cc0ec5f887a7db4a969b86b4fc95cdf, type: 3}
+    RoomPrefab: {fileID: 1279437549252123708, guid: 1cc0ec5f887a7db4a969b86b4fc95cdf, type: 3}
     UseRoomChance: 1
     StartChance: 0.05
     IncreaseChance: 0.05
@@ -52,16 +48,14 @@ MonoBehaviour:
     - {fileID: 11400000, guid: eedae5f5939d3274f823925fdba6f248, type: 2}
     - {fileID: 11400000, guid: ee90f10ff136c7e449252bd6405b6dd5, type: 2}
   - RoomType: 4
-    MiniMapSprite: {fileID: 0}
-    RoomPrefab: {fileID: 7559360657534457664, guid: bb8a6ce200a8e1341966d93b168ea59e, type: 3}
+    RoomPrefab: {fileID: 1279437549252123708, guid: bb8a6ce200a8e1341966d93b168ea59e, type: 3}
     UseRoomChance: 1
     StartChance: 0
     IncreaseChance: 0.05
     EnterRoomEvents:
     - {fileID: 11400000, guid: eedae5f5939d3274f823925fdba6f248, type: 2}
   - RoomType: 5
-    MiniMapSprite: {fileID: 0}
-    RoomPrefab: {fileID: 7559360657534457664, guid: 39b013ba1a690e14bba851b4253754d9, type: 3}
+    RoomPrefab: {fileID: 1279437549252123708, guid: 39b013ba1a690e14bba851b4253754d9, type: 3}
     UseRoomChance: 0
     StartChance: 0
     IncreaseChance: 0

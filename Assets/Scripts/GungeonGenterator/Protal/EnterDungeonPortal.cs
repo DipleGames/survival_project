@@ -1,7 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using static DungeonPortal;
 
 public class EnterDungeonPortal : MonoBehaviour
 {
@@ -15,7 +12,6 @@ public class EnterDungeonPortal : MonoBehaviour
 
     [Header("Scene Settings")]
     [SerializeField] private string dungeonSceneName = "DungeonScene";
-    [SerializeField] private string townSceneName = "Game";
 
     public void OnEnable()
     {
@@ -25,7 +21,7 @@ public class EnterDungeonPortal : MonoBehaviour
         CloseDoorSprite = transform.Find("CloseDoor").GetComponent<SpriteRenderer>();
 
         //던전 진행도에 따른 포탈 개방
-        IsDoorOpen = dungeonType != DungeonType.None && (int)dungeonType <= (DungeonDataset.DungeonProgress + 1);
+        IsDoorOpen = dungeonType != DungeonType.None && (int)dungeonType <= (DungeonDataset.DungeonStage + 1);
         SetDoorState(IsDoorOpen);
     }
 

@@ -8,6 +8,7 @@ public class DungeonGenerator
 {
     public SortedDictionary<int, Room> DungeonMap { get; private set; }
     public Dictionary<int, List<int>> FloorMap { get; private set; }
+    public Dictionary<RoomType, DungeonRoomLayout> RoomLayouts { get; private set; } = new();
     public int StartId { get; private set; }
     public int BossId { get; private set; }
 
@@ -57,6 +58,12 @@ public class DungeonGenerator
 
         //방 타입 지정
         AssignRoomTypes();
+
+        //방 타입과 연결 정보 확정
+        foreach (var room in DungeonMap.Values)
+        {
+            room.CompleteGeneration();
+        }
     }
     
     private void CreateRoomLayout(DungeonSettings _settings)
@@ -65,9 +72,15 @@ public class DungeonGenerator
         int startX = 0;
         foreach (var roomSetting in _settings.Rooms)
         {
-            GameObject room = Object.Instantiate(roomSetting.RoomPrefab, new Vector3(startX, 0f, 0f), Quaternion.Euler(90f, 0f, 0f));
-            DungeonRoomLayout dungeonRoomLayout = room.GetComponent<DungeonRoomLayout>();
-            DungeonManager.Instance.DungeonData.RoomLayouts.Add(roomSetting.RoomType, dungeonRoomLayout);
+            //방 프리팹 생성
+            DungeonRoomLayout room = Object.Instantiate(
+                roomSetting.RoomPrefab, 
+                new Vector3(startX, 0f, 0f), 
+                Quaternion.Euler(90f, 0f, 0f));
+
+            //방 레이아웃 등록
+            RoomLayouts.Add(roomSetting.RoomType, room);
+
             startX += gabSize;
         }
     }
@@ -86,7 +99,7 @@ public class DungeonGenerator
                 int step = Random.Range(-1, 2);
                 int nextIndex = Mathf.Clamp(curIndex + step, 0, settings.Width - 1);
 
-                //step의 방향이 이미 생성된 기존 길과 교차하는지 체크, 교차하면 직진함(step = 0)
+                //step의 방향이 이미 생성된 기존 길과 교차하는지 체크, 교차하면 직진함
                 if (IsCrossingPath(i, curIndex, nextIndex)) nextIndex = curIndex;
 
                 curIndex = nextIndex;
@@ -120,7 +133,8 @@ public class DungeonGenerator
         int otherTargetId = SetRoomId(floor, fromIndex);
 
         //인접 방이 존재하고, 내 현재 위치 위쪽 방과 이미 연결(X자 교차)되어 있는지 반환
-        return DungeonMap.ContainsKey(otherRoomId) && DungeonMap[otherRoomId].Neighbors.Contains(otherTargetId);
+        return DungeonMap.TryGetValue(otherRoomId, out var room)
+            && room.HasNeighbor(otherTargetId);
     }
 
     private void AssignRoomTypes()
@@ -153,7 +167,7 @@ public class DungeonGenerator
             validRooms.Add(data);
         }
 
-        float weightChance = 1f / (settings.Depth - 2);
+        float weightChance = 1f / Mathf.Max(1, settings.Depth - 2);
 
         //층별 특수방 생성
         for (int floor = 1; floor < settings.Depth; floor++)
@@ -190,7 +204,7 @@ public class DungeonGenerator
             if (DungeonMap[roomId].RoomType != RoomType.Normal) continue;
 
             //특수방이 지정될 방을 찾으면 RoomType 변경 후 종료
-            if (index == roomIdx) { DungeonMap[roomId].RoomType = roomType; break; }
+            if (index == roomIdx) { DungeonMap[roomId].SetRoomType(roomType); break; }
             index++;
         }
 

@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 9152191040269294845}
   - component: {fileID: 9152191040269294844}
   - component: {fileID: 9152191040269295363}
-  - component: {fileID: 6675379410096692122}
   m_Layer: 5
   m_Name: Scroll View
   m_TagString: Untagged
@@ -62,7 +61,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.3490566, g: 0.3490566, b: 0.3490566, a: 1}
+  m_Color: {r: 0, g: 0, b: 0, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -109,18 +108,6 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
---- !u!225 &6675379410096692122
-CanvasGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9152191040269295361}
-  m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 1
-  m_IgnoreParentGroups: 0
 --- !u!1 &9152191040369521111
 GameObject:
   m_ObjectHideFlags: 0
@@ -130,7 +117,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9152191040369521104}
-  - component: {fileID: 9152191040369521105}
   m_Layer: 0
   m_Name: DungeonUI_MiniMap
   m_TagString: Untagged
@@ -154,28 +140,6 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &9152191040369521105
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9152191040369521111}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f9c5bfadc482c664aa81ccc1fc907ba5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  FloorContainer: {fileID: 9152191040726945946}
-  Floor: {fileID: 1370659176713618823, guid: 7922d42ee4fad4d44ad556d15b537f14, type: 3}
-  Btn_Room: {fileID: 5304681803434639698, guid: 7861923ad6b78c44b9eed738dd747856, type: 3}
-  Btn_EmptyRoom: {fileID: 1180897048569388060, guid: 6fe97fc080c36314cbcff2cfb0c6144a, type: 3}
-  LinesContainer: {fileID: 9152191040418687004}
-  LinePrefab: {fileID: 5649657121109209522, guid: 1d9c243709f1127489812d566002579a, type: 3}
-  lineWidth: 6
-  mapCanvasGroup: {fileID: 6675379410096692122}
-  uiMoveDistance: 150
-  uiDuration: 0.6
 --- !u!1 &9152191040418687011
 GameObject:
   m_ObjectHideFlags: 0
@@ -245,8 +209,10 @@ GameObject:
   - component: {fileID: 9152191040608300956}
   - component: {fileID: 9152191040608300963}
   - component: {fileID: 9152191040608300962}
+  - component: {fileID: 6991037600892601213}
+  - component: {fileID: 1289114697727609404}
   m_Layer: 5
-  m_Name: Canvas
+  m_Name: MiniMap Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -334,6 +300,38 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &6991037600892601213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9152191040608300960}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9c5bfadc482c664aa81ccc1fc907ba5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  FloorContainer: {fileID: 9152191040726945946}
+  Floor: {fileID: 1370659176713618823, guid: 7922d42ee4fad4d44ad556d15b537f14, type: 3}
+  Btn_Room: {fileID: 5304681803434639698, guid: 7861923ad6b78c44b9eed738dd747856, type: 3}
+  Btn_EmptyRoom: {fileID: 1180897048569388060, guid: 6fe97fc080c36314cbcff2cfb0c6144a, type: 3}
+  LinesContainer: {fileID: 9152191040418687004}
+  LinePrefab: {fileID: 5649657121109209522, guid: 1d9c243709f1127489812d566002579a, type: 3}
+  lineWidth: 6
+  mapCanvasGroup: {fileID: 1289114697727609404}
+--- !u!225 &1289114697727609404
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9152191040608300960}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &9152191040726945945
 GameObject:
   m_ObjectHideFlags: 0
@@ -370,7 +368,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 300.49954}
+  m_AnchoredPosition: {x: 0, y: 305.99997}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &9152191040726945947

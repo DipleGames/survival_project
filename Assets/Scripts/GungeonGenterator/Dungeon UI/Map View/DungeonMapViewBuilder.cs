@@ -65,7 +65,7 @@ public class DungeonMapViewBuilder
         GameObject floorObj = Object.Instantiate(floorPrefab, floorContainer);
 
         var floorMap = DungeonManager.Instance.getFloor();
-        if (!floorMap.TryGetValue(floorIndex, out List<int> roomList)) return;
+        if (!floorMap.TryGetValue(floorIndex, out var roomList)) return;
 
         if (alone){CreateRoomButton(roomList[0], floorObj.transform);return; }
 

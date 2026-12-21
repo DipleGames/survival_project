@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 490cce8c54fe55e429fe763e590bebbc, type: 3}
+  m_Name: Dialog_TestBoss
+  m_EditorClassIdentifier: 
+  dialog:
+  - Speaker: Test
+    Script: "\uB300\uC0AC \uCD9C\uB825 \uC911\uC5D0 \uD074\uB9AD\uD558\uBA74 \uC804\uBB38\uC774
+      \uB098\uC635\uB2C8\uB2E4. \uC804\uBB38\uC774 \uB098\uC628 \uD6C4\uC5D0 \uD074\uB9AD\uD558\uBA74
+      \uB2E4\uC74C \uB300\uC0AC\uB85C \uB118\uC5B4\uAC11\uB2C8\uB2E4."
+  - Speaker: Boss
+    Script: "Speaker\uAC00 \uBE48 \uC0C1\uD0DC\uB77C\uBA74 \uC774\uB984\uC740 \uCD9C\uB825\uB418\uC9C0
+      \uC54A\uC2B5\uB2C8\uB2E4."
+  - Speaker: 
+    Script: "Dungeon Intro Events(DI)\uB97C \uC0C1\uC18D \uBC1B\uC740 \uC2A4\uD06C\uB9BD\uD130\uBE14
+      \uC624\uBE0C\uC81D\uD2B8\uB97C DRE_CutScene \uB9AC\uC2A4\uD2B8\uC5D0 \uB4F1\uB85D\uD558\uBA74
+      \uC21C\uCC28\uC801\uC73C\uB85C \uC2E4\uD589\uB429\uB2C8\uB2E4."
+  - Speaker: End
+    Script: "\uB05D!"
