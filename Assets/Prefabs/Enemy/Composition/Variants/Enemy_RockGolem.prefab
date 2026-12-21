@@ -231,6 +231,8 @@ MonoBehaviour:
   rollDuration: 0.6
   uncurlDuration: 0.5
   cooldownTime: 4
+  knockbackDistance: 2
+  knockbackSpreadAngle: 15
 --- !u!114 &6344489613134897128
 MonoBehaviour:
   m_ObjectHideFlags: 0

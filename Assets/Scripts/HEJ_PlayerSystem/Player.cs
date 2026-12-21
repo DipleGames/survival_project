@@ -1,9 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Player : MonoBehaviour
+public class Player : MonoBehaviour, IKnockbackable
 {
     [SerializeField] private PlayerStatConfig _statConfig;
+    private PlayerEffectReceiver effectReceiver;
 
     [Header("현재 스탯 (디버그용)")]
     [SerializeField] private List<Stat> _currentStats = new();
@@ -13,6 +14,7 @@ public class Player : MonoBehaviour
 
     private void Awake()
     {
+        effectReceiver = GetComponent<PlayerEffectReceiver>();
         // 기본 스탯 초기화
         Status = new PlayerStatus(_statConfig.initialStats);
 
@@ -24,6 +26,12 @@ public class Player : MonoBehaviour
         Status.OnStatsChanged += RefreshStatInspector;
 
         RefreshStatInspector();
+    }
+
+    // 넉백 계약의 실제 처리는 선택 효과 컴포넌트에 위임한다.
+    public void ApplyKnockback(Vector3 direction, float power)
+    {
+        if (effectReceiver != null) effectReceiver.ApplyKnockback(direction, power);
     }
 
     /// <summary>

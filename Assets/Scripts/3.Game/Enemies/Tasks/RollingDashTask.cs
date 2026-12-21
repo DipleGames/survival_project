@@ -11,6 +11,8 @@ public sealed class RollingDashTask : EnemyTask
     [SerializeField, Min(0f)] private float rollDuration = 0.6f;
     [SerializeField, Min(0f)] private float uncurlDuration = 0.5f;
     [SerializeField, Min(0f)] private float cooldownTime = 4f;
+    [SerializeField, Min(0f)] private float knockbackDistance;
+    [SerializeField, Range(0f, 90f)] private float knockbackSpreadAngle = 15f;
 
     private EnemyBase owner;
     private EnemyMotor motor;
@@ -22,6 +24,7 @@ public sealed class RollingDashTask : EnemyTask
     private bool ownsDash;
     private bool actionActive;
     private bool dashCompleted;
+    private Vector3 dashDirection;
 
     private void Awake()
     {
@@ -58,6 +61,7 @@ public sealed class RollingDashTask : EnemyTask
             if (!CanRun() || !animationModule.PlayRoll()) yield break;
 
             dashCompleted = false;
+            dashDirection = direction;
             Vector3 target = transform.position + direction * rollDistance;
             dashHitBox?.Begin(OnPlayerHit);
             rollingDashModule?.BeginRoll();
@@ -89,6 +93,7 @@ public sealed class RollingDashTask : EnemyTask
             // 정상 완료와 코루틴 Dispose 모두에서 표현 상태를 정리한다.
             if (actionActive) animationModule.EndAction();
             actionActive = false;
+            dashDirection = Vector3.zero;
         }
     }
 
@@ -106,6 +111,19 @@ public sealed class RollingDashTask : EnemyTask
     {
         bool applied = owner.TryDamagePlayer(owner.attckDamege);
         Debug.Log($"[{owner.name}] Rolling Dash 적중: {hit.name}, 피해 요청: {owner.attckDamege}, 전달={(applied ? "성공" : "거부")}");
+        if (!applied || knockbackDistance <= 0f) return;
+
+        Player hitPlayer = hit.GetComponentInParent<Player>();
+        if (hitPlayer is IKnockbackable knockbackTarget)
+        {
+            // 월드 XZ 위치가 완전히 겹친 경우에는 돌진 방향을 사용한다.
+            Vector3 direction = hitPlayer.transform.position - transform.position;
+            direction.y = 0f;
+            if (direction.sqrMagnitude < 0.0001f) direction = dashDirection;
+            // 적중 방향을 중심으로 XZ 부채꼴 안에서 한 번만 방향을 고른다.
+            direction = Quaternion.Euler(0f, Random.Range(-knockbackSpreadAngle, knockbackSpreadAngle), 0f) * direction;
+            knockbackTarget.ApplyKnockback(direction, knockbackDistance);
+        }
     }
 
     public override void Cancel()
@@ -119,6 +137,7 @@ public sealed class RollingDashTask : EnemyTask
         warningModule?.Clear();
         if (actionActive && animationModule != null) animationModule.EndAction();
         actionActive = false;
+        dashDirection = Vector3.zero;
     }
 
     private void OnDisable() => Cancel();

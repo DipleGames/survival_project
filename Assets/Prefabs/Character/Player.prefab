@@ -5422,6 +5422,8 @@ GameObject:
   - component: {fileID: 4378101287687771801}
   - component: {fileID: 4378101287687771782}
   - component: {fileID: 4378101287687771783}
+  - component: {fileID: 2284993693874040848}
+  - component: {fileID: 7014874110840260996}
   m_Layer: 6
   m_Name: Player
   m_TagString: Character
@@ -5682,6 +5684,33 @@ MonoBehaviour:
     m_DissipationDistance: 100
     m_PropagationSpeed: 343
   m_DefaultVelocity: {x: 0.1, y: -0.1, z: 0}
+--- !u!114 &2284993693874040848
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6830285649758161687}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f97e0aa4b2ee4e09bbbde9c34b627cc0, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+--- !u!114 &7014874110840260996
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6830285649758161687}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 757dda3035ea4bdd9363dd0c4775df6a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  targetRenderer: {fileID: 3641786083606858973}
+  slowColor: {r: 0.6, g: 0.35, b: 0.85, a: 1}
+  hitDuration: 0.2
 --- !u!1 &6830285649788131695
 GameObject:
   m_ObjectHideFlags: 0

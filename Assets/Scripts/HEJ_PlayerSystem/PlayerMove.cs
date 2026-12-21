@@ -15,6 +15,7 @@ public class PlayerMove : MonoBehaviour
     [SerializeField] private bool defaultFacingLeft = true;
 
     private NavMeshAgent agent;
+    private PlayerEffectReceiver effectReceiver;
 
     private static readonly int IsRunHash = Animator.StringToHash("isRun");
     private static readonly int MoveSpeedHash = Animator.StringToHash("moveSpeed");
@@ -26,6 +27,7 @@ public class PlayerMove : MonoBehaviour
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
+        effectReceiver = GetComponent<PlayerEffectReceiver>();
 
         if (animator == null)
         {
@@ -41,6 +43,11 @@ public class PlayerMove : MonoBehaviour
     private void Update()
     {
         if (MovementLocked)
+        {
+            return;
+        }
+
+        if (effectReceiver != null && effectReceiver.IsKnockbackActive)
         {
             return;
         }
@@ -61,8 +68,17 @@ public class PlayerMove : MonoBehaviour
 
     private void Move(Vector2 input)
     {
-        Vector3 displacement = new Vector3(input.x, 0f, input.y) * (moveSpeed * Time.deltaTime);
+        float speedMultiplier = effectReceiver != null ? effectReceiver.MoveSpeedMultiplier : 1f;
+        Vector3 displacement = new Vector3(input.x, 0f, input.y) * (moveSpeed * speedMultiplier * Time.deltaTime);
 
+        ApplyExternalDisplacement(displacement);
+    }
+
+    // 외력 이동도 기존 수동 이동과 같은 NavMeshAgent/Transform 경로를 사용한다.
+    public void ApplyExternalDisplacement(Vector3 displacement)
+    {
+        if (!isActiveAndEnabled) return;
+        displacement.y = 0f;
         if (agent != null && agent.enabled && agent.isOnNavMesh)
         {
             agent.Move(displacement);
