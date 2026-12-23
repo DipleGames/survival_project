@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.EventSystems;
 
 public class QuickSlotManager : MonoBehaviour
 {
@@ -68,30 +67,46 @@ public class QuickSlotManager : MonoBehaviour
         return itemId == -1 ? null : itemManager.GetItemInfo(itemId);
     }
 
-    // 외부에서 슬롯 등록 변경 요청
-    public void SetSlotItem(QuickSlot slot, ItemInfo item)
+    internal bool Contains(QuickSlot slot)
+    {
+        return itemManager != null && IsValidIndex(GetIndex(slot));
+    }
+
+    internal bool CanSetItem(ItemInfo item)
+    {
+        return itemManager != null && ItemRules.CanRegisterQuickSlot(item) &&
+            itemManager.GetItemInfo(item.itemId) == item && itemManager.GetItemCount(item.itemId) > 0;
+    }
+
+    internal bool TrySetSlotItem(QuickSlot slot, ItemInfo item)
+    {
+        if (!Contains(slot) || (item != null && !CanSetItem(item)))
+            return false;
+
+        WriteValidated(slot, item);
+        return true;
+    }
+
+    internal void WriteValidated(QuickSlot slot, ItemInfo item)
     {
         int index = GetIndex(slot);
-
-        if (!IsValidIndex(index) || itemManager == null)
-            return;
-
-        if (item != null)
-        {
-            // 임시 처리 : 무기 아이템 퀵슬롯 등록 제한
-            if ((ItemType)item.itemType == ItemType.Weapon)
-                return;
-
-            if (itemManager.GetItemInfo(item.itemId) == null || itemManager.GetItemCount(item.itemId) <= 0)
-                return;
-        }
-
-        // 원본 데이터를 먼저 변경
-        model.SetItemId(index, item != null ? item.itemId : -1);
-
-        // 변경된 데이터를 화면에 반영
+        model.SetItemId(index, item == null ? -1 : item.itemId);
         RefreshSlotAt(index);
     }
+
+    internal bool TrySwap(QuickSlot from, QuickSlot to)
+    {
+        if (!Contains(from) || !Contains(to) || from == to || !CanSetItem(GetItem(from)))
+            return false;
+
+        int first = GetIndex(from);
+        int second = GetIndex(to);
+        model.Swap(first, second);
+        RefreshSlotAt(first);
+        RefreshSlotAt(second);
+        return true;
+    }
+
     // 외부에서 슬롯 갱신 요청시
     public void RefreshSlot(QuickSlot slot)
     {
@@ -166,11 +181,7 @@ public class QuickSlotManager : MonoBehaviour
 
                 ItemInfo item = itemManager.GetItemInfo(savedSlot.itemId);
 
-                if (item == null || itemManager.GetItemCount(savedSlot.itemId) <= 0)
-                    continue;
-
-                // 임시 처리 : 무기 아이템 퀵슬롯 복원 제한
-                if ((ItemType)item.itemType == ItemType.Weapon)
+                if (!CanSetItem(item))
                     continue;
 
                 model.SetItemId(savedSlot.slotIndex, savedSlot.itemId);
@@ -178,86 +189,6 @@ public class QuickSlotManager : MonoBehaviour
         }
 
         RefreshAllSlots();
-    }
-
-    public void HandleDrop(QuickSlot targetSlot, PointerEventData eventData)
-    {
-        int targetIndex = GetIndex(targetSlot);
-
-        if (!IsValidIndex(targetIndex) || itemManager == null || eventData.pointerDrag == null)
-            return;
-
-        // 장착 슬롯 → 퀵슬롯
-        EquipmentSlotUI fromEquipment =
-            eventData.pointerDrag.GetComponent<EquipmentSlotUI>();
-
-        if (fromEquipment != null)
-        {
-            EquipmentManager equipmentManager =
-                fromEquipment.EquipmentManager;
-
-            if (equipmentManager == null)
-                return;
-
-            // 드래그를 시작한 장착 슬롯 종류
-            EquipmentSlotType slotType =
-                fromEquipment.SlotType;
-
-            ItemInfo equippedItem =
-                equipmentManager.GetEquippedItem(slotType);
-
-            if (equippedItem == null)
-                return;
-
-            // 임시 처리 : 장착 중인 무기는 퀵슬롯으로 이동 불가
-            if ((ItemType)equippedItem.itemType == ItemType.Weapon)
-                return;
-
-            ItemInfo previousItem = GetItem(targetIndex);
-
-            // 퀵슬롯에 기존 아이템이 있는 경우
-            if (previousItem != null)
-            {
-                // 같은 장착 슬롯에 들어갈 수 있는 경우만 교환
-                if (!equipmentManager.EquipItem(
-                    previousItem,
-                    slotType))
-                {
-                    return;
-                }
-            }
-            else
-            {
-                equipmentManager.UnequipItem(slotType);
-            }
-
-            SetSlotItem(targetSlot, equippedItem);
-
-            return;
-        }
-
-        // 퀵슬롯 → 퀵슬롯
-        QuickSlot fromQuick = eventData.pointerDrag.GetComponent<QuickSlot>();
-
-        if (fromQuick != null)
-        {
-            int fromIndex = GetIndex(fromQuick);
-
-            if (!IsValidIndex(fromIndex) || fromIndex == targetIndex || model.GetItemId(fromIndex) == -1)
-                return;
-
-            model.Swap(fromIndex, targetIndex);
-
-            RefreshSlotAt(fromIndex);
-            RefreshSlotAt(targetIndex);
-            return;
-        }
-
-        // 인벤토리 → 퀵슬롯
-        ItemInvenSlot fromInventory = eventData.pointerDrag.GetComponent<ItemInvenSlot>();
-
-        if (fromInventory != null && fromInventory.ItemInfo != null)
-            SetSlotItem(targetSlot, fromInventory.ItemInfo);
     }
 }
 
