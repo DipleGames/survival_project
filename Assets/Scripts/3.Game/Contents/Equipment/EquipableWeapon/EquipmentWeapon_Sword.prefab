@@ -49,5 +49,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afb2a7fc730917f45891ce84941e5e03, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  inventoryItemId: 1001
+  inventoryItemId: 1040001
   weaponData: {fileID: 11400000, guid: 4ada29c7d4d9f5e428baeb9a92e3a4e2, type: 2}
