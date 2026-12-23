@@ -1,0 +1,780 @@
+{
+  "items": [
+    {
+      "ID": 1040001,
+      "Name": "나무 검",
+      "Item_Type": "Weapon",
+      "Acquisition_Method": "Melee",
+      "Max_Count": 1,
+      "isConsumable": 0
+    },
+    {
+      "ID": 1040002,
+      "Name": "철 검",
+      "Item_Type": "Weapon",
+      "Acquisition_Method": "Melee",
+      "Max_Count": 1,
+      "isConsumable": 0
+    },
+    {
+      "ID": 1040003,
+      "Name": "금 검",
+      "Item_Type": "Weapon",
+      "Acquisition_Method": "Melee",
+      "Max_Count": 1,
+      "isConsumable": 0
+    },
+    {
+      "ID": 1040004,
+      "Name": "다이아 검",
+      "Item_Type": "Weapon",
+      "Acquisition_Method": "Melee",
+      "Max_Count": 1,
+      "isConsumable": 0
+    },
+    {
+      "ID": 1040005,
+      "Name": "화염병",
+      "Item_Type": "Weapon",
+      "Acquisition_Method": "Throw",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 1040006,
+      "Name": "나무 창",
+      "Item_Type": "Weapon",
+      "Acquisition_Method": "Melee",
+      "Max_Count": 1,
+      "isConsumable": 0
+    },
+    {
+      "ID": 1040007,
+      "Name": "대나무 창",
+      "Item_Type": "Weapon",
+      "Acquisition_Method": "Melee",
+      "Max_Count": 1,
+      "isConsumable": 0
+    },
+    {
+      "ID": 1040008,
+      "Name": "활",
+      "Item_Type": "Weapon",
+      "Acquisition_Method": "Range",
+      "Max_Count": 1,
+      "isConsumable": 0
+    },
+    {
+      "ID": 1040009,
+      "Name": "머스킷",
+      "Item_Type": "Weapon",
+      "Acquisition_Method": "Range",
+      "Max_Count": 1,
+      "isConsumable": 0
+    },
+    {
+      "ID": 1020001,
+      "Name": "곡괭이",
+      "Item_Type": "Tool",
+      "Acquisition_Method": "Mining",
+      "Max_Count": 1,
+      "isConsumable": 0
+    },
+    {
+      "ID": 1020002,
+      "Name": "철 곡괭이",
+      "Item_Type": "Tool",
+      "Acquisition_Method": "Mining",
+      "Max_Count": 1,
+      "isConsumable": 0
+    },
+    {
+      "ID": 1020003,
+      "Name": "금 곡괭이",
+      "Item_Type": "Tool",
+      "Acquisition_Method": "Mining",
+      "Max_Count": 1,
+      "isConsumable": 0
+    },
+    {
+      "ID": 1020004,
+      "Name": "다이아 곡괭이",
+      "Item_Type": "Tool",
+      "Acquisition_Method": "Mining",
+      "Max_Count": 1,
+      "isConsumable": 0
+    },
+    {
+      "ID": 1020005,
+      "Name": "도끼",
+      "Item_Type": "Tool",
+      "Acquisition_Method": "Logging",
+      "Max_Count": 1,
+      "isConsumable": 0
+    },
+    {
+      "ID": 1020006,
+      "Name": "철도끼",
+      "Item_Type": "Tool",
+      "Acquisition_Method": "Logging",
+      "Max_Count": 1,
+      "isConsumable": 0
+    },
+    {
+      "ID": 1020007,
+      "Name": "금도끼",
+      "Item_Type": "Tool",
+      "Acquisition_Method": "Logging",
+      "Max_Count": 1,
+      "isConsumable": 0
+    },
+    {
+      "ID": 1020008,
+      "Name": "다이아 도끼",
+      "Item_Type": "Tool",
+      "Acquisition_Method": "Logging",
+      "Max_Count": 1,
+      "isConsumable": 0
+    },
+    {
+      "ID": 1020009,
+      "Name": "괭이",
+      "Item_Type": "Tool",
+      "Acquisition_Method": "Farming",
+      "Max_Count": 1,
+      "isConsumable": 0
+    },
+    {
+      "ID": 1020010,
+      "Name": "물 뿌리개",
+      "Item_Type": "Tool",
+      "Acquisition_Method": "Farming",
+      "Max_Count": 1,
+      "isConsumable": 0
+    },
+    {
+      "ID": 1020011,
+      "Name": "낚시대",
+      "Item_Type": "Tool",
+      "Acquisition_Method": "Fishing",
+      "Max_Count": 1,
+      "isConsumable": 0
+    },
+    {
+      "ID": 1020012,
+      "Name": "철 낚시대",
+      "Item_Type": "Tool",
+      "Acquisition_Method": "Fishing",
+      "Max_Count": 1,
+      "isConsumable": 0
+    },
+    {
+      "ID": 1020013,
+      "Name": "금 낚시대",
+      "Item_Type": "Tool",
+      "Acquisition_Method": "Fishing",
+      "Max_Count": 1,
+      "isConsumable": 0
+    },
+    {
+      "ID": 1020014,
+      "Name": "다이아 낚시대",
+      "Item_Type": "Tool",
+      "Acquisition_Method": "Fishing",
+      "Max_Count": 1,
+      "isConsumable": 0
+    },
+    {
+      "ID": 1020015,
+      "Name": "텃밭 제작기",
+      "Item_Type": "Tool",
+      "Acquisition_Method": "Farming",
+      "Max_Count": 1,
+      "isConsumable": 0
+    },
+    {
+      "ID": 1020016,
+      "Name": "대나무 통발",
+      "Item_Type": "Tool",
+      "Acquisition_Method": "Fishing",
+      "Max_Count": 1,
+      "isConsumable": 0
+    },
+    {
+      "ID": 1020017,
+      "Name": "물 뜨기 좋은 병",
+      "Item_Type": "Tool",
+      "Acquisition_Method": "Gathering",
+      "Max_Count": 1,
+      "isConsumable": 0
+    },
+    {
+      "ID": 1020018,
+      "Name": "횃불",
+      "Item_Type": "Tool",
+      "Acquisition_Method": "Lighting",
+      "Max_Count": 1,
+      "isConsumable": 0
+    },
+    {
+      "ID": 2020001,
+      "Name": "스위스 아미 나이프",
+      "Item_Type": "Tool",
+      "Acquisition_Method": "Crafting",
+      "Max_Count": 1,
+      "isConsumable": 0
+    },
+    {
+      "ID": 2020002,
+      "Name": "삽",
+      "Item_Type": "Tool",
+      "Acquisition_Method": "Gathering",
+      "Max_Count": 1,
+      "isConsumable": 0
+    },
+    {
+      "ID": 1010001,
+      "Name": "맛 없는 생선 구이",
+      "Item_Type": "Consumable",
+      "Acquisition_Method": "Food",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 1010002,
+      "Name": "맛있는 생선 구이",
+      "Item_Type": "Consumable",
+      "Acquisition_Method": "Food",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 1010003,
+      "Name": "황홀한 생선 구이",
+      "Item_Type": "Consumable",
+      "Acquisition_Method": "Food",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 1010004,
+      "Name": "화살",
+      "Item_Type": "Consumable",
+      "Acquisition_Method": "Ammo",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 1010005,
+      "Name": "총알",
+      "Item_Type": "Consumable",
+      "Acquisition_Method": "Ammo",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 1010006,
+      "Name": "빵",
+      "Item_Type": "Consumable",
+      "Acquisition_Method": "Food",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 1010007,
+      "Name": "구운 감자",
+      "Item_Type": "Consumable",
+      "Acquisition_Method": "Food",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 1010008,
+      "Name": "구운 옥수수",
+      "Item_Type": "Consumable",
+      "Acquisition_Method": "Food",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 1010009,
+      "Name": "토마토 수프",
+      "Item_Type": "Consumable",
+      "Acquisition_Method": "Food",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 1010010,
+      "Name": "과일 잼",
+      "Item_Type": "Consumable",
+      "Acquisition_Method": "Food",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 1010011,
+      "Name": "멜론 주스",
+      "Item_Type": "Consumable",
+      "Acquisition_Method": "Food",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 1010012,
+      "Name": "배추 절임",
+      "Item_Type": "Consumable",
+      "Acquisition_Method": "Food",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 1010013,
+      "Name": "낚시 미끼",
+      "Item_Type": "Consumable",
+      "Acquisition_Method": "Fishing",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2010001,
+      "Name": "밀",
+      "Item_Type": "Consumable",
+      "Acquisition_Method": "Food",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2010002,
+      "Name": "토마토",
+      "Item_Type": "Consumable",
+      "Acquisition_Method": "Food",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2010003,
+      "Name": "감자",
+      "Item_Type": "Consumable",
+      "Acquisition_Method": "Food",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2010004,
+      "Name": "멜론",
+      "Item_Type": "Consumable",
+      "Acquisition_Method": "Food",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2010005,
+      "Name": "블루베리",
+      "Item_Type": "Consumable",
+      "Acquisition_Method": "Food",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2010006,
+      "Name": "딸기",
+      "Item_Type": "Consumable",
+      "Acquisition_Method": "Food",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2010007,
+      "Name": "배추",
+      "Item_Type": "Consumable",
+      "Acquisition_Method": "Food",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2010008,
+      "Name": "옥수수",
+      "Item_Type": "Consumable",
+      "Acquisition_Method": "Food",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2010009,
+      "Name": "물고기",
+      "Item_Type": "Consumable",
+      "Acquisition_Method": "Food",
+      "Max_Count": 15,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2010010,
+      "Name": "산딸기",
+      "Item_Type": "Consumable",
+      "Acquisition_Method": "Food",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2010019,
+      "Name": "먹음직한 물고기",
+      "Item_Type": "Consumable",
+      "Acquisition_Method": "Food",
+      "Max_Count": 15,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2010020,
+      "Name": "비단 물고기",
+      "Item_Type": "Consumable",
+      "Acquisition_Method": "Food",
+      "Max_Count": 15,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2010021,
+      "Name": "열매",
+      "Item_Type": "Consumable",
+      "Acquisition_Method": "Food",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2010022,
+      "Name": "향이 좋은 열매",
+      "Item_Type": "Consumable",
+      "Acquisition_Method": "Food",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2010023,
+      "Name": "향이 일품인 열매",
+      "Item_Type": "Consumable",
+      "Acquisition_Method": "Food",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 1030001,
+      "Name": "꼬치",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Cooking",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 1030002,
+      "Name": "물이 담긴 병",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Cooking",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 1030003,
+      "Name": "소금",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Cooking",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 1030004,
+      "Name": "천일염",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Cooking",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 1030005,
+      "Name": "빨간 염료",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Crafting",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 1030006,
+      "Name": "노란 염료",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Crafting",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 1030007,
+      "Name": "초록 염료",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Crafting",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 1030008,
+      "Name": "파란 염료",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Crafting",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 1030009,
+      "Name": "보라색 염료",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Crafting",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 1030010,
+      "Name": "빨간색 조개",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Puzzle",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 1030011,
+      "Name": "노란색 조개",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Puzzle",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 1030012,
+      "Name": "초록색 조개",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Puzzle",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 1030013,
+      "Name": "파란색 조개",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Puzzle",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 1030014,
+      "Name": "보라색 조개",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Puzzle",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 1030015,
+      "Name": "돛",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Ship",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 1030016,
+      "Name": "선체",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Ship",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2010011,
+      "Name": "밀 씨앗",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Farming",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2010012,
+      "Name": "토마토 씨앗",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Farming",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2010013,
+      "Name": "감자 씨앗",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Farming",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2010014,
+      "Name": "멜론 씨앗",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Farming",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2010015,
+      "Name": "블루베리 씨앗",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Farming",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2010016,
+      "Name": "딸기 씨앗",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Farming",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2010017,
+      "Name": "배추 씨앗",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Farming",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2010018,
+      "Name": "옥수수 씨앗",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Farming",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2030001,
+      "Name": "참나무 목재",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Crafting",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2030002,
+      "Name": "금광석",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Crafting",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2030003,
+      "Name": "돌멩이",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Crafting",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2030004,
+      "Name": "나뭇가지",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Crafting",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2030005,
+      "Name": "대나무",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Crafting",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2030006,
+      "Name": "흑단 나무",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Crafting",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2030007,
+      "Name": "헝겊",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Crafting",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2030008,
+      "Name": "보드카",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Crafting",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2030009,
+      "Name": "밧줄",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Crafting",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2030010,
+      "Name": "빈 병",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Crafting",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2030011,
+      "Name": "조개",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Crafting",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2030012,
+      "Name": "푸른색 산호",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Puzzle",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2030013,
+      "Name": "모래",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Crafting",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2030014,
+      "Name": "철광석",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Crafting",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2030015,
+      "Name": "다이아몬드 원석",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Crafting",
+      "Max_Count": 99,
+      "isConsumable": 1
+    },
+    {
+      "ID": 2030016,
+      "Name": "석탄",
+      "Item_Type": "Common",
+      "Acquisition_Method": "Crafting",
+      "Max_Count": 99,
+      "isConsumable": 1
+    }
+  ]
+}
