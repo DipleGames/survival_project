@@ -15,19 +15,19 @@ public class EquipmentListItemUI : MonoBehaviour,
     [SerializeField] private GameObject equippedMark;
 
     private ItemInfo itemInfo;
-    private EquipmentManager equipmentManager;
+    private ItemActionController actions;
     private ItemInventoryDrag dragSlot;
 
     public ItemInfo ItemInfo => itemInfo;
 
     // 아이템 정보 설정
-    public void Setup(ItemInfo item, int count, EquipmentManager manager, ItemInventoryDrag drag)
+    public void Setup(ItemInfo item, int count, ItemActionController controller, ItemInventoryDrag drag)
     {
         itemInfo = item;
-        equipmentManager = manager;
+        actions = controller;
         dragSlot = drag;
 
-        itemIcon.sprite = Resources.Load<Sprite>($"Item/{item.itemId}");
+        itemIcon.sprite = ItemData.LoadIcon(item.itemId);
 
         itemIcon.enabled = itemIcon.sprite != null;
 
@@ -50,9 +50,9 @@ public class EquipmentListItemUI : MonoBehaviour,
         if (itemInfo == null || equippedMark == null)
             return;
 
-        EquipmentSlotType slotType = equipmentManager.GetSlotType(itemInfo);
+        EquipmentSlotType slotType = ItemRules.GetSlotType(itemInfo);
 
-        int equippedId = equipmentManager.GetEquippedItemId(slotType);
+        int equippedId = actions.Equipment.GetEquippedItemId(slotType);
 
         equippedMark.SetActive(equippedId == itemInfo.itemId);
     }
@@ -65,7 +65,7 @@ public class EquipmentListItemUI : MonoBehaviour,
 
         if (eventData.button == PointerEventData.InputButton.Right)
         {
-            equipmentManager.EquipItem(itemInfo);
+            actions.TryEquip(itemInfo.itemId);
         }
     }
 

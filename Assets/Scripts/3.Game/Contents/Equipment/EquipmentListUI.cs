@@ -3,8 +3,10 @@ using UnityEngine;
 
 public class EquipmentListUI : MonoBehaviour
 {
+    private ItemActionController actions;
+    private EquipmentManager equipmentManager;
+
     [Header("참조")]
-    [SerializeField] private EquipmentManager equipmentManager;
     [SerializeField] private Transform content;
     [SerializeField] private EquipmentListItemUI itemPrefab;
     [SerializeField] private ItemInventoryDrag dragSlot;
@@ -35,6 +37,12 @@ public class EquipmentListUI : MonoBehaviour
 
     private void Connect()
     {
+        actions = GetComponentInParent<ItemActionController>(true);
+        equipmentManager = actions?.Equipment;
+
+        if (equipmentManager == null)
+            return;
+
         itemManager = ItemManager.Instance;
 
         if (itemManager == null)
@@ -67,7 +75,7 @@ public class EquipmentListUI : MonoBehaviour
     {
         ItemInfo item = itemManager.GetItemInfo(itemId);
 
-        if (equipmentManager.CanEquipItem(item))
+        if (ItemRules.CanEquipItem(item))
         {
             RefreshList();
         }
@@ -96,16 +104,16 @@ public class EquipmentListUI : MonoBehaviour
                 continue;
 
             // 장착 가능 여부 확인
-            if (!equipmentManager.CanEquipItem(item))
+            if (!ItemRules.CanEquipItem(item))
                 continue;
 
             availableItems.Add(item);
         }
 
-        // 무기 → 채광 → 벌목 → 낚시 → 씨앗 순서 정렬
+        // 무기 → 채광 → 벌목 → 농사 → 낚시 순서 정렬
         availableItems.Sort((a, b) =>
         {
-            int result = equipmentManager.GetSlotType(a).CompareTo(equipmentManager.GetSlotType(b));
+            int result = ItemRules.GetSlotOrder(a).CompareTo(ItemRules.GetSlotOrder(b));
 
             if (result != 0)
                 return result;
@@ -128,7 +136,7 @@ public class EquipmentListUI : MonoBehaviour
             EquipmentListItemUI slot = slots[index];
 
             slot.gameObject.SetActive(true);
-            slot.Setup(item, itemManager.GetItemCount(item.itemId), equipmentManager, dragSlot);
+            slot.Setup(item, itemManager.GetItemCount(item.itemId), actions, dragSlot);
 
             index++;
         }

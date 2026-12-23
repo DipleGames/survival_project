@@ -37,7 +37,8 @@ public enum ItemType
     Tool = 2,
     Material = 3,
     Piece = 4,
-    Weapon = 5
+    Weapon = 5,
+    Common = 6
 }
 
 public enum Acquisition
@@ -65,69 +66,35 @@ public class Item
     public string ItemEffect {  get; }
     public string Description { get; }
 
-    /*public Item(ulong itemId, ItemType type, Dictionary<MaterialType, int> needMaterials, DiabolicItemInfo info)
+    public Item(ItemInfo info)
     {
-        ItemId = itemId;
-        NeedMaterials = needMaterials;
-        Type = type;
-        PieceId = info.ItemNum;
-    }*/
+        ItemId = info.itemId;
+        ItemName = info.itemName;
+        ImageId = info.itemId;
+        Type = (ItemType)info.itemType;
+        IsConsumable = info.isConsumable == 1;
+        ItemEffect = info.effect.Replace("\\n", "\n");
+        Description = info.decription;
 
-    public Item(int itemId, string itemName, int type, string needMaterialTypes, string needMaterialCounts, string takeTimes, string acquisitions, int isConsumable, string effect, string decription)
-    {
-        ItemId = itemId;
-        ItemName = itemName;
-        ImageId = itemId;
+        NeedMaterials = new();
+        AcquisitionList = new();
+        takeTimeByAcquisition = new();
 
-        string[] tempTypeString = needMaterialTypes.Split(',');
-        string[] tempCountString = needMaterialCounts.Split(",");
-
-        Dictionary<MaterialType, int> tempDic = new Dictionary<MaterialType, int>();
-
-        for (int i = 0; i < tempTypeString.Length; i++)
+        // 기존 획득 경로와 제작 재료는 용도 분류와 별도이다.
+        if (info.details?.sources != null)
         {
-            if(string.IsNullOrEmpty(tempTypeString[i]))
-                continue;
-
-            MaterialType mType = (MaterialType)int.Parse(tempTypeString[i]);
-            int mCount = int.Parse(tempCountString[i]);
-
-            tempDic.Add(mType, mCount);
+            foreach (var entry in info.details.sources)
+            {
+                Acquisition source = (Acquisition)entry.source;
+                AcquisitionList.Add(source);
+                takeTimeByAcquisition.Add(source, entry.seconds);
+            }
         }
 
-        NeedMaterials = tempDic;
-        Type = (ItemType)type;
-
-        string[] tempTakeTimes = takeTimes.Split(",");
-        string[] tempAquisitions = acquisitions.Split(",");
-
-        Dictionary<Acquisition, int> tempTakeTimesByAcquisition = new Dictionary<Acquisition, int>();
-        AcquisitionList = new List<Acquisition>();
-
-        for (int i = 0; i < tempAquisitions.Length; i++)
+        if (info.details?.materials != null)
         {
-            Acquisition acquisition = (Acquisition)int.Parse(tempAquisitions[i]);
-            int takeTime = int.Parse(tempTakeTimes[i]);
-
-            AcquisitionList.Add(acquisition);
-            tempTakeTimesByAcquisition.Add(acquisition, takeTime);
+            foreach (var cost in info.details.materials)
+                NeedMaterials.Add((MaterialType)cost.type, cost.count);
         }
-
-        takeTimeByAcquisition = tempTakeTimesByAcquisition;
-
-        IsConsumable = Convert.ToBoolean(isConsumable);
-        ItemEffect = effect.Replace("\\n", "\n");
-        Description = decription;
-    }
-
-    public void AddItem()
-    {
-        /*switch (Type)
-        {
-            case ItemType.PieceItem:
-                ItemManager.Instance.AddItem(PieceId);
-                break;
-
-        }*/
     }
 }

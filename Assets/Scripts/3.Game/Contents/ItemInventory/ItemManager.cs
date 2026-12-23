@@ -5,7 +5,7 @@ using System;
 public class ItemManager : Singleton<ItemManager>
 {
     [Header("Item Data")]
-    public Dictionary<int, ItemInfo> itemInfos = new();
+    private readonly Dictionary<int, ItemInfo> byId = new();
     public Dictionary<int, int> haveItems = new();
     public event Action<int, int> OnItemCountChanged; // 아이템 수량 변경 시 호출되는 이벤트
     public List<Item> itemDatas = new();
@@ -17,17 +17,16 @@ public class ItemManager : Singleton<ItemManager>
 
     public Dictionary<MaterialType, int> idByMaterialType = new()
     {
-        { MaterialType.Wood, 2030000 }, { MaterialType.Bamboo, 2030001 },
-        { MaterialType.BlackWood, 2030002 }, { MaterialType.Branch, 2030003 },
-        { MaterialType.Fruit, 2030004 }, { MaterialType.BetterFruit, 2030005 },
-        { MaterialType.BestFruit, 2030006 }, { MaterialType.Fish, 2030007 },
-        { MaterialType.HighFish, 2030008 }, { MaterialType.SilkFish, 2030009 },
-        { MaterialType.Patch, 2030010 }, { MaterialType.Vodka, 2030011 },
-        { MaterialType.Rope, 2030012 }, { MaterialType.Bottle, 2030013 },
-        { MaterialType.Flour, 2030014 }, { MaterialType.Soil, 2030015 },
-        { MaterialType.Salt, 1030002 }, { MaterialType.SeeSalt, 1030003 },
-        { MaterialType.Mud, 1030001 }, { MaterialType.Stick, 1030000 },
-        { MaterialType.WaterBottle, 2020002 }
+        { MaterialType.Wood, 2030001 }, { MaterialType.Bamboo, 2030005 },
+        { MaterialType.BlackWood, 2030006 }, { MaterialType.Branch, 2030004 },
+        { MaterialType.Fruit, 2010021 }, { MaterialType.BetterFruit, 2010022 },
+        { MaterialType.BestFruit, 2010023 }, { MaterialType.Fish, 2010009 },
+        { MaterialType.HighFish, 2010019 }, { MaterialType.SilkFish, 2010020 },
+        { MaterialType.Patch, 2030007 }, { MaterialType.Vodka, 2030008 },
+        { MaterialType.Rope, 2030009 }, { MaterialType.Bottle, 2030010 },
+        { MaterialType.Salt, 1030003 }, { MaterialType.SeeSalt, 1030004 },
+        { MaterialType.Stick, 1030001 }, { MaterialType.WaterBottle, 1030002 },
+        { MaterialType.Rock, 2030003 }
     };
 
     public static Dictionary<int, MaterialType> materialTypeById = new();
@@ -101,23 +100,42 @@ public class ItemManager : Singleton<ItemManager>
         return true;
     }
 
-    /// <summary>
-    /// ItemData가 준비된 이후 최초 한 번만 아이템 정보를 불러온다.
-    /// ItemInventory가 Start에서 호출해도 중복 초기화되지 않는다.
-    /// </summary>
     public bool Initialize()
     {
         if (_initialized)
             return true;
 
-        if (ItemData.Instance == null || ItemData.Instance.itemInfos == null)
+        try
         {
-            Debug.LogError("[ItemManager] ItemData를 찾을 수 없어 초기화할 수 없습니다.", this);
+            ItemInfo[] rows = ItemData.LoadTable();
+            byId.Clear();
+            itemDatas.Clear();
+
+            foreach (ItemInfo info in rows)
+            {
+                byId.Add(info.itemId, info);
+                itemDatas.Add(new Item(info));
+            }
+
+            InitializeMaterialMapping();
+
+            foreach (Item recipe in itemDatas)
+            {
+                foreach (var cost in recipe.NeedMaterials)
+                {
+                    if (cost.Value <= 0 || !idByMaterialType.TryGetValue(cost.Key, out int id) || !byId.ContainsKey(id))
+                        throw new InvalidOperationException($"제작 재료 오류 {recipe.ItemId} / {cost.Key}");
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            byId.Clear();
+            itemDatas.Clear();
+            Debug.LogError($"아이템 테이블 초기화 실패 {e.Message}", this);
             return false;
         }
 
-        InitializeMaterialMapping();
-        LoadItemData();
         _initialized = true;
 
 #if UNITY_EDITOR
@@ -140,43 +158,11 @@ public class ItemManager : Singleton<ItemManager>
     }
 
     /// <summary>
-    /// ItemData에 정의된 아이템 정보를 Dictionary와 List로 구성한다.
-    /// </summary>
-    public void LoadItemData()
-    {
-        if (ItemData.Instance == null || ItemData.Instance.itemInfos == null)
-        {
-            Debug.LogError("[ItemManager] ItemData.itemInfos가 없습니다.", this);
-            return;
-        }
-
-        itemInfos.Clear();
-        itemDatas.Clear();
-
-        foreach (ItemInfo info in ItemData.Instance.itemInfos)
-        {
-            if (info == null)
-                continue;
-
-            if (itemInfos.ContainsKey(info.itemId))
-            {
-                Debug.LogWarning($"[ItemManager] 중복 아이템 ID: {info.itemId}", this);
-                continue;
-            }
-
-            itemInfos.Add(info.itemId, info);
-            itemDatas.Add(new Item(info.itemId, info.itemName, info.itemType,
-                info.needMaterialTypes, info.needMaterialCounts, info.takeTimeByAcquisition,
-                info.acquisitions, info.isConsumable, info.effect, info.decription));
-        }
-    }
-
-    /// <summary>
     /// 아이템 ID로 원본 아이템 정보를 조회한다.
     /// </summary>
     public ItemInfo GetItemInfo(int itemId)
     {
-        return itemInfos.TryGetValue(itemId, out ItemInfo info) ? info : null;
+        return byId.TryGetValue(itemId, out ItemInfo info) ? info : null;
     }
 
     /// <summary>
@@ -195,7 +181,7 @@ public class ItemManager : Singleton<ItemManager>
         if (count <= 0)
             return;
 
-        if (!itemInfos.ContainsKey(itemId))
+        if (!byId.ContainsKey(itemId))
         {
             Debug.LogWarning($"[ItemManager] 등록되지 않은 아이템 ID: {itemId}", this);
             return;
@@ -211,7 +197,7 @@ public class ItemManager : Singleton<ItemManager>
     {
         if (count <= 0)
             return false;
-        if (!itemInfos.ContainsKey(itemId))
+        if (!byId.ContainsKey(itemId))
         {
             Debug.LogWarning($"[ItemManager] 등록되지 않은 아이템 ID: {itemId}", this);
             return false;
@@ -244,6 +230,34 @@ public class ItemManager : Singleton<ItemManager>
         return true;
     }
 
+    // 모든 비용을 검증하고 일괄 차감한 뒤 수량 이벤트를 전달한다.
+    internal bool TrySpendMaterials(Dictionary<int, int> costs)
+    {
+        if (costs == null || costs.Count == 0)
+            return false;
+
+        foreach (var pair in costs)
+        {
+            if (pair.Value <= 0 || GetItemCount(pair.Key) < pair.Value)
+                return false;
+        }
+
+        foreach (var pair in costs)
+        {
+            int remaining = GetItemCount(pair.Key) - pair.Value;
+
+            if (remaining == 0)
+                haveItems.Remove(pair.Key);
+            else
+                haveItems[pair.Key] = remaining;
+        }
+
+        foreach (int id in costs.Keys)
+            OnItemCountChanged?.Invoke(id, GetItemCount(id));
+
+        return true;
+    }
+
     [ContextMenu("보유 아이템 확인")]
     public void DebugHaveItems()
     {
@@ -264,18 +278,16 @@ public class ItemManager : Singleton<ItemManager>
     /// </summary>
     private void GiveTestItems()
     {
-        int count = 10;
+        EquipmentManager equipment = FindObjectOfType<EquipmentManager>(true);
 
-        foreach (var pair in itemInfos)
+        foreach (ItemInfo item in byId.Values)
         {
-            if (pair.Key == 1001) //기존 코드대로 진행헀을때 Sword가 44개 수량으로 지급되는 문제가 있어 무기는 하나만 지급되도록 수정함
-            {
-                AddEquipmentInstance(pair.Key, 100);
-            }
+            WeaponData weapon = equipment != null ? equipment.GetWeaponData(item) : null;
+
+            if (weapon != null)
+                AddEquipmentInstance(item.itemId, weapon.MaxDurability);
             else
-            {
-                AddItem(pair.Key, count++);
-            }
+                AddItem(item.itemId, Mathf.Min(item.maxCount, 3));
         }
     }
 #endif

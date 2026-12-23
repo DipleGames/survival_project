@@ -4,17 +4,17 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class ItemInvenSlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IDropHandler
+public class ItemInvenSlot : MonoBehaviour,
+    IBeginDragHandler,IDragHandler,IEndDragHandler,IDropHandler,IPointerClickHandler
 {
     [SerializeField] Image itemImage;
     [SerializeField] TextMeshProUGUI itemCount;
-    
+
     GameObject dragSlot;
     ItemInfo itemInfo;
     // 외부에서 itemInfo 값을 읽을 수 있게 하는 프로퍼티
     // 퀵슬롯에서 드래그&드랍시 발생하는 오류 체크
     public ItemInfo ItemInfo => itemInfo;
-
 
     [HideInInspector] public ItemInventory inventory;
 
@@ -27,7 +27,7 @@ public class ItemInvenSlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
 
         if (itemInfo != null)
         {
-            itemImage.sprite = Resources.Load<Sprite>($"Item/{itemInfo.itemId}");
+            itemImage.sprite = ItemData.LoadIcon(itemInfo.itemId);
             itemCount.text = $"x {ItemManager.Instance.haveItems[itemInfo.itemId]}";
         }
     }
@@ -40,15 +40,19 @@ public class ItemInvenSlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
         }
     }
 
+    // 인벤토리에서 우클릭으로 장착 또는 소비
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        if (eventData.button == PointerEventData.InputButton.Right && itemInfo != null)
+            GetComponentInParent<ItemActionController>(true)?.TryUse(itemInfo.itemId);
+    }
+
     public void OnDrop(PointerEventData eventData)
     {
-        ItemInvenSlot fromSlot = eventData.pointerDrag?.GetComponent<ItemInvenSlot>();
+        ItemInvenSlot from = eventData.pointerDrag?.GetComponent<ItemInvenSlot>();
 
-        if (fromSlot == null)return;
-
-        if (fromSlot.inventory != inventory)return;
-
-        inventory.MoveItem(fromSlot, this);
+        if (from != null)
+            GetComponentInParent<ItemActionController>(true)?.TryMoveInventory(from, this);
     }
 
     public void OnBeginDrag(PointerEventData eventData)

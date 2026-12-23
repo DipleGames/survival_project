@@ -189,7 +189,7 @@ public class ItemDictionay : MonoBehaviour
                 Image image = spriteTransform.GetComponent<Image>();
 
                 if (image != null)
-                    image.sprite = Resources.Load<Sprite>($"Item/{item.ImageId}");
+                    image.sprite = ItemData.LoadIcon(item.ImageId);
             }
 
             if (nameTransform != null)
@@ -240,7 +240,7 @@ public class ItemDictionay : MonoBehaviour
             DiscriptionContents.SetActive(true);
 
         if (itemImage != null)
-            itemImage.sprite = Resources.Load<Sprite>($"Item/{item.ImageId}");
+            itemImage.sprite = ItemData.LoadIcon(item.ImageId);
 
         if (itemNameText != null)
             itemNameText.text = item.ItemName;
@@ -313,7 +313,7 @@ public class ItemDictionay : MonoBehaviour
             Transform countTransform = slot.transform.Find("MatCount");
 
             if (imageTransform != null)
-                imageTransform.GetComponent<Image>().sprite = Resources.Load<Sprite>($"Item/{materialId}");
+                imageTransform.GetComponent<Image>().sprite = ItemData.LoadIcon(materialId);
 
             if (nameTransform != null)
                 nameTransform.GetComponent<Text>().text = materialInfo.itemName;
@@ -415,7 +415,7 @@ public class ItemDictionay : MonoBehaviour
         Transform acquisition = materialPanel.transform.Find("ItemAquisition");
 
         if (image != null)
-            image.GetComponent<Image>().sprite = Resources.Load<Sprite>($"Item/{item.ImageId}");
+            image.GetComponent<Image>().sprite = ItemData.LoadIcon(item.ImageId);
 
         if (name != null)
             name.GetComponent<TextMeshProUGUI>().text = item.ItemName;

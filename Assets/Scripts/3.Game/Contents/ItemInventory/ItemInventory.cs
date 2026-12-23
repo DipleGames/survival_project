@@ -15,7 +15,7 @@ public class ItemInventory : MonoBehaviour
     private static readonly int[] ConsumableCategories = { (int)ItemType.Consumable };
     private static readonly int[] MiscellaneousCategories =
     {
-        (int)ItemType.Material, (int)ItemType.Piece, (int)ItemType.Facility
+        (int)ItemType.Common
     };
     [SerializeField] private GameObject descriptionPanel;
     [SerializeField] private Transform slotParent;
@@ -24,7 +24,15 @@ public class ItemInventory : MonoBehaviour
     [SerializeField] private GameObject dragSlot;
     [SerializeField] private InventoryCategoryTabUI categoryTabUI;
 
-    private const int SlotCount = 36;
+    // 네 종류의 아이템을 세 탭에 분류한다. 각 탭에 한 개의 슬롯 배열을 사용한다.
+    private int SlotCount => Capacity(GetTabCategories(currentTab)[0]);
+
+
+    // 인벤토리 슬롯 크기
+    private static int Capacity(int category)
+    {
+        return category == (int)ItemType.Common ? 50 : 45;
+    }
 
     private readonly Dictionary<int, int?[]> categorySlotItems = new();
     private List<ItemInvenSlot> slots;
@@ -104,10 +112,10 @@ public class ItemInventory : MonoBehaviour
             return;
         }
 
+        itemManager.OnItemCountChanged += HandleCountChanged;
         initialized = true;
         ChangeCategory((int)InventoryTab.Equipment);
     }
-
 
     /// <summary>
     /// 선택된 카테고리의 아이템들을 동기화하고 슬롯 UI를 다시 그린다.
@@ -176,34 +184,79 @@ public class ItemInventory : MonoBehaviour
         return data;
     }
 
+    private bool inventoryDirty;
+
+    private void HandleCountChanged(int itemId, int count)
+    {
+        inventoryDirty = true;
+    }
+
+    private void LateUpdate()
+    {
+        if (inventoryDirty)
+            RefreshInventory();
+    }
+
+    private void OnDestroy()
+    {
+        if (itemManager != null)
+            itemManager.OnItemCountChanged -= HandleCountChanged;
+    }
+
+    internal bool CanStore(ItemInfo item)
+    {
+        if (!initialized || item == null)
+            return false;
+
+        int category = GetSlotCategory(item.itemType);
+
+        if (!categorySlotItems.ContainsKey(category))
+            return false;
+
+        if (itemManager.GetItemCount(item.itemId) > 0)
+            return true;
+
+        int used = 0;
+
+        foreach (var pair in itemManager.haveItems)
+        {
+            ItemInfo owned = itemManager.GetItemInfo(pair.Key);
+
+            if (pair.Value > 0 && owned != null && GetSlotCategory(owned.itemType) == category)
+                used++;
+        }
+
+        return used < Capacity(category);
+    }
 
     /// <summary>
     /// 드래그한 두 슬롯의 아이템 배치를 교환한다.
     /// </summary>
-    public void MoveItem(ItemInvenSlot fromSlot, ItemInvenSlot toSlot)
+    internal bool TryMoveItem(ItemInvenSlot fromSlot, ItemInvenSlot toSlot)
     {
         if (!initialized)
-            return;
+            return false;
 
         int fromIndex = slots.IndexOf(fromSlot);
         int toIndex = slots.IndexOf(toSlot);
 
         if (fromIndex < 0 || toIndex < 0 || fromIndex == toIndex)
-            return;
+            return false;
 
         int group = fromIndex / SlotCount;
         if (group >= visibleCategories.Count || group != toIndex / SlotCount)
-            return;
+            return false;
 
         int?[] items = categorySlotItems[visibleCategories[group]];
         fromIndex %= SlotCount;
         toIndex %= SlotCount;
 
         if (!items[fromIndex].HasValue)
-            return;
+            return false;
 
         (items[fromIndex], items[toIndex]) = (items[toIndex], items[fromIndex]);
         RefreshSlots();
+        return true;
     }
 
     /// <summary>
@@ -250,11 +303,11 @@ public class ItemInventory : MonoBehaviour
 
         string effect = item.effect?.Replace("\\n", "\n") ?? "";
         string description = item.decription?.Replace("\\n", "\n") ?? "";
-        string equipmentLabel = (ItemType)item.itemType switch
+        string equipmentLabel = ItemRules.GetSlotType(item) switch
         {
-            ItemType.Tool => "\n생활 장비",
-            ItemType.Weapon => "\n전투 장비",
-            _ => ""
+            EquipmentSlotType.Weapon => "\n전투 장비",
+            EquipmentSlotType.None => "\n퀵슬롯",
+            _ => "\n생활 장비"
         };
         SetDescriptionText($"{item.itemName}{equipmentLabel}\n\n{effect}\n\n{description}");
     }
@@ -303,7 +356,7 @@ public class ItemInventory : MonoBehaviour
     {
         if (!categorySlotItems.TryGetValue(type, out int?[] items))
         {
-            items = new int?[SlotCount];
+            items = new int?[Capacity(type)];
             categorySlotItems[type] = items;
         }
 
@@ -314,8 +367,9 @@ public class ItemInventory : MonoBehaviour
 
             int itemId = items[i].Value;
 
+            ItemInfo info = itemManager.GetItemInfo(itemId);
+
             if (itemManager.GetItemCount(itemId) <= 0 ||
-                !itemManager.itemInfos.TryGetValue(itemId, out ItemInfo info) ||
                 info == null || GetSlotCategory(info.itemType) != type)
             {
                 items[i] = null;
@@ -326,7 +380,9 @@ public class ItemInventory : MonoBehaviour
         {
             int itemId = item.Key;
 
-            if (item.Value <= 0 || !itemManager.itemInfos.TryGetValue(itemId, out ItemInfo info) ||
+            ItemInfo info = itemManager.GetItemInfo(itemId);
+
+            if (item.Value <= 0 ||
                 info == null || GetSlotCategory(info.itemType) != type)
                 continue;
 
@@ -371,6 +427,7 @@ public class ItemInventory : MonoBehaviour
     /// </summary>
     public void RefreshInventory()
     {
+        inventoryDirty = false;
         if (!initialized)
             return;
 
@@ -414,7 +471,7 @@ public class ItemInventory : MonoBehaviour
                 continue;
 
             // 잘못된 슬롯 번호 제외
-            if (saved.slotIndex < 0 || saved.slotIndex >= SlotCount)
+            if (saved.slotIndex < 0 || saved.slotIndex >= Capacity(GetSlotCategory(saved.category)))
                 continue;
 
             int category = GetSlotCategory(saved.category);
@@ -423,7 +480,7 @@ public class ItemInventory : MonoBehaviour
             if (!categorySlotItems.TryGetValue(
                 category, out int?[] items))
             {
-                items = new int?[SlotCount];
+                items = new int?[Capacity(category)];
                 categorySlotItems.Add(category, items);
             }
 

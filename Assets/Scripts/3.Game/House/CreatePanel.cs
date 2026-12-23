@@ -40,7 +40,6 @@ public class CreatePanel : MonoBehaviour
         createType = 0;
 
         UpdateCreateItemList(createType);
-        SetCreateItemPanelInfo();
     }
 
     private void OnDisable()
@@ -61,43 +60,68 @@ public class CreatePanel : MonoBehaviour
 
     public void UpdateCreateItemList(int createType)
     {
-        Item[] createItemList = itemManager.itemDatas.Where(x => x.AcquisitionList.Contains(acquisition)).ToArray();
+        Item[] createItemList = itemManager.itemDatas
+            .Where(x => x.AcquisitionList.Contains(acquisition) && x.NeedMaterials.Count > 0)
+            .Where(x => GetCreateTab(x.Type) == createType)
+            .ToArray();
 
-        for (int i = 0; i < createItemListParent.childCount; ++i)
+        for (int i = 0; i < createItemListParent.childCount; i++)
             createItemListParent.GetChild(i).gameObject.SetActive(false);
 
         for (int i = 0; i < createItemList.Length; i++)
         {
-            if (createItemList[i].Type != (ItemType)createType)
-                continue;
+            Item selected = createItemList[i];
+            GameObject row = i < createItemListParent.childCount
+                ? createItemListParent.GetChild(i).gameObject
+                : Instantiate(createItemSlotPrefab, createItemListParent);
 
-            GameObject itemList = null;
+            row.SetActive(true);
 
-            if (createItemListParent.childCount <= i)
+            Button button = row.transform.Find("Button").GetComponent<Button>();
+            button.onClick.RemoveAllListeners();
+            button.onClick.AddListener(() =>
             {
-                itemList = Instantiate(createItemSlotPrefab, createItemListParent);
-                Button clickButton = itemList.transform.Find("Button").GetComponent<Button>();
-                int num = i;    // Closure problem
-                clickButton.onClick.AddListener(() => item = createItemList[num]);
-                clickButton.onClick.AddListener(SetCreateItemPanelInfo);
-            }
-            else
-            {
-                itemList = createItemListParent.GetChild(i).gameObject;
-                createItemListParent.GetChild(i).gameObject.SetActive(true);
-            }
+                item = selected;
+                SetCreateItemPanelInfo();
+            });
 
-            itemList.transform.Find("ItemImage").GetComponent<Image>().sprite = Resources.Load<Sprite>($"Item/{createItemList[i].ImageId}");
-            itemList.transform.Find("ItemName").GetComponent<TextMeshProUGUI>().text = createItemList[i].ItemName;
+            row.transform.Find("ItemImage").GetComponent<Image>().sprite = ItemData.LoadIcon(selected.ImageId);
+            row.transform.Find("ItemName").GetComponent<TextMeshProUGUI>().text = selected.ItemName;
         }
 
-        item = createItemList[0];
+        item = createItemList.FirstOrDefault();
+        SetCreateItemPanelInfo();
+    }
+
+    private static int GetCreateTab(ItemType type)
+    {
+        return type switch
+        {
+            ItemType.Weapon => 0,
+            ItemType.Consumable => 1,
+            ItemType.Tool => 2,
+            _ => 3
+        };
     }
 
     public void SetCreateItemPanelInfo()
     {
+        if (item == null)
+        {
+            canCreate = false;
+            itemName.text = "제작 가능한 아이템이 없습니다.";
+            itemImage.sprite = null;
+            itemImage.enabled = false;
+
+            for (int i = 0; i < itemMaterialSlot.childCount; i++)
+                itemMaterialSlot.GetChild(i).gameObject.SetActive(false);
+
+            return;
+        }
+
+        itemImage.enabled = true;
         itemName.text = item.ItemName;
-        itemImage.sprite = Resources.Load<Sprite>($"Item/{item.ImageId}");
+        itemImage.sprite = ItemData.LoadIcon(item.ImageId);
 
         canCreate = true;
 
@@ -118,7 +142,7 @@ public class CreatePanel : MonoBehaviour
                 materialPrefab.SetActive(true);
             }
 
-            materialPrefab.transform.Find("MatImage").GetComponent<Image>().sprite = Resources.Load<Sprite>($"Item/{ItemManager.Instance.idByMaterialType[material.Key]}");
+            materialPrefab.transform.Find("MatImage").GetComponent<Image>().sprite = ItemData.LoadIcon(ItemManager.Instance.idByMaterialType[material.Key]);
             TextMeshProUGUI countText = materialPrefab.transform.Find("Count").GetComponent<TextMeshProUGUI>();
             int haveItemAmount = !itemManager.haveItems.ContainsKey(itemManager.idByMaterialType[material.Key]) ? 0 : itemManager.haveItems[itemManager.idByMaterialType[material.Key]];
             countText.text = $"{material.Value * createCount} / {haveItemAmount}";
@@ -147,72 +171,20 @@ public class CreatePanel : MonoBehaviour
 
     public void CreateItem()
     {
-        //int index = transform.GetSiblingIndex();
+        ItemActionController actions = GetComponentInParent<ItemActionController>(true);
 
-        if (!canCreate || createCount <= 0)
+        if (!canCreate || actions == null || !actions.TryCraft(item, createCount))
             return;
-
-        foreach (var material in item.NeedMaterials)
-        {
-            if (!itemManager.haveItems.ContainsKey(itemManager.idByMaterialType[material.Key]))
-                return;
-
-            else if (itemManager.haveItems[itemManager.idByMaterialType[material.Key]] < material.Value)
-                return;
-        }
-
-        foreach (var material in item.NeedMaterials)
-        {
-            itemManager.haveItems[itemManager.idByMaterialType[material.Key]] -= material.Value * createCount;
-            Debug.Log($"{itemManager.itemInfos[ItemManager.Instance.idByMaterialType[material.Key]].itemName}: {material.Value * createCount}개 소모");
-        }
-
-        //item.AddItem();
-        ItemManager.Instance.haveItems[item.ItemId] += createCount;
 
         SetCreateItemPanelInfo();
 
-        CreateSuccessPanel.transform.Find("BackPanel/ItemImage").GetComponent<Image>().sprite = Resources.Load<Sprite>($"Item/{item.ImageId}");
+        CreateSuccessPanel.transform.Find("BackPanel/ItemImage").GetComponent<Image>().sprite = ItemData.LoadIcon(item.ImageId);
         CreateSuccessPanel.transform.Find("BackPanel/CreateCount").GetComponent<TextMeshProUGUI>().text = $"{item.ItemName}\n{createCount}개 제작";
         CreateSuccessPanel.SetActive(true);
     }
 
     public void CreateItem(Item item)
     {
-        foreach (var material in item.NeedMaterials)
-        {
-            if (!itemManager.haveMaterials.ContainsKey(material.Key))
-                return;
-
-            else if (itemManager.haveMaterials[material.Key] < material.Value)
-                return;
-        }
-
-        foreach (var material in item.NeedMaterials)
-        {
-            itemManager.haveMaterials[material.Key] -= material.Value;
-            Debug.Log($"{itemManager.itemInfos[ItemManager.Instance.idByMaterialType[material.Key]].itemName}: {material.Value}개 소모");
-        }
-
-        item.AddItem();
-        Debug.Log($"{item.ItemName}을 제작했습니다.");
-    }
-
-    public void ChangeItemList(Acquisition aquisition)
-    {
-        List<ItemInfo> items = new List<ItemInfo>();
-
-        foreach (var itemInfo in itemManager.itemInfos)
-        {
-            string[] aquisitions = itemInfo.Value.acquisitions.Split(",");
-
-            for (int i = 0; i < aquisitions.Length; i++)
-            {
-                if ((Acquisition)int.Parse(aquisitions[i]) == aquisition)
-                {
-                    items.Add(itemInfo.Value);
-                }
-            }
-        }
+        GetComponentInParent<ItemActionController>(true)?.TryCraft(item, 1);
     }
 }

@@ -3,17 +3,15 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class EquipmentSlotUI : MonoBehaviour,
-    IDropHandler,
-    IPointerClickHandler,
-    IBeginDragHandler,
-    IDragHandler,
-    IEndDragHandler
+    IDropHandler,IPointerClickHandler,IBeginDragHandler,IDragHandler,IEndDragHandler
 {
     [Header("슬롯 설정")]
     [SerializeField] private EquipmentSlotType slotType;
 
+    private ItemActionController actions;
+    private EquipmentManager equipmentManager;
+
     [Header("참조")]
-    [SerializeField] private EquipmentManager equipmentManager;
     [SerializeField] private Image itemIcon;
     [SerializeField] private ItemInventoryDrag dragSlot;
 
@@ -21,12 +19,16 @@ public class EquipmentSlotUI : MonoBehaviour,
     [SerializeField] private GameObject durabilityBar;
     [SerializeField] private Image durabilityFill;
 
-    public EquipmentManager EquipmentManager => equipmentManager;
-
     public EquipmentSlotType SlotType => slotType;
 
     private void OnEnable()
     {
+        actions = GetComponentInParent<ItemActionController>(true);
+        equipmentManager = actions?.Equipment;
+
+        if (equipmentManager == null)
+            return;
+
         equipmentManager.OnEquipmentChanged += RefreshUI;
 
         RefreshUI();
@@ -43,43 +45,7 @@ public class EquipmentSlotUI : MonoBehaviour,
     // 다른 슬롯에서 드래그한 아이템 받기
     public void OnDrop(PointerEventData eventData)
     {
-        if (eventData.pointerDrag == null)
-            return;
-
-        GameObject dragged = eventData.pointerDrag;
-
-        // 장비 리스트 → 장착 슬롯
-        EquipmentListItemUI fromList = dragged.GetComponent<EquipmentListItemUI>();
-
-        if (fromList != null)
-        {
-            equipmentManager.EquipItem(fromList.ItemInfo,slotType);
-
-            return;
-        }
-
-        // 퀵슬롯 → 장착 슬롯
-        QuickSlot fromQuick = dragged.GetComponent<QuickSlot>();
-
-        if (fromQuick != null)
-        {
-            ItemInfo previousItem = equipmentManager.GetEquippedItem(slotType);
-
-            if (equipmentManager.EquipItem(fromQuick.ItemInfo, slotType))
-            {
-                fromQuick.SetItem(previousItem);
-            }
-
-            return;
-        }
-
-        // 일반 인벤토리 → 장착 슬롯
-        ItemInvenSlot fromInventory = dragged.GetComponent<ItemInvenSlot>();
-
-        if (fromInventory != null)
-        {
-            equipmentManager.EquipItem(fromInventory.ItemInfo, slotType);
-        }
+        actions?.TryDropOnEquipment(eventData.pointerDrag, slotType);
     }
 
     // 드래그 시작
@@ -92,7 +58,7 @@ public class EquipmentSlotUI : MonoBehaviour,
 
         dragSlot.itemInfo = item;
         // 비활성화된 자식 오브젝트의 Image 컴포넌트도 가져오기 위해 true 전달
-        dragSlot.GetComponentInChildren<Image>(true).sprite = Resources.Load<Sprite>($"Item/{item.itemId}");
+        dragSlot.GetComponentInChildren<Image>(true).sprite = ItemData.LoadIcon(item.itemId);
         dragSlot.gameObject.SetActive(true);
 
         OnDrag(eventData);
@@ -127,7 +93,7 @@ public class EquipmentSlotUI : MonoBehaviour,
     {
         if (eventData.button == PointerEventData.InputButton.Right)
         {
-            equipmentManager.UnequipItem(slotType);
+            actions?.TryUnequip(slotType);
         }
     }
 
@@ -137,7 +103,7 @@ public class EquipmentSlotUI : MonoBehaviour,
         ItemInfo item = equipmentManager.GetEquippedItem(slotType);
 
         // 아이템 이미지
-        itemIcon.sprite = item == null ? null : Resources.Load<Sprite>($"Item/{item.itemId}");
+        itemIcon.sprite = item == null ? null : ItemData.LoadIcon(item.itemId);
 
         itemIcon.enabled = itemIcon.sprite != null;
 

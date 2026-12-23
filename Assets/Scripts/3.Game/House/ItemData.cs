@@ -1,161 +1,137 @@
+using System;
+using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
-[System.Serializable]
+[Serializable]
 public class ItemInfo
 {
-    public int itemId;
-    public string itemName;
-    public int itemType;
-    // 장비아이템 슬롯관련
-    public EquipmentSlotType equipmentSlotType;
-    public string acquisitions;
-    public string needMaterialTypes;
-    public string needMaterialCounts;
-    public string takeTimeByAcquisition;
-    public string takePercentByAcquisition;
+    public int ID;
+    public string Name;
+    public string Item_Type;
+    public string Acquisition_Method;
+    public int Max_Count;
     public int isConsumable;
-    public int maxCount;
-    public string effect;
-    public string decription;
 
-    public ItemInfo(int itemId, string itemName, int itemType, string acquisitions, string needMaterialTypes, string needMaterialCounts, string takeTime, string takePercent, int isConsumable, int maxCount, string effect, string decription)
+    public int itemId => ID;
+    public string itemName => Name;
+    public int maxCount => Max_Count;
+
+    public int itemType => Item_Type switch
     {
-        this.itemId = itemId;
-        this.itemName = itemName;
-        this.itemType = itemType;
-        this.acquisitions = acquisitions;
-        this.needMaterialTypes = needMaterialTypes;
-        this.needMaterialCounts = needMaterialCounts;
-        this.takeTimeByAcquisition = takeTime;
-        this.takePercentByAcquisition = takePercent;
-        this.isConsumable = isConsumable;
-        this.maxCount = maxCount;
-        this.decription = decription;
-        this.effect = effect;
+        "Weapon" => (int)ItemType.Weapon,
+        "Tool" => (int)ItemType.Tool,
+        "Consumable" => (int)ItemType.Consumable,
+        "Common" => (int)ItemType.Common,
+        _ => -1
+    };
+
+    [NonSerialized] public ItemDetails details;
+    public string effect => details?.effect ?? "";
+    public string decription => details?.description ?? "";
+}
+
+[Serializable]
+public class ItemDetails
+{
+    public int id;
+    public int legacyIcon;
+    public string effect;
+    public string description;
+    public Source[] sources;
+    public Cost[] materials;
+
+    [Serializable]
+    public class Source
+    {
+        public int source;
+        public int seconds;
+    }
+
+    [Serializable]
+    public class Cost
+    {
+        public int type;
+        public int count;
     }
 }
 
-public class ItemData : Singleton<ItemData>
+// 기존 StartTitle 컴포넌트와 연결을 유지한다. 로드에는 씬 인스턴스가 필요 없다.
+public class ItemData : MonoBehaviour
 {
-    [SerializeField] public ItemInfo[] itemInfos;
-
-    int count;
-
-
-    private class ItemJson
+    [Serializable]
+    private class Table
     {
         public ItemInfo[] items;
+    }
 
-        public ItemJson(ItemInfo[] items)
+    [Serializable]
+    private class ExtraTable
+    {
+        public ItemDetails[] details;
+    }
+
+    public static ItemInfo[] LoadTable()
+    {
+        TextAsset file = Resources.Load<TextAsset>("Data/ItemTable");
+
+        if (file == null)
+            throw new FileNotFoundException("Resources/Data/ItemTable.json");
+
+        ItemInfo[] items = JsonUtility.FromJson<Table>(file.text)?.items;
+
+        if (items == null || items.Length == 0)
+            throw new InvalidDataException("ItemTable.items가 비어 있습니다.");
+
+        Dictionary<int, ItemInfo> index = new();
+
+        foreach (ItemInfo item in items)
         {
-            this.items = items;
-        }
-    }
+            if (item == null || item.ID <= 0 || item.itemType < 0 || item.Max_Count < 1 ||
+                string.IsNullOrWhiteSpace(item.Name) || string.IsNullOrWhiteSpace(item.Acquisition_Method) ||
+                (item.isConsumable != 0 && item.isConsumable != 1) || index.ContainsKey(item.ID))
+            {
+                throw new InvalidDataException($"아이템 행 오류 또는 ID 중복 {item?.ID}");
+            }
 
-    [ContextMenu("MakeJsonFile")]
-    public void MakeJsonFile()
-    {
-        count = 2;
-        ItemJson itemJson = new ItemJson(GetItemArray());
-
-        string json = JsonUtility.ToJson(itemJson, true); 
-        SaveFile("ItemtData", json);
-    }
-
-    private ItemInfo[] GetItemArray()
-    {
-        ItemInfo[] items = new ItemInfo[count];
-
-        for (int i = 0; i < items.Length; i++)
-        {
-            ItemInfo newItem = new ItemInfo(0, "", 0, "", "", "", "", "", 0, 0, "", "");
-            items[i] = newItem;
-        }
-
-        return items;
-    }
-
-    private void SaveFile(string fileName, string text)
-    {
-        string path = string.Format("{0}/{1}.txt", Application.dataPath, fileName);
-        StreamWriter sw = new StreamWriter(path);
-        sw.Write(text);
-        sw.Close();
-
-        Debug.Log("파일 저장 완료");
-    }
-
-    [ContextMenu("RefreshJsonFile")]
-    public void RefreshJsonFile()
-    {
-        ItemJson itemJson = new ItemJson(RefreshJson());     
-
-        string json = JsonUtility.ToJson(itemJson, true);
-        SaveFile("ItemtData", json);
-    }
-
-    private ItemInfo[] RefreshJson()
-    {
-        ItemInfo[] allItemArray = itemInfos;
-
-        return allItemArray;
-    }
-
-    [ContextMenu("AddJsonFile")]
-    public void AddJsonFile()
-    {
-        ItemJson itemJson = new ItemJson(AddItemArray(1));      
-
-        string json = JsonUtility.ToJson(itemJson, true);
-        SaveFile("ItemtData", json);
-    }
-
-    private ItemInfo[] AddItemArray(int add)
-    {
-        count += add;
-
-        ItemInfo[] items = new ItemInfo[count];
-
-        string json = LoadFile("ItemtData");
-        object convert = JsonUtility.FromJson(json, typeof(ItemJson));
-        ItemJson itemJson = convert as ItemJson;
-        ItemInfo[] beforeItems = itemJson.items;
-
-        for (int i = 0; i < beforeItems.Length; i++)
-        {
-            items[i] = beforeItems[i];
+            index.Add(item.ID, item);
         }
 
-        for (int j = beforeItems.Length; j < items.Length; j++)
+        TextAsset extra = Resources.Load<TextAsset>("Data/ItemDetails");
+
+        if (extra == null)
+            return items;
+
+        ItemDetails[] details = JsonUtility.FromJson<ExtraTable>(extra.text)?.details;
+
+        if (details == null)
+            throw new InvalidDataException("ItemDetails.details를 확인하세요.");
+
+        foreach (ItemDetails detail in details)
         {
-            ItemInfo newItem = new ItemInfo(0, "", 0, "", "", "", "", "", 0, 0, "", "");
-            items[j] = newItem;
+            if (detail == null || !index.TryGetValue(detail.id, out ItemInfo item) || item.details != null)
+                throw new InvalidDataException($"상세 데이터 ID 오류 {detail?.id}");
+
+            item.details = detail;
         }
 
         return items;
     }
 
-    [ContextMenu("LoadJsonFile")]
-    public void LoadJsonFile()
+    // 이전 ID와 새 ID가 같은 숫자여도 서로 다른 아이템일 수 있다.
+    public static Sprite LoadIcon(int id)
     {
-        string json = LoadFile("ItemtData");
-        object convert = JsonUtility.FromJson(json, typeof(ItemJson));
-        ItemJson itemJson = convert as ItemJson;
-        ItemInfo[] items = itemJson.items;
+        Sprite sprite = Resources.Load<Sprite>($"ItemV2/{id}");
 
-        itemInfos = items;
+        if (sprite != null)
+            return sprite;
 
-        Debug.Log("아이템 데이터 로드 완료");
-    }
+        ItemInfo item = ItemManager.Instance?.GetItemInfo(id);
+        int legacyId = item?.details?.legacyIcon ?? 0;
 
-    private string LoadFile(string fileName)
-    {
-        string path = string.Format("{0}/{1}.txt", Application.dataPath, fileName);
-        StreamReader sr = new StreamReader(path);
-        string readToEnd = sr.ReadToEnd();
-        sr.Close();
+        if (legacyId > 0)
+            return Resources.Load<Sprite>($"Item/{legacyId}");
 
-        return readToEnd;
+        return Resources.Load<Sprite>("ItemV2/Unknown");
     }
 }

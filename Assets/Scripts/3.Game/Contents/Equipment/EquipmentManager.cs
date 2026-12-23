@@ -5,7 +5,6 @@ using UnityEngine;
 
 public class EquipmentManager : MonoBehaviour
 {
-    [SerializeField] private ItemInventory itemInventory;
     private readonly Dictionary<EquipmentSlotType, int> equippedItems = new();
 
     public int EquippedItemId => GetEquippedItemId(EquipmentSlotType.Weapon);
@@ -18,15 +17,12 @@ public class EquipmentManager : MonoBehaviour
     //private readonly Dictionary<int, int> durabilityByItemId = new(); //내구도
     private EquipmentItemInstance equippedInstance;
 
-
     // 장착 가능한 아이템 타입을 정의, WeaponData를 참조해 무기 장착 여부를 확인
     [Header("Weapon Data")]
     [SerializeField] private WeaponEquipment[] weapons;
 
     private WeaponEquipment equippedWeapon; // WeaponData를 참조하는 무기 장착 스크립트, 현재 장착된 무기 정보를 저장
     public WeaponData EquippedWeaponData => equippedWeapon == null ? null : equippedWeapon.Data;
-
-
 
     private void Start()
     {
@@ -54,57 +50,24 @@ public class EquipmentManager : MonoBehaviour
             OnItemRemoved(itemId);
         }
     }
-    // 장착 가능한 슬롯 타입 반환
-    public EquipmentSlotType GetSlotType(ItemInfo item)
+
+    internal WeaponData GetWeaponData(ItemInfo item)
     {
-        if (item == null)
-            return EquipmentSlotType.None;
+        if (ItemRules.GetSlotType(item) != EquipmentSlotType.Weapon)
+            return null;
 
-        ItemType type = (ItemType)item.itemType;
-
-        // 기존 Weapon 타입은 자동으로 무기 슬롯 사용
-        if (type == ItemType.Weapon)
-            return EquipmentSlotType.Weapon;
-
-        switch (item.equipmentSlotType)
-        {
-            case EquipmentSlotType.Mining:
-            case EquipmentSlotType.Logging:
-            case EquipmentSlotType.Fishing:
-
-                // 생활 도구는 Tool 타입만 허용
-                if (type == ItemType.Tool)
-                    return item.equipmentSlotType;
-
-                break;
-
-            case EquipmentSlotType.Seed:
-
-                // 씨앗으로 지정한 아이템
-                return EquipmentSlotType.Seed;
-        }
-
-        return EquipmentSlotType.None;
+        WeaponEquipment weapon = FindWeapon(item.itemId);
+        return weapon == null ? null : weapon.Data;
     }
 
-
-    // Tool, Weapon 장착 가능 여부 확인
-    public bool CanEquipItem(ItemInfo item)
+    internal bool CanCreateInstance(ItemInfo item)
     {
-        return GetSlotType(item) != EquipmentSlotType.None;
-    }
-    // 해당슬롯에 장착 가능한 아이템인지 확인
-    public bool CanEquipItem(ItemInfo item, EquipmentSlotType slotType)
-    {
-        if (item == null)
-            return false;
+        if (ItemRules.GetSlotType(item) != EquipmentSlotType.Weapon)
+            return true;
 
-        if (slotType == EquipmentSlotType.None)
-            return false;
-
-        return GetSlotType(item) == slotType;
+        WeaponEquipment weapon = FindWeapon(item.itemId);
+        return weapon == null || (weapon.Data != null && weapon.Data.MaxDurability > 0);
     }
-    
 
     // 특정 슬롯에 장착가능한 아이템 ID 반환
     public int GetEquippedItemId(EquipmentSlotType slotType)
@@ -135,7 +98,7 @@ public class EquipmentManager : MonoBehaviour
     // 아이템 장착 및 교체
     public bool EquipItem(ItemInfo item)
     {
-        EquipmentSlotType slotType = GetSlotType(item);
+        EquipmentSlotType slotType = ItemRules.GetSlotType(item);
 
         return EquipItem(item, slotType);
     }
@@ -152,7 +115,7 @@ public class EquipmentManager : MonoBehaviour
         item = itemManager.GetItemInfo(item.itemId);
 
         // 2. 해당 슬롯에 장착 가능한지 확인
-        if (!CanEquipItem(item, slotType))
+        if (!ItemRules.CanEquipItem(item, slotType))
         {
             Debug.Log("해당 슬롯에 장착할 수 없는 아이템입니다.");
             return false;
@@ -175,6 +138,9 @@ public class EquipmentManager : MonoBehaviour
 
             if (nextWeapon != null)
             {
+                if (nextWeapon.Data == null)
+                    return false;
+
                 nextInstance =
                     itemManager.GetAvailableEquipmentInstance(item.itemId);
 
@@ -267,7 +233,7 @@ public class EquipmentManager : MonoBehaviour
         RestoreSlot(data.miningItemId,EquipmentSlotType.Mining);
         RestoreSlot(data.loggingItemId,EquipmentSlotType.Logging);
         RestoreSlot(data.fishingItemId,EquipmentSlotType.Fishing);
-        RestoreSlot(data.seedItemId,EquipmentSlotType.Seed);
+        RestoreSlot(data.farmingItemId,EquipmentSlotType.Farming);
         RefreshPlayerStats();
         OnEquipmentChanged?.Invoke();
     }
@@ -296,7 +262,7 @@ public class EquipmentManager : MonoBehaviour
 
         ItemInfo item = itemManager?.GetItemInfo(itemId);
 
-        EquipmentSlotType slotType = GetSlotType(item);
+        EquipmentSlotType slotType = ItemRules.GetSlotType(item);
 
         if (slotType == EquipmentSlotType.None)
             return;
@@ -351,7 +317,6 @@ public class EquipmentManager : MonoBehaviour
         Debug.Log($"[EquipmentManager] 최종 공격력: " + $"{player.Status.GetStat(StatType.AttackPower)}");
     }
 
-
     public int GetCurrentDurability()
     {
         if (equippedInstance == null)
@@ -390,17 +355,6 @@ public class EquipmentManager : MonoBehaviour
 
             // 장착 해제 및 플레이어 스탯 복원
             UnequipItem();
-
-            // 일반 인벤토리 UI 갱신
-            itemInventory.RefreshInventory();
-
-
-            // 아이템 제거 자체는 퀵슬롯 매니저쪽에 있고, 장비아이템은 추후 다른방향으로 처리 예정
-/*            // 마지막 아이템이 파괴되었다면 퀵슬롯에서도 제거
-            if (itemManager.GetItemCount(brokenItemId) == 0)
-            {
-                QuickSlot.ClearItemFromAll(brokenItemId);
-            }*/
 
             return;
         }
