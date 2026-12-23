@@ -4,30 +4,22 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class QuickSlot : MonoBehaviour,
-    IDropHandler,
-    IBeginDragHandler,
-    IDragHandler,
-    IEndDragHandler,
-    IPointerClickHandler
+    IDropHandler,IBeginDragHandler,IDragHandler,IEndDragHandler,IPointerClickHandler
 {
     [SerializeField] private Image itemImage;
     [SerializeField] private ItemInventoryDrag dragSlot;
-    [SerializeField] private QuickSlotManager quickSlotManager;
+
     [SerializeField] private Image slotBackground;
-    [SerializeField] private QuickSlotController quickSlotController;
+
     [SerializeField] private TMP_Text quantityText;
 
-    // 실제 등록 정보는 관리자에게 조회
-    public ItemInfo ItemInfo =>
-        quickSlotManager != null
-            ? quickSlotManager.GetItem(this)
-            : null;
+    private ItemActionController Actions => GetComponentInParent<ItemActionController>(true);
+    public ItemInfo ItemInfo => Actions?.QuickSlots?.GetItem(this);
 
     // 등록 변경은 관리자에게 요청
     public void SetItem(ItemInfo item)
     {
-        if (quickSlotManager != null)
-            quickSlotManager.SetSlotItem(this, item);
+        Actions?.TrySetQuickSlot(this, item);
     }
 
     // 화면 표시만 담당
@@ -35,7 +27,7 @@ public class QuickSlot : MonoBehaviour,
     {
         itemImage.sprite = item == null
             ? null
-            : Resources.Load<Sprite>($"Item/{item.itemId}");
+            : ItemData.LoadIcon(item.itemId);
 
         itemImage.enabled = item != null;
 
@@ -57,14 +49,12 @@ public class QuickSlot : MonoBehaviour,
     // 기존 호출부에서 갱신을 요청할 때 사용
     public void RefreshQuantity()
     {
-        if (quickSlotManager != null)
-            quickSlotManager.RefreshSlot(this);
+        Actions?.QuickSlots?.RefreshSlot(this);
     }
 
     public void OnDrop(PointerEventData eventData)
     {
-        if (quickSlotManager != null)
-            quickSlotManager.HandleDrop(this, eventData);
+        Actions?.TryDropOnQuickSlot(eventData.pointerDrag, this);
     }
 
     public void OnBeginDrag(PointerEventData eventData)
@@ -110,10 +100,7 @@ public class QuickSlot : MonoBehaviour,
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (eventData.button == PointerEventData.InputButton.Right &&
-            quickSlotController != null)
-        {
-            quickSlotController.TryUseSlot(this);
-        }
+        if (eventData.button == PointerEventData.InputButton.Right)
+            Actions?.TryUseQuickSlot(this);
     }
 }
