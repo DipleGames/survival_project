@@ -263528,7 +263528,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efadd9f801d1b6b43ae431bf1b93908c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemInventory: {fileID: 1957668864}
   weapons:
   - {fileID: 7957552553652138528, guid: cadb7ca29b5e06349868eab2e779e00c, type: 3}
 --- !u!1 &285716053
@@ -264179,9 +264178,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemImage: {fileID: 2050584469}
   dragSlot: {fileID: 7854070763288325099}
-  quickSlotManager: {fileID: 1493959282}
   slotBackground: {fileID: 326593893}
-  quickSlotController: {fileID: 1493959283}
   quantityText: {fileID: 267391536}
 --- !u!114 &326593892
 MonoBehaviour:
@@ -268729,9 +268726,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemImage: {fileID: 1503905144}
   dragSlot: {fileID: 7854070763288325099}
-  quickSlotManager: {fileID: 1493959282}
   slotBackground: {fileID: 495805365}
-  quickSlotController: {fileID: 1493959283}
   quantityText: {fileID: 598306949}
 --- !u!1 &497495468
 GameObject:
@@ -274266,9 +274261,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemImage: {fileID: 1759935800}
   dragSlot: {fileID: 7854070763288325099}
-  quickSlotManager: {fileID: 1493959282}
   slotBackground: {fileID: 787803167}
-  quickSlotController: {fileID: 1493959283}
   quantityText: {fileID: 1359631490}
 --- !u!114 &787803166
 MonoBehaviour:
@@ -278849,9 +278842,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemImage: {fileID: 262667392}
   dragSlot: {fileID: 7854070763288325099}
-  quickSlotManager: {fileID: 1493959282}
   slotBackground: {fileID: 1069604148}
-  quickSlotController: {fileID: 1493959283}
   quantityText: {fileID: 1151553769}
 --- !u!114 &1069604147
 MonoBehaviour:
@@ -279120,7 +279111,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 4ec46c783ba942f44b87bbc72626de19, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -279818,7 +279809,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: New Text
+  m_text: "\uBCF4\uC720 \uC544\uC774\uD15C \uBAA9\uB85D"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7f233ebe70527494bbe4e4e1f622bba1, type: 2}
   m_sharedMaterial: {fileID: 1522642621}
@@ -279854,7 +279845,7 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
+  m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
@@ -283342,7 +283333,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   slotType: 3
-  equipmentManager: {fileID: 281281243}
   itemIcon: {fileID: 1716281865}
   dragSlot: {fileID: 7854070763288325099}
   durabilityBar: {fileID: 1596231127}
@@ -283367,7 +283357,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: ce9692eadff0f8b439e7eed1c4ae7080, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5846ab862b1d28f4bbad1aafa6468005, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -283942,7 +283932,7 @@ RectTransform:
   - {fileID: 1078915991}
   - {fileID: 2034747}
   m_Father: {fileID: 1945449113}
-  m_RootOrder: 2
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
@@ -283962,7 +283952,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   slotType: 4
-  equipmentManager: {fileID: 281281243}
   itemIcon: {fileID: 1078915992}
   dragSlot: {fileID: 7854070763288325099}
   durabilityBar: {fileID: 2034746}
@@ -283987,7 +283976,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: ce9692eadff0f8b439e7eed1c4ae7080, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 4ec46c783ba942f44b87bbc72626de19, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -284993,15 +284982,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.392}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: 6afd947e4827fa74084ab9b20d3748d4, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -285537,7 +285526,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 6ab692e6bc9b0934ca090546944a1325, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -286027,9 +286016,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5aa37bd15b2626c4f9ee62354580345e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  quickSlotManager: {fileID: 1493959282}
-  itemUseController: {fileID: 1890750160}
-  equipmentManager: {fileID: 281281243}
 --- !u!1 &1498497410
 GameObject:
   m_ObjectHideFlags: 0
@@ -286295,7 +286281,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c961dc3ecb6329245b7681334d4211e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  equipmentManager: {fileID: 281281243}
   content: {fileID: 451010206}
   itemPrefab: {fileID: 9168283407976059057, guid: 8c1fea0cabc5ceb4cbfeef285d9a889e, type: 3}
   dragSlot: {fileID: 7854070763288325099}
@@ -287591,7 +287576,7 @@ GameObject:
   - component: {fileID: 1596188228}
   - component: {fileID: 1596188227}
   m_Layer: 5
-  m_Name: EquipmentSlot_Seed
+  m_Name: EquipmentSlot_Farming
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -287611,7 +287596,7 @@ RectTransform:
   m_Children:
   - {fileID: 1617708331}
   m_Father: {fileID: 1945449113}
-  m_RootOrder: 3
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
@@ -287631,7 +287616,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   slotType: 5
-  equipmentManager: {fileID: 281281243}
   itemIcon: {fileID: 1617708332}
   dragSlot: {fileID: 7854070763288325099}
   durabilityBar: {fileID: 0}
@@ -287656,7 +287640,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: ce9692eadff0f8b439e7eed1c4ae7080, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a831f3a9e552e484581456706667283c, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -287846,7 +287830,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: a831f3a9e552e484581456706667283c, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -288012,6 +287996,7 @@ GameObject:
   - component: {fileID: 1660878379}
   - component: {fileID: 1660878378}
   - component: {fileID: 1660878383}
+  - component: {fileID: 1660878384}
   m_Layer: 5
   m_Name: GameSceneUI
   m_TagString: Untagged
@@ -288109,8 +288094,8 @@ RectTransform:
   - {fileID: 1521477373}
   - {fileID: 221563427}
   - {fileID: 1407616561}
-  - {fileID: 1972012131}
   - {fileID: 7854070763288325096}
+  - {fileID: 1972012131}
   m_Father: {fileID: 0}
   m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 82.473, y: 0, z: 0}
@@ -288143,6 +288128,22 @@ MonoBehaviour:
   - {fileID: 2019352505}
   - {fileID: 497495468}
   isUIActive: 0
+--- !u!114 &1660878384
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1660878377}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9fa8d6eb745871748981f8f496f9d01c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  inventory: {fileID: 1957668864}
+  quickSlots: {fileID: 1493959282}
+  equipment: {fileID: 281281243}
+  itemUse: {fileID: 1890750160}
 --- !u!1 &1662655404
 GameObject:
   m_ObjectHideFlags: 0
@@ -288873,7 +288874,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 5846ab862b1d28f4bbad1aafa6468005, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -289730,7 +289731,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 173, y: -35.920002}
+  m_AnchoredPosition: {x: 173, y: -35.92}
   m_SizeDelta: {x: 346, y: 71.840004}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1808568999
@@ -290437,7 +290438,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5f6851c29e37834ea60d98a419cb9b8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemInventory: {fileID: 1957668864}
   consumables:
   - {fileID: -1266958208623675635, guid: 86f3baf3a2722af4bab5d7287e86b455, type: 3}
   - {fileID: -1266958208623675635, guid: 9635733ee4d5e084da3c3d243790db05, type: 3}
@@ -377104,9 +377104,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemImage: {fileID: 1256443738}
   dragSlot: {fileID: 7854070763288325099}
-  quickSlotManager: {fileID: 1493959282}
   slotBackground: {fileID: 1936935571}
-  quickSlotController: {fileID: 1493959283}
   quantityText: {fileID: 525532716}
 --- !u!114 &1936935570
 MonoBehaviour:
@@ -377192,8 +377190,8 @@ RectTransform:
   m_Children:
   - {fileID: 2112099778}
   - {fileID: 1260992316}
-  - {fileID: 1346186642}
   - {fileID: 1596188226}
+  - {fileID: 1346186642}
   m_Father: {fileID: 349687246}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -377850,7 +377848,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4902837314588756061, guid: cdf95aff8a272e548bfe5bbaffbdf5d8, type: 3}
       propertyPath: m_RootOrder
-      value: 17
+      value: 18
       objectReference: {fileID: 0}
     - target: {fileID: 4902837314588756061, guid: cdf95aff8a272e548bfe5bbaffbdf5d8, type: 3}
       propertyPath: m_AnchorMax.x
@@ -378116,7 +378114,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.3584906, g: 0.3584906, b: 0.3584906, a: 1}
+  m_Color: {r: 0.3584906, g: 0.3584906, b: 0.3584906, a: 0}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -378286,7 +378284,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   slotType: 1
-  equipmentManager: {fileID: 281281243}
   itemIcon: {fileID: 1586512314}
   dragSlot: {fileID: 7854070763288325099}
   durabilityBar: {fileID: 430815980}
@@ -378311,7 +378308,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: ce9692eadff0f8b439e7eed1c4ae7080, type: 3}
+  m_Sprite: {fileID: 21300000, guid: d20faf1b3eae2a9488ca787559b6375a, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -378688,9 +378685,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemImage: {fileID: 376549363}
   dragSlot: {fileID: 7854070763288325099}
-  quickSlotManager: {fileID: 1493959282}
   slotBackground: {fileID: 2056751229}
-  quickSlotController: {fileID: 1493959283}
   quantityText: {fileID: 285716055}
 --- !u!114 &2056751228
 MonoBehaviour:
@@ -379416,7 +379411,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   slotType: 2
-  equipmentManager: {fileID: 281281243}
   itemIcon: {fileID: 1467622695}
   dragSlot: {fileID: 7854070763288325099}
   durabilityBar: {fileID: 1432899676}
@@ -379441,7 +379435,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: ce9692eadff0f8b439e7eed1c4ae7080, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6ab692e6bc9b0934ca090546944a1325, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -379951,7 +379945,7 @@ RectTransform:
   m_Children:
   - {fileID: 4343790569747590103}
   m_Father: {fileID: 1660878381}
-  m_RootOrder: 18
+  m_RootOrder: 17
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -379997,19 +379991,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemInfo:
-    itemId: 0
-    itemName: 
-    itemType: 0
-    equipmentSlotType: 0
-    acquisitions: 
-    needMaterialTypes: 
-    needMaterialCounts: 
-    takeTimeByAcquisition: 
-    takePercentByAcquisition: 
+    ID: 0
+    Name: 
+    Item_Type: 
+    Acquisition_Method: 
+    Max_Count: 0
     isConsumable: 0
-    maxCount: 0
-    effect: 
-    decription: 
 --- !u!1 &8925396809838986013
 GameObject:
   m_ObjectHideFlags: 0
