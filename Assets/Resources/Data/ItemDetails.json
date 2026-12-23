@@ -1,0 +1,447 @@
+{
+  "details": [
+    {
+      "id": 1040001,
+      "legacyIcon": 1001,
+      "sources": [],
+      "materials": []
+    },
+    {
+      "id": 1040005,
+      "legacyIcon": 1010003,
+      "sources": [
+        {
+          "source": 0,
+          "seconds": 5
+        }
+      ],
+      "materials": [
+        {
+          "type": 10,
+          "count": 1
+        },
+        {
+          "type": 11,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": 1040006,
+      "legacyIcon": 1000003,
+      "sources": [
+        {
+          "source": 0,
+          "seconds": 4
+        }
+      ],
+      "materials": [
+        {
+          "type": 0,
+          "count": 1
+        },
+        {
+          "type": 12,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": 1040007,
+      "legacyIcon": 1000004,
+      "sources": [
+        {
+          "source": 0,
+          "seconds": 5
+        }
+      ],
+      "materials": [
+        {
+          "type": 1,
+          "count": 1
+        },
+        {
+          "type": 12,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": 1020016,
+      "legacyIcon": 1020000,
+      "sources": [
+        {
+          "source": 0,
+          "seconds": 5
+        }
+      ],
+      "materials": [
+        {
+          "type": 1,
+          "count": 5
+        },
+        {
+          "type": 12,
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": 1020017,
+      "legacyIcon": 1020001,
+      "sources": [
+        {
+          "source": 0,
+          "seconds": 5
+        }
+      ],
+      "materials": [
+        {
+          "type": 12,
+          "count": 1
+        },
+        {
+          "type": 13,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": 2020001,
+      "legacyIcon": 2020000,
+      "sources": [
+        {
+          "source": 5,
+          "seconds": 1
+        }
+      ],
+      "materials": []
+    },
+    {
+      "id": 2020002,
+      "legacyIcon": 2020001,
+      "sources": [
+        {
+          "source": 5,
+          "seconds": 1
+        }
+      ],
+      "materials": []
+    },
+    {
+      "id": 1010001,
+      "legacyIcon": 1010000,
+      "sources": [
+        {
+          "source": 1,
+          "seconds": 3
+        }
+      ],
+      "materials": [
+        {
+          "type": 4,
+          "count": 2
+        },
+        {
+          "type": 7,
+          "count": 1
+        },
+        {
+          "type": 19,
+          "count": 1
+        }
+      ],
+      "effect": "체력을 20 회복한다.",
+      "description": "비린내가 덜 잡혀 맛이 없는 생선 구이다."
+    },
+    {
+      "id": 1010002,
+      "legacyIcon": 1010001,
+      "sources": [
+        {
+          "source": 1,
+          "seconds": 4
+        }
+      ],
+      "materials": [
+        {
+          "type": 5,
+          "count": 2
+        },
+        {
+          "type": 8,
+          "count": 1
+        },
+        {
+          "type": 15,
+          "count": 1
+        },
+        {
+          "type": 19,
+          "count": 1
+        }
+      ],
+      "effect": "체력을 50 회복한다.",
+      "description": "비린내가 어느정도 잡히고 소금간이 추가 돼 먹을만한 생선 구이다."
+    },
+    {
+      "id": 1010003,
+      "legacyIcon": 1010002,
+      "sources": [
+        {
+          "source": 1,
+          "seconds": 5
+        }
+      ],
+      "materials": [
+        {
+          "type": 6,
+          "count": 1
+        },
+        {
+          "type": 9,
+          "count": 1
+        },
+        {
+          "type": 15,
+          "count": 1
+        },
+        {
+          "type": 19,
+          "count": 1
+        }
+      ],
+      "effect": "체력을 영구적으로 10 상승시킨다.",
+      "description": "황홀한 맛을 자아내는 생선 구이다. 먹으면 특별한 일이 생길지도?"
+    },
+    {
+      "id": 2010009,
+      "legacyIcon": 2030007,
+      "sources": [
+        {
+          "source": 4,
+          "seconds": 5
+        },
+        {
+          "source": 5,
+          "seconds": 1
+        }
+      ],
+      "materials": []
+    },
+    {
+      "id": 2010019,
+      "legacyIcon": 2030008,
+      "sources": [
+        {
+          "source": 4,
+          "seconds": 5
+        },
+        {
+          "source": 5,
+          "seconds": 1
+        }
+      ],
+      "materials": []
+    },
+    {
+      "id": 2010020,
+      "legacyIcon": 2030009,
+      "sources": [
+        {
+          "source": 4,
+          "seconds": 5
+        },
+        {
+          "source": 5,
+          "seconds": 1
+        }
+      ],
+      "materials": []
+    },
+    {
+      "id": 2010021,
+      "legacyIcon": 2030004,
+      "sources": [
+        {
+          "source": 3,
+          "seconds": 3
+        }
+      ],
+      "materials": []
+    },
+    {
+      "id": 2010022,
+      "legacyIcon": 2030005,
+      "sources": [
+        {
+          "source": 3,
+          "seconds": 4
+        }
+      ],
+      "materials": []
+    },
+    {
+      "id": 2010023,
+      "legacyIcon": 2030006,
+      "sources": [
+        {
+          "source": 3,
+          "seconds": 5
+        }
+      ],
+      "materials": []
+    },
+    {
+      "id": 1030001,
+      "legacyIcon": 1030000,
+      "sources": [
+        {
+          "source": 0,
+          "seconds": 3
+        }
+      ],
+      "materials": [
+        {
+          "type": 3,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": 1030002,
+      "legacyIcon": 2020002,
+      "sources": [
+        {
+          "source": 6,
+          "seconds": 4
+        }
+      ],
+      "materials": [
+        {
+          "type": 20,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": 1030003,
+      "legacyIcon": 1030002,
+      "sources": [
+        {
+          "source": 6,
+          "seconds": 5
+        }
+      ],
+      "materials": [
+        {
+          "type": 20,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": 1030004,
+      "legacyIcon": 1030003,
+      "sources": [
+        {
+          "source": 6,
+          "seconds": 5
+        }
+      ],
+      "materials": [
+        {
+          "type": 20,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": 2030001,
+      "legacyIcon": 2030000,
+      "sources": [
+        {
+          "source": 2,
+          "seconds": 3
+        }
+      ],
+      "materials": []
+    },
+    {
+      "id": 2030004,
+      "legacyIcon": 2030003,
+      "sources": [],
+      "materials": []
+    },
+    {
+      "id": 2030005,
+      "legacyIcon": 2030001,
+      "sources": [
+        {
+          "source": 2,
+          "seconds": 4
+        }
+      ],
+      "materials": []
+    },
+    {
+      "id": 2030006,
+      "legacyIcon": 2030002,
+      "sources": [
+        {
+          "source": 2,
+          "seconds": 5
+        }
+      ],
+      "materials": []
+    },
+    {
+      "id": 2030007,
+      "legacyIcon": 2030010,
+      "sources": [
+        {
+          "source": 4,
+          "seconds": 5
+        },
+        {
+          "source": 5,
+          "seconds": 1
+        }
+      ],
+      "materials": []
+    },
+    {
+      "id": 2030008,
+      "legacyIcon": 2030011,
+      "sources": [
+        {
+          "source": 5,
+          "seconds": 1
+        }
+      ],
+      "materials": []
+    },
+    {
+      "id": 2030009,
+      "legacyIcon": 2030012,
+      "sources": [
+        {
+          "source": 4,
+          "seconds": 5
+        }
+      ],
+      "materials": []
+    },
+    {
+      "id": 2030010,
+      "legacyIcon": 2030013,
+      "sources": [
+        {
+          "source": 5,
+          "seconds": 1
+        }
+      ],
+      "materials": []
+    }
+  ]
+}
