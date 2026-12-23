@@ -105,8 +105,8 @@ public class SaveLoad : MonoBehaviour
                 data.player.fishingItemId =
                     EquipmentManager.GetEquippedItemId(EquipmentSlotType.Fishing);
 
-                data.player.seedItemId =
-                    EquipmentManager.GetEquippedItemId(EquipmentSlotType.Seed);
+                data.player.farmingItemId =
+                    EquipmentManager.GetEquippedItemId(EquipmentSlotType.Farming);
             }
             // 보유 아이템의 key와 value 저장
             data.player.inventory.items = new List<ItemStackSaveData>();
@@ -189,7 +189,7 @@ public class SaveLoad : MonoBehaviour
     {
         string projectRoot = Directory.GetParent(Application.dataPath).FullName;
 
-        return Path.Combine(projectRoot, "Save", $"save{slot}.json");
+        return Path.Combine(projectRoot, "Save", "ItemTableV2", $"save{slot}.json");
     }
 
     public void RestoreGame(SaveData data)
