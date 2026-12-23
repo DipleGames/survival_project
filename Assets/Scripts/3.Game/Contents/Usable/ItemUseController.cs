@@ -2,12 +2,11 @@ using UnityEngine;
 
 public class ItemUseController : MonoBehaviour
 {
-    [SerializeField] private ItemInventory itemInventory;
     [SerializeField] private ConsumableItemDefinition[] consumables;
 
     public bool TryUseConsumable(ItemInfo item)
     {
-        if (item == null || item.itemType != (int)ItemType.Consumable || item.isConsumable != 1)
+        if (!ItemRules.CanConsume(item))
             return false;
 
         ItemManager manager = ItemManager.Instance;
@@ -46,13 +45,6 @@ public class ItemUseController : MonoBehaviour
 
         Destroy(instance.gameObject);
 
-        // 일반 인벤토리 갱신
-        itemInventory.RefreshInventory();
-
-        // 마지막 아이템을 사용했다면 퀵슬롯 등록 해제
-/*        if (manager.GetItemCount(item.itemId) == 0)
-            QuickSlot.ClearItemFromAll(item.itemId);*/
-        // 아이템 매니저에서 처리중이라 주석처리
         return true;
     }
 
