@@ -136,6 +136,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   txt_RoomId: {fileID: 4783168715754263544}
+  hoverScale: 1.15
+  hoverDuration: 0.15
 --- !u!1 &6766236432385254971
 GameObject:
   m_ObjectHideFlags: 0
