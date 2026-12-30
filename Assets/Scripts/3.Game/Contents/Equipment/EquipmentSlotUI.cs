@@ -14,6 +14,9 @@ public class EquipmentSlotUI : MonoBehaviour,
     [Header("참조")]
     [SerializeField] private Image itemIcon;
     [SerializeField] private ItemInventoryDrag dragSlot;
+    [Header("슬롯 배경")]
+    [SerializeField] private Sprite equippedBackground;
+    private Image slotBackground;
 
     [Header("무기 내구도")]
     [SerializeField] private GameObject durabilityBar;
@@ -21,6 +24,10 @@ public class EquipmentSlotUI : MonoBehaviour,
 
     public EquipmentSlotType SlotType => slotType;
 
+    private void Awake()
+    {
+        slotBackground = GetComponent<Image>();
+    }
     private void OnEnable()
     {
         actions = GetComponentInParent<ItemActionController>(true);
@@ -101,6 +108,9 @@ public class EquipmentSlotUI : MonoBehaviour,
     public void RefreshUI()
     {
         ItemInfo item = equipmentManager.GetEquippedItem(slotType);
+
+        // 장착 여부에 따른 슬롯 배경 변경
+        slotBackground.overrideSprite = item != null ? equippedBackground : null;
 
         // 아이템 이미지
         itemIcon.sprite = item == null ? null : ItemData.LoadIcon(item.itemId);

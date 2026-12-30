@@ -279266,7 +279266,7 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_NormalColor: {r: 0.509434, g: 0.509434, b: 0.509434, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -283335,6 +283335,7 @@ MonoBehaviour:
   slotType: 3
   itemIcon: {fileID: 1716281865}
   dragSlot: {fileID: 7854070763288325099}
+  equippedBackground: {fileID: 21300000, guid: ce9692eadff0f8b439e7eed1c4ae7080, type: 3}
   durabilityBar: {fileID: 1596231127}
   durabilityFill: {fileID: 273129974}
 --- !u!114 &1260992318
@@ -283954,6 +283955,7 @@ MonoBehaviour:
   slotType: 4
   itemIcon: {fileID: 1078915992}
   dragSlot: {fileID: 7854070763288325099}
+  equippedBackground: {fileID: 21300000, guid: ce9692eadff0f8b439e7eed1c4ae7080, type: 3}
   durabilityBar: {fileID: 2034746}
   durabilityFill: {fileID: 1200287037}
 --- !u!114 &1346186644
@@ -287618,6 +287620,7 @@ MonoBehaviour:
   slotType: 5
   itemIcon: {fileID: 1617708332}
   dragSlot: {fileID: 7854070763288325099}
+  equippedBackground: {fileID: 21300000, guid: ce9692eadff0f8b439e7eed1c4ae7080, type: 3}
   durabilityBar: {fileID: 0}
   durabilityFill: {fileID: 0}
 --- !u!114 &1596188228
@@ -378286,6 +378289,7 @@ MonoBehaviour:
   slotType: 1
   itemIcon: {fileID: 1586512314}
   dragSlot: {fileID: 7854070763288325099}
+  equippedBackground: {fileID: 21300000, guid: ce9692eadff0f8b439e7eed1c4ae7080, type: 3}
   durabilityBar: {fileID: 430815980}
   durabilityFill: {fileID: 762408304}
 --- !u!114 &2016173340
@@ -379413,6 +379417,7 @@ MonoBehaviour:
   slotType: 2
   itemIcon: {fileID: 1467622695}
   dragSlot: {fileID: 7854070763288325099}
+  equippedBackground: {fileID: 21300000, guid: ce9692eadff0f8b439e7eed1c4ae7080, type: 3}
   durabilityBar: {fileID: 1432899676}
   durabilityFill: {fileID: 721434263}
 --- !u!114 &2112099780
