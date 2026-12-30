@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class EquipmentListUI : MonoBehaviour
 {
@@ -14,12 +15,76 @@ public class EquipmentListUI : MonoBehaviour
     [Header("빈 목록 안내")]
     [SerializeField] private GameObject emptyText;
 
+    [Header("장비 탭 - 무기, 채광, 벌목, 농사, 낚시, 전체")]
+    [SerializeField] private Button[] tabButtons = new Button[6];
+    [SerializeField] private ScrollRect scrollView;
+
+    // 저장용 enum 번호와 화면에 표시하는 순서가 다르다.
+    private static readonly EquipmentSlotType[] tabTypes =
+    {
+        EquipmentSlotType.Weapon,
+        EquipmentSlotType.Mining,
+        EquipmentSlotType.Logging,
+        EquipmentSlotType.Farming,
+        EquipmentSlotType.Fishing,
+        EquipmentSlotType.None // 전체
+    };
+
+    private int selectedTab;
     private ItemManager itemManager;
 
     // 생성한 UI 재사용
     private readonly List<EquipmentListItemUI> slots = new();
 
     private bool started;
+
+    private void Awake()
+    {
+        if (tabButtons == null || tabButtons.Length != tabTypes.Length ||
+            System.Array.Exists(tabButtons, button => button == null))
+        {
+            Debug.LogWarning("장비 탭 버튼 6개를 확인하세요.", this);
+            selectedTab = tabTypes.Length - 1;
+            return;
+        }
+
+        for (int i = 0; i < tabButtons.Length; i++)
+        {
+            int index = i;
+            tabButtons[i].onClick.AddListener(() => SelectTab(index));
+        }
+
+        RefreshTabButtons();
+    }
+
+    private void SelectTab(int index)
+    {
+        selectedTab = index;
+        RefreshTabButtons();
+        RefreshList();
+
+        if (scrollView != null)
+        {
+            scrollView.StopMovement();
+            Canvas.ForceUpdateCanvases();
+            scrollView.verticalNormalizedPosition = 1f;
+        }
+    }
+
+    private void RefreshTabButtons()
+    {
+        for (int i = 0; i < tabButtons.Length; i++)
+            tabButtons[i].interactable = i != selectedTab;
+    }
+
+    private bool MatchesTab(ItemInfo item)
+    {
+        EquipmentSlotType slot = ItemRules.GetSlotType(item);
+        EquipmentSlotType filter = tabTypes[selectedTab];
+
+        return slot != EquipmentSlotType.None &&
+            (filter == EquipmentSlotType.None || slot == filter);
+    }
 
     private void Start()
     {
@@ -75,7 +140,7 @@ public class EquipmentListUI : MonoBehaviour
     {
         ItemInfo item = itemManager.GetItemInfo(itemId);
 
-        if (ItemRules.CanEquipItem(item))
+        if (MatchesTab(item))
         {
             RefreshList();
         }
@@ -103,8 +168,8 @@ public class EquipmentListUI : MonoBehaviour
             if (item == null)
                 continue;
 
-            // 장착 가능 여부 확인
-            if (!ItemRules.CanEquipItem(item))
+            // 현재 탭에 해당하는 장비만 표시
+            if (!MatchesTab(item))
                 continue;
 
             availableItems.Add(item);
