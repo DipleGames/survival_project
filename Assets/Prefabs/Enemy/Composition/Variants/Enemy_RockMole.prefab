@@ -231,6 +231,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   targetRenderer: {fileID: 5804036136713369891}
   burrowAlpha: 0.35
+--- !u!114 &2041412825331528998
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7424381371857477616}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0285e5d247272614fbd2cc4c8a723430, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  contactDamage: 1
+  damageInterval: 1
+  targetLayers:
+    serializedVersion: 2
+    m_Bits: 64
+  contactCollider: {fileID: 287026412814379990}
 --- !u!114 &4748146960855108322
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -277,6 +295,7 @@ MonoBehaviour:
   attackArea: {fileID: 4748146960855108322}
   warning: {fileID: 5817165705537176210}
   contactDamage: {fileID: 2041412825331528998}
+  burrowEntryDuration: 0.5
   burrowStopDistance: 0.3
   attackPreparationTime: 0.5
   exposedCooldown: 4
@@ -292,7 +311,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72cd1f99e97689a4098f5ac79b4cfe3f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &2041412825331528998
+--- !u!114 &7432726958789402529
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -301,12 +320,34 @@ MonoBehaviour:
   m_GameObject: {fileID: 7424381371857477616}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0285e5d247272614fbd2cc4c8a723430, type: 3}
+  m_Script: {fileID: 11500000, guid: fa018974a0d89714f9653cd6a2259cb1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  contactDamage: 1
-  damageInterval: 1
-  targetLayers:
-    serializedVersion: 2
-    m_Bits: 64
-  contactCollider: {fileID: 287026412814379990}
+  spacing: 0.35
+  lifetime: 1
+  moundSprite: {fileID: 21300000, guid: 47430fd51f1276b449ffc4e2f06bb280, type: 3}
+--- !u!1 &7486720504931729682 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5021907584316588213, guid: 8f6cecc2f8a595e42acc81b167f40182, type: 3}
+  m_PrefabInstance: {fileID: 2474528937448898983}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &7496305619936712213
+Animator:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7486720504931729682}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 03be9ced3834c6445b018a1027729e35, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorControllerStateOnDisable: 0

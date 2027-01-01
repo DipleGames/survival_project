@@ -19,6 +19,7 @@ public sealed class BurrowModule : MonoBehaviour, IEnemyDamageHandler
     [SerializeField] private SpriteRenderer targetRenderer;
     [SerializeField, Range(0f, 1f)] private float burrowAlpha = 0.35f;
 
+    private Animator spriteAnimator;
     private Color colorBeforeBurrow;
     private bool hasSavedColor;
     private Collider bodyCollider;
@@ -36,6 +37,7 @@ public sealed class BurrowModule : MonoBehaviour, IEnemyDamageHandler
     private void Awake()
     {
         if (targetRenderer == null) targetRenderer = GetComponent<EnemyBase>().childSpriteRenderer;
+        if (targetRenderer != null) spriteAnimator = targetRenderer.GetComponent<Animator>();
         bodyCollider = GetComponent<Collider>();
     }
 
@@ -49,6 +51,9 @@ public sealed class BurrowModule : MonoBehaviour, IEnemyDamageHandler
 
         state = BurrowState.Burrow;
         IgnorePlayerCollision();
+        // 지하로 들어가는 동안 Burrow 프레임을 재생한다.
+        if (spriteAnimator != null && spriteAnimator.isActiveAndEnabled)
+            spriteAnimator.Play("Burrow", 0, 0f);
         if (targetRenderer != null && hasSavedColor)
         {
             Color color = colorBeforeBurrow;
@@ -57,7 +62,14 @@ public sealed class BurrowModule : MonoBehaviour, IEnemyDamageHandler
         }
     }
 
-    public void BeginChase() => state = BurrowState.BurrowChase;
+    public void BeginChase()
+    {
+        state = BurrowState.BurrowChase;
+        // 지하 이동 중에는 둔덕을 선명하게 표시한다.
+        if (targetRenderer != null && hasSavedColor) targetRenderer.color = colorBeforeBurrow;
+        if (spriteAnimator != null && spriteAnimator.isActiveAndEnabled)
+            spriteAnimator.Play("UndergroundMound", 0, 0f);
+    }
 
     public void BeginAttackPreparation() => state = BurrowState.AttackPreparation;
 
@@ -95,6 +107,8 @@ public sealed class BurrowModule : MonoBehaviour, IEnemyDamageHandler
 
     private void RestoreAppearanceAndCollision()
     {
+        if (spriteAnimator != null && spriteAnimator.isActiveAndEnabled)
+            spriteAnimator.Play("Idle", 0, 0f);
         if (targetRenderer != null && hasSavedColor) targetRenderer.color = colorBeforeBurrow;
         hasSavedColor = false;
 

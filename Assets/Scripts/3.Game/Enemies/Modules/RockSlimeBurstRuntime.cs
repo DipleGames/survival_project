@@ -39,6 +39,15 @@ public sealed class RockSlimeBurstRuntime : MonoBehaviour
                 waitRenderer.flipX = sourceRenderer.flipX;
                 waitRenderer.sortingLayerID = sortingLayerId;
                 waitRenderer.sortingOrder = sortingOrder;
+
+                // 사망 대기 오브젝트도 원본 Controller의 Death_Wait 상태를 재생한다.
+                Animator sourceAnimator = sourceRenderer.GetComponent<Animator>();
+                if (sourceAnimator != null && sourceAnimator.runtimeAnimatorController != null)
+                {
+                    Animator waitAnimator = display.AddComponent<Animator>();
+                    waitAnimator.runtimeAnimatorController = sourceAnimator.runtimeAnimatorController;
+                    waitAnimator.Play("Death_Wait", 0, 0f);
+                }
             }
         }
         StartCoroutine(ExplodeLater());
@@ -63,7 +72,7 @@ public sealed class RockSlimeBurstRuntime : MonoBehaviour
         puddleObject.transform.position = transform.position;
         RockSlimePuddle puddle = puddleObject.AddComponent<RockSlimePuddle>();
         puddle.Initialize(size, lifetime, puddleDamage, interval, slow, afterExit,
-            playerLayer, sprite, sortingLayerId, sortingOrder);
+            playerLayer, sprite);
         Destroy(gameObject);
     }
 }

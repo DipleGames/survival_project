@@ -9,6 +9,7 @@ public sealed class BurrowAttackTask : EnemyTask
     [SerializeField] private MeleeHitBox attackArea;
     [SerializeField] private FixedAreaWarningModule warning;
     [SerializeField] private ContactDamageModule contactDamage;
+    [SerializeField, Min(0f)] private float burrowEntryDuration = 0.5f;
     [SerializeField, Min(0f)] private float burrowStopDistance = 0.3f;
     [SerializeField, Min(0f)] private float attackPreparationTime = 0.5f;
     [SerializeField, Min(0f)] private float exposedCooldown = 4f;
@@ -44,15 +45,17 @@ public sealed class BurrowAttackTask : EnemyTask
     {
         try
         {
+            // 잠입 프레임이 재생되는 동안 제자리에서 대기한다.
+            yield return new WaitForSeconds(burrowEntryDuration);
+            if (!CanRun()) yield break;
+
+            burrow.BeginChase();
             while (CanRun())
             {
                 Vector3 offset = owner.GetPlayerOffset();
                 float distance = offset.magnitude;
                 // 경계에서 위치 변화가 사라져도 준비 단계로 넘어간다.
                 if (distance <= burrowStopDistance + 0.001f) break;
-
-                if (burrow.State != BurrowModule.BurrowState.BurrowChase)
-                    burrow.BeginChase();
 
                 // 남은 거리만큼만 이동해 목표 중심을 지나치지 않는다.
                 float speed = Mathf.Min(owner.moveSpeed,

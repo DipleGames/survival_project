@@ -9,8 +9,7 @@ public sealed class RockSlimePuddle : MonoBehaviour
     private Player touchingPlayer;
 
     public void Initialize(Vector2 areaSize, float lifetime, float contactDamage, float damageInterval,
-        float slowMultiplier, float slowAfterExit, LayerMask targetLayer, Sprite visual,
-        int sortingLayerId, int sortingOrder)
+        float slowMultiplier, float slowAfterExit, LayerMask targetLayer, Sprite visual)
     {
         size = areaSize; damage = contactDamage; interval = damageInterval;
         slow = slowMultiplier; afterExit = slowAfterExit; playerLayer = targetLayer;
@@ -22,8 +21,9 @@ public sealed class RockSlimePuddle : MonoBehaviour
             display.transform.localScale = new Vector3(size.x / visual.bounds.size.x, size.y / visual.bounds.size.y, 1f);
             SpriteRenderer renderer = display.AddComponent<SpriteRenderer>();
             renderer.sprite = visual;
-            renderer.sortingLayerID = sortingLayerId;
-            renderer.sortingOrder = sortingOrder;
+            // 바닥(-2) 위, Player와 몬스터(0 이상) 뒤에 장판을 그린다.
+            renderer.sortingLayerID = SortingLayer.NameToID("Default");
+            renderer.sortingOrder = -1;
         }
         Destroy(gameObject, lifetime);
     }
